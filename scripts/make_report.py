@@ -326,6 +326,22 @@ def main():
         if f:
             lines += [f"![{f.stem}](figures/{f.name})", ""]
     section_scores(cfg, metrics, lines)
+    comet = load("comet/summary.json")
+    if comet:
+        lines += ["### COMET (wmt22-comet-da, a learned metric trained on human judgments)", "",
+                  "Mean segment score with 95% bootstrap CI; Δ is the paired mean difference direct − pivot.", "",
+                  "| System | Test set | Direction | Direct | Pivot | Oracle | Δ direct − pivot | p | Direct better on |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+        for s, by_ts in ordered(cfg, comet):
+            for testset, by_d in by_ts.items():
+                for dkey, e in by_d.items():
+                    cell = lambda r: fmt_ci(e[r], 3) if r in e else "–"  # noqa: E731
+                    c = e.get("direct-pivot")
+                    delta = f"{c['delta']:+.3f} [{c['lo']:+.3f}, {c['hi']:+.3f}]" if c else "–"
+                    lines.append(f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {cell('direct')} | "
+                                 f"{cell('pivot')} | {cell('oracle')} | {delta} | {pval(c['p_value']) if c else '–'} | "
+                                 f"{pct(c['direct_better_share']) if c else '–'} of segments |")
+        lines.append("")
     lines += ["## 2. Automatic error analysis (NTREX)", ""]
     section_errors(cfg, analysis, lines)
     lines += ["## 3. Challenge set: one fact to preserve per item", "",

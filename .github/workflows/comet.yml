@@ -1,0 +1,76 @@
+name: comet
+
+# COMET (wmt22-comet-da) for every system, direction and route already in results/translations.
+# Run after the translate workflow has committed its results.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comet
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [nllb600m, m2m418m]
+        direction: [tur_Latn-arb_Arab, arb_Arab-tur_Latn]
+    name: comet ${{ matrix.system }} ${{ matrix.direction }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install COMET (CPU)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install unbabel-comet -r requirements.txt
+      - name: Cache the COMET model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: comet-wmt22-da-v1
+      - run: python scripts/prepare_data.py
+      - name: Score
+        run: python scripts/comet_score.py --system "${{ matrix.system }}" --direction "${{ matrix.direction }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comet-${{ matrix.system }}-${{ matrix.direction }}
+          path: results/comet
+          retention-days: 3
+
+  collect:
+    needs: score
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: comet-*
+          path: results/comet
+          merge-multiple: true
+      - name: Summarise and rebuild the report
+        run: |
+          python scripts/prepare_data.py
+          python scripts/comet_score.py --summarise
+          python scripts/make_report.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "COMET scores" || echo "nothing to commit"
+          git pull --rebase --autostash
+          git push
