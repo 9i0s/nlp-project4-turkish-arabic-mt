@@ -145,8 +145,9 @@ record it in the sheet (01:44).
 
 - [ ] Check the pair is still free in the professor's sheet and add our row
 - [ ] Agree the pair with the partner and name the bilingual reviewer
-- [ ] Add `ANTHROPIC_API_KEY` as a GitHub repository secret, then run the `judge` workflow
-- [ ] Bilingual reviewer labels `review/calibration_*.csv` (blind A/B/tie/review)
+- [x] Add `ANTHROPIC_API_KEY` as a GitHub repository secret, then run the `judge` workflow (done 9 Dec)
+- [ ] Bilingual reviewer labels the 50 + 50 calibration items (blind A/B/tie/review) on the review desk
+  page, or in `review/calibration_*.csv`
 - [ ] Review the challenge-set references in `data/challenge/` (drafted by Claude)
 - [ ] Watch Blackboard for the Project 4 announcement and the uploaded slides
 - [ ] Rehearse: who needs it, which route wins, where BLEU and the judge disagree
