@@ -24,6 +24,7 @@ def main():
     cfg = load_config()
     system = next(iter(cfg["systems"]))           # primary system (NLLB-200)
     key = {"system": system, "items": {}}
+    REVIEW_DIR.mkdir(parents=True, exist_ok=True)
     for d in cfg["directions"]:
         direction = Direction(d["src"], d["tgt"])
         folder = results_dir() / "translations" / system / "ntrex" / direction.key
