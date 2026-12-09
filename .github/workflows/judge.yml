@@ -61,6 +61,7 @@ jobs:
           python scripts/score.py
           python scripts/analyze.py
           python scripts/review_agreement.py || true
+          python scripts/judge_vs_metric.py
           python scripts/examples.py
           python scripts/make_report.py
       - name: Commit results

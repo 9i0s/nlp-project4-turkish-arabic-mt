@@ -291,6 +291,21 @@ def section_judge(cfg, lines):
                 lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, d)} | {pct(v['review_recall_on_ambiguous'])} | "
                              f"{pct(v['review_rate_on_clear'])} |")
             lines.append("")
+    agreement = load("judge/metric_agreement.json")
+    if agreement:
+        def share(c):
+            a = c.get("agreement")
+            return f"{a['value']:.0%} [{a['lo']:.0%}, {a['hi']:.0%}] of {c['both_decisive']}" if a else "n/a"
+        lines += ["**Judge versus the reference metrics** on the same items: how often the judge picks the route "
+                  "that sentence-level chrF++ or BLEU prefers, when both pick one. The sharpest disagreements are "
+                  "in [JUDGE_VS_METRIC.md](JUDGE_VS_METRIC.md).", "",
+                  "| Judge | System | Direction | Agrees with chrF++ | Agrees with BLEU |", "|---|---|---|---|---|"]
+        for tag, by_sys in agreement.items():
+            for s, by_d in by_sys.items():
+                for dkey, v in by_d.items():
+                    lines.append(f"| {tag} | {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {share(v['chrf'])} | "
+                                 f"{share(v['bleu'])} |")
+        lines.append("")
     cal = load("judge/calibration.json")
     if cal and cal.get("directions"):
         lines += ["**Calibration against the bilingual reviewer** (held-out items, blind labels):", "",

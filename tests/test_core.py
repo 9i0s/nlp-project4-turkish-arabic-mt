@@ -188,3 +188,18 @@ def test_anthropic_requests_match_installed_sdk_signature(monkeypatch):
     tr_kwargs = ClaudeTranslator(CFG, "claude_haiku").request("prompt", {"type": "object"})
     assert set(tr_kwargs) <= allowed, set(tr_kwargs) - allowed
     assert judge_kwargs["output_config"]["format"]["schema"] == prompts.schema(True)
+
+
+def test_judge_vs_metric_compare():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("jvm", Path(__file__).resolve().parents[1] / "scripts" / "judge_vs_metric.py")
+    jvm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(jvm)
+    assert jvm.preference(2.0, 1.0) == "direct" and jvm.preference(-2.0, 1.0) == "pivot" and jvm.preference(0.5, 1.0) == "tie"
+    rows = [{"item_id": "a", "final": "direct"}, {"item_id": "b", "final": "pivot"},
+            {"item_id": "c", "final": "pivot"}, {"item_id": "d", "final": "review"}]
+    scores = {"a": (50.0, 40.0), "b": (40.0, 50.0), "c": (55.0, 45.0), "d": (40.0, 41.0)}
+    out = jvm.compare(rows, scores, 1.0)
+    assert out["both_decisive"] == 3 and out["agree"] == 2
+    assert out["judge_says"] == {"direct": 1, "pivot": 2, "tie": 0, "review": 1}
+    assert jvm.cell("a|b\nc") == "a\\|b c"
