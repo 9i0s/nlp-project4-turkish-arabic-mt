@@ -1,0 +1,151 @@
+name: council
+
+# Bonus "A council of judges": judges from different vendors take the most common choice. Claude Haiku 5.5
+# (Anthropic) is the main LLM judge; the other members are open-weights models from other vendors that
+# run here through a local llama.cpp server (no API keys): Qwen2.5 7B (Alibaba), Llama 3.1 8B (Meta),
+# Mistral 7B v0.3 (Mistral AI). Every member judges the same frozen items in the same three rounds with a
+# sealed A/B mapping. Run the judge workflow first (it provides the Claude member).
+
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "Frozen judge items per direction (the 50 calibration items come first)"
+        default: "60"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: council
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUNBUFFERED: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - id: m
+        run: |
+          python - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, yaml
+          cfg = yaml.safe_load(open("config.yaml"))
+          inc = []
+          for m in cfg["judge"]["council"]["members"]:
+              if m.get("from_main_judge"):
+                  continue
+              name = m["spec"].split(":", 1)[1]
+              for d in cfg["directions"]:
+                  inc.append({"name": name, "vendor": m["vendor"], "repo": m["gguf_repo"], "file": m["gguf_file"],
+                              "direction": f"{d['src']}-{d['tgt']}"})
+          print("matrix=" + json.dumps({"include": inc}))
+          EOF
+
+  member:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.name }} (${{ matrix.vendor }}) ${{ matrix.direction }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt "huggingface_hub>=0.25"
+      - name: Restore the model file
+        id: gguf
+        uses: actions/cache@v4
+        with:
+          path: gguf
+          key: gguf-${{ matrix.file }}
+      - name: Download ${{ matrix.file }} from Hugging Face
+        if: steps.gguf.outputs.cache-hit != 'true'
+        run: |
+          python -c "from huggingface_hub import hf_hub_download as d; print(d('${{ matrix.repo }}', '${{ matrix.file }}', local_dir='gguf'))"
+      - name: Start a llama.cpp server (prebuilt release, CPU)
+        run: |
+          gh release download --repo ggml-org/llama.cpp --pattern "*bin-ubuntu-x64.zip" --dir llama
+          unzip -q llama/*.zip -d llama
+          SERVER=$(find llama -name llama-server -type f | head -1)
+          chmod +x "$SERVER"
+          export LD_LIBRARY_PATH="$(dirname "$SERVER"):$LD_LIBRARY_PATH"
+          nohup "$SERVER" -m "gguf/${{ matrix.file }}" --host 127.0.0.1 --port 8080 -c 4096 -t "$(nproc)" --jinja > server.log 2>&1 &
+          for i in $(seq 1 120); do
+            if curl -sf http://127.0.0.1:8080/health > /dev/null; then echo "server ready"; break; fi
+            sleep 5
+          done
+          curl -sf http://127.0.0.1:8080/health
+      - run: |
+          python scripts/prepare_data.py
+          python scripts/freeze_testset.py --check
+      - name: Judge (three rounds, sealed A/B mapping)
+        run: >
+          python scripts/judge.py --judge "local:${{ matrix.name }}" --tag "council-${{ matrix.name }}"
+          --comparisons routes --testsets ntrex --directions "${{ matrix.direction }}"
+          --sample "${{ inputs.sample }}" --compact --workers 1
+      - if: failure()
+        run: tail -50 server.log || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: council-${{ matrix.name }}-${{ matrix.direction }}
+          path: results/judge/council-${{ matrix.name }}
+          retention-days: 7
+
+  collect:
+    needs: member
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: council-*
+          path: artifacts
+      - name: Merge the members' results (one artifact per member and direction)
+        run: |
+          python - <<'EOF'
+          import pathlib, shutil
+          for d in sorted(pathlib.Path("artifacts").iterdir()):
+              name = d.name.rsplit("-", 2)[0]          # council-<member>-<src>-<tgt> -> council-<member>
+              dest = pathlib.Path("results/judge") / name
+              for f in d.rglob("*"):
+                  if f.is_file():                       # every job wrote its own file names
+                      target = dest / f.relative_to(d)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy(f, target)
+          EOF
+      - name: Majority vote, kappa between judges, calibration, report
+        run: |
+          python scripts/prepare_data.py
+          python scripts/council.py
+          python scripts/review_agreement.py || true
+          python scripts/run_records.py
+          python scripts/make_report.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Council of judges (different vendors)" || echo "nothing to commit"
+          git pull --rebase --autostash
+          git push

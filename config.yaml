@@ -70,13 +70,29 @@ metrics:
   confidence: 0.95
 
 judge:
-  # Main judge (cheap) and the stronger models used for the optional council.
+  # LLM-as-judge, three rounds per item (announcement): the baseline judge.
   model: claude-haiku-5-5
-  council: [claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5]
-  council_sample: 120      # items per direction judged by every council member
-  max_items: 0             # 0 = judge every held-out NTREX item
-  workers: 4
+  workers: 8
   temperature: 0.0
-  # JEV (TypeSafe AI) cascade: accept JEV's label when its top probability >= threshold,
-  # otherwise escalate to the LLM judge. Needs TYPESAFE_API_KEY and TYPESAFE_JEV_URL.
-  jev_threshold: 0.9
+  # Comparisons judged with the same protocol. `a` and `b` are [system, route]; labels name the sides.
+  comparisons:
+    - {name: routes, a: [nllb600m, direct], b: [nllb600m, pivot], labels: [direct, pivot]}
+    - {name: adapter, a: [nllb600m_adapter, direct], b: [nllb600m, direct], labels: [adapter, baseline]}
+  # NTREX items per direction come from the frozen manifest (subsets.judge_ids, calibration items first);
+  # every challenge item is judged too.
+  max_items: 300
+
+  # Bonus: a council of judges from different vendors; most common choice wins.
+  council:
+    sample: 60                      # first N judge items per direction (the 50 calibration items come first)
+    redundant_kappa: 0.80           # two judges agreeing at least this much: the second one is not needed
+    members:
+      - {spec: claude-haiku-5-5, vendor: Anthropic, from_main_judge: true}
+      - {spec: "local:qwen2.5-7b-instruct", vendor: Alibaba, gguf_repo: bartowski/Qwen2.5-7B-Instruct-GGUF, gguf_file: Qwen2.5-7B-Instruct-Q4_K_M.gguf}
+      - {spec: "local:llama-3.1-8b-instruct", vendor: Meta, gguf_repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF, gguf_file: Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf}
+      - {spec: "local:mistral-7b-instruct-v0.3", vendor: Mistral AI, gguf_repo: bartowski/Mistral-7B-Instruct-v0.3-GGUF, gguf_file: Mistral-7B-Instruct-v0.3-Q4_K_M.gguf}
+
+  # Bonus: Jev (TypeSafe AI) next to the LLM judge; needs the TYPESAFE_API_KEY repository secret.
+  jev:
+    model: jev-latest
+    threshold: 0.90                 # below this confidence Jev's answer counts as "review" (human check)

@@ -13,16 +13,16 @@ import random
 import _bootstrap  # noqa: F401
 
 from mt4.config import ROOT, Direction, load_config, results_dir
-from mt4.data import load_testset
+from mt4.data import load_testset, verify_frozen
 from mt4.io_utils import read_lines, write_json
-from mt4.judge.sampling import calibration_ids
 
 REVIEW_DIR = ROOT / "review"
 
 
 def main():
     cfg = load_config()
-    system = next(iter(cfg["systems"]))           # primary system (NLLB-200)
+    manifest = verify_frozen(cfg)
+    system = next(k for k, v in cfg["systems"].items() if v.get("role") == "baseline")   # NLLB-200 baseline
     key = {"system": system, "items": {}}
     REVIEW_DIR.mkdir(parents=True, exist_ok=True)
     for d in cfg["directions"]:
@@ -39,7 +39,7 @@ def main():
             w = csv.writer(f)
             w.writerow(["row", "item_id", f"source ({cfg['languages'][direction.src]['name']})", "candidate_A",
                         "candidate_B", "label (A/B/tie/review)", "notes"])
-            for row, item_id in enumerate(calibration_ids(cfg, ts.ids[:len(direct)], direction), 1):
+            for row, item_id in enumerate(manifest["subsets"][direction.key]["calibration_ids"], 1):
                 k = pos[item_id]
                 flip = random.Random(f"review:{item_id}").random() < 0.5
                 a, b = ("pivot", "direct") if flip else ("direct", "pivot")

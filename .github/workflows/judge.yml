@@ -1,23 +1,24 @@
 name: judge
 
-# LLM-as-judge (three passes per item) with Claude. Needs the repository secret ANTHROPIC_API_KEY
-# (Settings > Secrets and variables > Actions > New repository secret). Optional: TYPESAFE_API_KEY
-# enables the JEV cascade bonus.
+# LLM-as-judge with the announced three rounds (Claude Haiku 5.5, repository secret ANTHROPIC_API_KEY).
+# The A/B mapping is written down and sealed before the first judgment and unblinded only after all are
+# recorded. With the TYPESAFE_API_KEY secret, Jev judges the same items next to the LLM judge (bonus).
+# Judgments are committed even if a run stops, so the next run resumes; the mapping and the unblinded
+# verdicts are committed only after every judgment is recorded.
 
 on:
   workflow_dispatch:
     inputs:
+      comparisons:
+        description: "Comparisons to judge (config.yaml judge.comparisons; empty = all with outputs)"
+        default: ""
       max_items:
-        description: "NTREX items per system and direction (0 = all held-out items)"
+        description: "Frozen NTREX judge items per direction"
         default: "300"
-      council:
-        description: "Also run the council (Haiku + Sonnet + Opus) on a sample"
+      jev:
+        description: "Also run Jev (needs the TYPESAFE_API_KEY secret)"
         type: boolean
-        default: false
-      llm_system:
-        description: "Also translate with Claude Haiku as a third MT system (direct + pivot)"
-        type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -25,6 +26,10 @@ permissions:
 concurrency:
   group: judge
   cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUNBUFFERED: "1"
 
 jobs:
   judge:
@@ -44,31 +49,48 @@ jobs:
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "::error::Add the repository secret ANTHROPIC_API_KEY first"; exit 1
           fi
-      - run: python scripts/prepare_data.py
-      - name: Claude as a third MT system (optional)
-        if: ${{ inputs.llm_system }}
+      - name: Build and check the frozen held-out items
         run: |
-          python scripts/translate.py --system claude_haiku --direction tur_Latn-arb_Arab
-          python scripts/translate.py --system claude_haiku --direction arb_Arab-tur_Latn
-      - name: Judge direct vs pivot
+          python scripts/prepare_data.py
+          python scripts/freeze_testset.py --check
+      - name: LLM judge, three rounds, sealed A/B mapping
+        id: llm
         run: |
-          EXTRA=""
-          if [ "${{ inputs.council }}" = "true" ]; then EXTRA="$EXTRA --council"; fi
-          if [ -n "$TYPESAFE_API_KEY" ]; then EXTRA="$EXTRA --jev"; fi
-          python scripts/judge.py --max-items "${{ inputs.max_items }}" $EXTRA
-      - name: Calibration (if the bilingual reviewer has filled the sheets) and report
+          ARGS=""
+          if [ -n "${{ inputs.comparisons }}" ]; then ARGS="--comparisons ${{ inputs.comparisons }}"; fi
+          python scripts/judge.py --sample "${{ inputs.max_items }}" $ARGS
+      - name: Jev next to the LLM judge (bonus)
+        if: ${{ inputs.jev && env.TYPESAFE_API_KEY != '' }}
+        continue-on-error: true
+        run: python scripts/judge.py --judge jev --comparisons routes --sample "${{ inputs.max_items }}"
+      - name: Calibration, judge vs metrics, council, run records, report
+        if: ${{ steps.llm.outcome == 'success' }}
         run: |
-          python scripts/score.py
-          python scripts/analyze.py
           python scripts/review_agreement.py || true
           python scripts/judge_vs_metric.py
+          python scripts/council.py || true
           python scripts/examples.py
+          python scripts/run_records.py
           python scripts/make_report.py
-      - name: Commit results
+      - name: Commit (everything after a complete run; only the recorded judgments otherwise)
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results review
-          git commit -m "Judge results" || echo "nothing to commit"
+          if [ "${{ steps.llm.outcome }}" = "success" ]; then
+            git add results review
+            python - <<'EOF'
+          import json, pathlib, subprocess
+          # a judge run that did not finish keeps its A/B mapping unpublished
+          for rec in pathlib.Path("results/judge/runs").glob("*.json"):
+              r = json.loads(rec.read_text())
+              m = pathlib.Path(r.get("mapping_file", ""))
+              if r.get("status") != "done" and m.is_file():
+                  subprocess.run(["git", "reset", "-q", "--", str(m)])
+          EOF
+          else
+            git add results/judge/*/cache*.jsonl results/judge/runs 2>/dev/null || true
+          fi
+          git commit -m "Judge results (${{ inputs.comparisons || 'all comparisons' }}; ${{ steps.llm.outcome }})" || echo "nothing to commit"
           git pull --rebase --autostash
           git push

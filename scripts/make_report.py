@@ -89,16 +89,15 @@ def fig_scores(cfg, metrics, metric, title):
     return path
 
 
-def fig_judge(cfg, summary, judge):
+def fig_judge(cfg, by_comp, judge):
     rows = []
-    for s, by_ts in summary.items():
-        for dkey, v in by_ts.get("ntrex", {}).items():
-            if v.get("n"):
-                rows.append((f"{sys_label(cfg, s)}\n{arrow(cfg, dkey)}", v))
+    for dkey, v in by_comp.get("routes", {}).get("ntrex", {}).items():
+        if v.get("n"):
+            rows.append((f"NLLB-200\n{arrow(cfg, dkey)}", v))
     if not rows:
         return None
     parts = [("direct_wins", "Direct wins", ROUTE_COLOR["direct"]), ("ties", "Tie", "#c9c9c9"),
-             ("review", "Review", "#9c9c9c"), ("pivot_wins", "Pivot wins", ROUTE_COLOR["pivot"])]
+             ("review", "Review (human check)", "#9c9c9c"), ("pivot_wins", "Pivot wins", ROUTE_COLOR["pivot"])]
     fig, ax = plt.subplots(figsize=(10, 0.8 + 0.75 * len(rows)))
     for i, (label, v) in enumerate(rows):
         left = 0.0
@@ -115,7 +114,7 @@ def fig_judge(cfg, summary, judge):
     ax.invert_yaxis()
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
-    ax.set_xlabel(f"Share of held-out NTREX items, final verdict of {judge} after the swap check")
+    ax.set_xlabel(f"Share of judged NTREX items: final verdict of {judge} after rounds 1-2 (A/B swapped)")
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.tick_params(axis="y", length=0)
@@ -291,35 +290,43 @@ def section_judge(cfg, lines):
                   "**judge** workflow, or run `python scripts/judge.py` locally.", ""]
         return None
     figure = None
-    for judge, by_sys in summary.items():
-        if judge == "mock":
+    main_judge = cfg["judge"]["model"]
+    runs = {p.stem: read_json(p) for p in sorted((R / "judge" / "runs").glob("*.json"))} if (R / "judge" / "runs").exists() else {}
+    for judge, by_comp in summary.items():
+        if judge.startswith("mock") or judge.startswith("council-"):
             continue
-        figure = fig_judge(cfg, by_sys, judge) or figure
-        lines += [f"Judge: `{judge}`, three passes per item (blind, swapped, reference revealed).", "",
-                  "| System | Test set | Direction | n | Direct wins | Pivot wins | Tie | Review | Sign test p | "
-                  "Swap-consistent | κ blind vs swap | κ final vs reference | Review queue |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-        for s, by_ts in by_sys.items():
+        if judge == main_judge:
+            figure = fig_judge(cfg, by_comp, judge) or figure
+        run = runs.get(judge, {})
+        lines += [f"Judge: `{judge}`. Round 1: system names hidden, source shown, answer A, B, tie or review. "
+                  "Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 "
+                  "choice when round 2 keeps it, else review. The A/B mapping was written down and sealed "
+                  f"(SHA-256 `{(run.get('mapping_sha256') or '')[:16]}…`) before the first judgment and unblinded only "
+                  f"after all were recorded ({run.get('unblinded_utc', '–')}).", ""]
+        for comp, by_ts in by_comp.items():
+            lines += [f"**Comparison `{comp}`**", "",
+                      "| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | "
+                      "κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for testset, by_d in by_ts.items():
                 for dkey, v in by_d.items():
                     if not v.get("n"):
                         continue
+                    la, lb = v["labels"]
                     lines.append(
-                        f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {v['n']} | {fmt_ci(v['direct_win_rate'], 2)} | "
-                        f"{fmt_ci(v['pivot_win_rate'], 2)} | {v['ties']} | {v['review']} | {v['sign_test_p']:.3g} | "
-                        f"{v['position_consistency']:.0%} | {v['kappa_blind_vs_swap']:.2f} | {v['kappa_final_vs_reference']:.2f} | "
+                        f"| {testset} | {arrow(cfg, dkey)} | {v['n']} | {la}: {fmt_ci(v[f'{la}_win_rate'], 2)} | "
+                        f"{lb}: {fmt_ci(v[f'{lb}_win_rate'], 2)} | {v['ties']} | {v['review']} | {v['sign_test_p']:.3g} | "
+                        f"{v['position_consistency']:.0%} | {v['kappa_round1_vs_round2']:.2f} | {v['kappa_final_vs_round3']:.2f} | "
                         f"{v['bilingual_review_queue']} |")
-        lines.append("")
-        amb = [(s, t, d, v) for s, bt in by_sys.items() for t, bd in bt.items() for d, v in bd.items()
-               if v.get("review_recall_on_ambiguous") is not None]
-        if amb:
-            lines += ["On the challenge items that cannot be decided without context, a good judge answers "
-                      "\"review\" (lecture: the seal / mühür / fok example):", "",
-                      "| System | Direction | Ambiguous items flagged | Clear items flagged |", "|---|---|---|---|"]
-            for s, t, d, v in amb:
-                lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, d)} | {pct(v['review_recall_on_ambiguous'])} | "
-                             f"{pct(v['review_rate_on_clear'])} |")
             lines.append("")
+            amb = [(t, d, v) for t, bd in by_ts.items() for d, v in bd.items() if v.get("review_recall_on_ambiguous") is not None]
+            if amb:
+                lines += ["On challenge items that cannot be decided without context, a good judge answers \"review\" "
+                          "(lecture: the seal / mühür / fok example):", "",
+                          "| Direction | Ambiguous items flagged | Clear items flagged |", "|---|---|---|"]
+                for t, d, v in amb:
+                    lines.append(f"| {arrow(cfg, d)} | {pct(v['review_recall_on_ambiguous'])} | {pct(v['review_rate_on_clear'])} |")
+                lines.append("")
     agreement = load("judge/metric_agreement.json")
     if agreement:
         def share(c):
@@ -348,12 +355,31 @@ def section_judge(cfg, lines):
         lines += ["Calibration pending: the bilingual reviewer fills `review/calibration_*.csv`, then "
                   "`python scripts/review_agreement.py` reports Cohen's κ against the judge.", ""]
     council = load("judge/council.json")
-    if council and council.get("directions") and not council.get("members", [""])[0].startswith("mock"):
-        lines += [f"**Council** ({', '.join(council['members'])}) on {council['system']}:", "",
-                  "| Direction | n | Fleiss' κ | Unanimous | Majority verdicts |", "|---|---|---|---|---|"]
+    if council and council.get("directions"):
+        lines += ["**Council of judges from different vendors** (bonus): " + ", ".join(
+                  f"{m['spec']} ({m['vendor']})" for m in council["members"]) + ". Most common final choice wins; "
+                  "ties between choices go to review.", "",
+                  "| Direction | n | Fleiss' κ | Unanimous | Council majority | Redundant pairs (κ ≥ "
+                  f"{council.get('redundant_kappa', 0.8):.2f}) |", "|---|---|---|---|---|---|"]
         for dkey, v in council["directions"].items():
             lines.append(f"| {arrow(cfg, dkey)} | {v['n']} | {v['fleiss_kappa']:.2f} | {v['unanimous_share']:.0%} | "
-                         f"{v['majority']} |")
+                         f"{v['majority']} | {', '.join(v.get('redundant', [])) or 'none'} |")
+        lines += ["", "Pairwise Cohen's κ between the judges:", ""]
+        for dkey, v in council["directions"].items():
+            lines += [f"*{arrow(cfg, dkey)}*", "", "| Pair | κ |", "|---|---|"]
+            for pair, k in v["pairwise_cohen"].items():
+                lines.append(f"| {pair} | {k:.2f} |")
+            lines.append("")
+    jev = load("judge/jev.json")
+    if jev and jev.get("directions"):
+        lines += ["**Jev (TypeSafe AI) next to the LLM judge** (bonus): same items and rounds; below the confidence "
+                  f"threshold ({jev.get('threshold')}) Jev's answer counts as review.", "",
+                  "| Direction | n | Jev final: direct / pivot / tie / review | κ Jev vs LLM judge | Mean confidence | Model |",
+                  "|---|---|---|---|---|---|"]
+        for dkey, v in jev["directions"].items():
+            c = v["final_counts"]
+            lines.append(f"| {arrow(cfg, dkey)} | {v['n']} | {c.get('direct', 0)} / {c.get('pivot', 0)} / {c.get('tie', 0)} / "
+                         f"{c.get('review', 0)} | {v['kappa_vs_llm']:.2f} | {v['mean_confidence']:.2f} | {v.get('model')} |")
         lines.append("")
     return figure
 

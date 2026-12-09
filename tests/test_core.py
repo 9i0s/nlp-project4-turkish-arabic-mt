@@ -122,32 +122,56 @@ def test_challenge_sets_are_well_formed_and_references_pass_their_own_checks(dir
 def _pairs(n=6):
     ids = [f"x{i}" for i in range(n)]
     return protocol.make_pairs(ids, ["kaynak cümle"] * n, ["المرجع الصحيح"] * n, ["المرجع الصحيح"] * n,
-                               ["شيء آخر تماما"] * n, "direct", "pivot", "ntrex", "tur_Latn-arb_Arab", "sys")
+                               ["شيء آخر تماما"] * n, "direct", "pivot", "ntrex", "tur_Latn-arb_Arab", "routes")
+
+
+def _judge(pairs, backend, tmp_path, compact=False):
+    sha = protocol.seal_mapping(pairs, tmp_path / "mapping.jsonl")
+    recs = protocol.run(pairs, backend, "Turkish", "Arabic", tmp_path / "c.jsonl", workers=2, compact=compact)
+    # judgment records carry no route names: the mapping stays sealed until unblinding
+    assert not any(v in ("direct", "pivot") for r in recs.values() for v in r.values() if isinstance(v, str))
+    return protocol.unblind(pairs, recs, protocol.read_mapping(tmp_path / "mapping.jsonl", sha), backend.name)
 
 
 def test_protocol_with_mock_judge(tmp_path):
     pairs = _pairs()
-    recs = protocol.run(pairs, MockJudge(), "Turkish", "Arabic", tmp_path / "c.jsonl", workers=2)
-    rows = protocol.aggregate(pairs, recs, "mock")
+    rows = _judge(pairs, MockJudge(), tmp_path)
     assert len(rows) == len(pairs)
-    assert all(r["reference"] == "direct" for r in rows)            # the reference pass sees the reference
-    s = protocol.summarise(rows)
+    assert all(r["round3"] == "direct" for r in rows)            # round 3 sees the reference
+    s = protocol.summarise(rows, "direct", "pivot")
     assert s["n"] == len(pairs) and 0 <= s["position_consistency"] <= 1
+
+
+def test_compact_mode_for_local_judges(tmp_path):
+    rows = _judge(_pairs(4), MockJudge(), tmp_path, compact=True)
+    assert all(r["round3"] == "direct" for r in rows)
 
 
 class AlwaysA(JudgeBackend):
     name = "always-a"
 
-    def judge(self, system, user, with_reference):
+    def judge(self, system, user, with_reference, compact=False):
         return {"verdict": "A", "needs_more_context": False, "rationale": "", "_usage": {}}
 
 
-def test_position_bias_is_caught_by_the_swap_pass(tmp_path):
-    pairs = _pairs()
-    recs = protocol.run(pairs, AlwaysA(), "Turkish", "Arabic", tmp_path / "c.jsonl", workers=1)
-    rows = protocol.aggregate(pairs, recs, "always-a")
-    assert all(not r["consistent"] and r["final"] == "review" for r in rows)
-    assert protocol.summarise(rows)["position_consistency"] == 0
+def test_position_bias_is_caught_by_the_swap_round(tmp_path):
+    rows = _judge(_pairs(), AlwaysA(), tmp_path)
+    assert all(not r["consistent"] and r["final"] == "review" and r["bilingual_review"] for r in rows)
+    assert protocol.summarise(rows, "direct", "pivot")["position_consistency"] == 0
+
+
+def test_sealed_mapping_detects_tampering(tmp_path):
+    pairs = _pairs(3)
+    sha = protocol.seal_mapping(pairs, tmp_path / "mapping.jsonl")
+    (tmp_path / "mapping.jsonl").write_text((tmp_path / "mapping.jsonl").read_text().replace('"A": "direct"', '"A": "pivot"'))
+    with pytest.raises(SystemExit):
+        protocol.read_mapping(tmp_path / "mapping.jsonl", sha)
+
+
+def test_unusable_replies_become_review_not_crashes():
+    from mt4.judge.backends import _failed
+    out = _failed("reply cut at 1200 tokens", {"input_tokens": 1, "output_tokens": 2})
+    assert out["verdict"] == "review" and out["_error"]
 
 
 def test_cache_resumes_without_new_calls(tmp_path):
@@ -184,6 +208,7 @@ def test_anthropic_requests_match_installed_sdk_signature(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-used")
     allowed = set(inspect.signature(anthropic.resources.messages.Messages.create).parameters)
     judge_kwargs = AnthropicJudge("claude-haiku-5-5").request("sys", "user", True)
+    assert set(AnthropicJudge("claude-haiku-5-5").request("sys", "user", False, compact=True)) <= allowed
     assert set(judge_kwargs) <= allowed, set(judge_kwargs) - allowed
     tr_kwargs = ClaudeTranslator("claude-haiku-5-5").request("prompt", {"type": "object"})
     assert set(tr_kwargs) <= allowed, set(tr_kwargs) - allowed

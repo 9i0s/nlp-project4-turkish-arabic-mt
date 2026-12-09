@@ -1,164 +1,193 @@
-"""LLM-as-judge: direct vs pivot, three passes per item (blind, swapped, reference revealed).
+"""LLM-as-judge with the three rounds from the announcement, on every configured comparison.
 
-    export ANTHROPIC_API_KEY=...                       # never commit keys; in GitHub use a repo secret
-    python scripts/judge.py                            # main judge from config.yaml on every system
-    python scripts/judge.py --max-items 300            # judge a seeded sample of NTREX (+ all challenge items)
-    python scripts/judge.py --council                  # bonus: every council model on a sample, Fleiss' kappa
-    python scripts/judge.py --jev                      # bonus: JEV cascade (needs TYPESAFE_API_KEY)
-    python scripts/judge.py --dry-run                  # offline mock judge, checks the plumbing
+    python scripts/judge.py                                   # Claude Haiku 5.5 on every comparison with outputs
+    python scripts/judge.py --comparisons routes              # only direct vs pivot (the baseline comparison)
+    python scripts/judge.py --judge local:qwen2.5-7b-instruct --tag council-qwen --compact --sample 60
+    python scripts/judge.py --dry-run                         # offline mock judge, checks the plumbing
+
+Order of work, as announced:
+  1. build every pair (NTREX items from the frozen manifest's judge subset + every challenge item);
+  2. write the A/B mapping down (results/judge/<tag>/mapping.jsonl) and record its SHA-256;
+  3. judge every item in rounds 1-3; records hold only A / B / tie / review;
+  4. only after all judgments are recorded: unblind (check the hash, map A/B back to the routes),
+     apply the decision rule and flag every conflict for bilingual review.
+Keys are read from the environment only (ANTHROPIC_API_KEY); in GitHub they are repository secrets.
 """
 import argparse
+import datetime as dt
+import json
 import os
-from collections import Counter
-from itertools import combinations
 
 import _bootstrap  # noqa: F401
 
 from mt4.config import Direction, lang_name, load_config, results_dir
-from mt4.data import load_testset
-from mt4.io_utils import read_json, read_lines, write_json, write_jsonl
+from mt4.data import load_testset, verify_frozen
+from mt4.io_utils import read_json, read_jsonl, read_lines, write_json, write_jsonl
 from mt4.judge import protocol
-from mt4.judge.agreement import cohen_kappa, fleiss_kappa
-from mt4.judge.backends import JEVJudge, make_backend
-from mt4.judge.sampling import judge_ids
+from mt4.judge.backends import make_backend
 
 JUDGE_DIR = results_dir() / "judge"
 
 
-def build_pairs(cfg, system, testset, direction, max_items):
-    folder = results_dir() / "translations" / system / testset / direction.key
-    if not (folder / "direct.txt").exists() or not (folder / "pivot.txt").exists():
+def utc():
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def build_pairs(cfg, manifest, comp, testset, direction, sample):
+    (a_sys, a_route), (b_sys, b_route) = comp["a"], comp["b"]
+    base = results_dir() / "translations"
+    fa = base / a_sys / testset / direction.key / f"{a_route}.txt"
+    fb = base / b_sys / testset / direction.key / f"{b_route}.txt"
+    if not fa.exists() or not fb.exists():
         return []
     ts = load_testset(cfg, testset, direction)
-    direct, pivot = read_lines(folder / "direct.txt"), read_lines(folder / "pivot.txt")
-    n = min(len(direct), len(pivot), len(ts))
-    keep = set(judge_ids(cfg, ts.ids[:n], direction, max_items)) if testset == "ntrex" else set(ts.ids[:n])
+    ca, cb = read_lines(fa), read_lines(fb)
+    n = min(len(ca), len(cb), len(ts))
+    if testset == "ntrex":
+        ids = manifest["subsets"][direction.key]["judge_ids"]
+        k = sample or int(cfg["judge"]["max_items"])
+        keep = set(ids[:k])
+    else:
+        keep = set(ts.ids[:n])
     idx = [i for i in range(n) if ts.ids[i] in keep]
     refs = [ts.meta[i]["ref"][0] for i in idx] if ts.meta else [ts.ref[i] for i in idx]
-    return protocol.make_pairs([ts.ids[i] for i in idx], [ts.src[i] for i in idx], refs,
-                               [direct[i] for i in idx], [pivot[i] for i in idx], "direct", "pivot",
-                               testset, direction.key, system, [ts.meta[i] for i in idx] if ts.meta else None,
-                               seed=cfg["project"]["seed"])
-
-
-def systems_with_outputs():
-    base = results_dir() / "translations"
-    return sorted(p.name for p in base.glob("*") if p.is_dir() and not p.name.startswith("_"))
-
-
-def run_judge(cfg, judge_name, systems, testsets, max_items, workers, dry_run=False, tag=None):
-    backend = make_backend("mock" if dry_run else judge_name, cfg["judge"]["temperature"])
-    tag = tag or backend.name
-    cache = JUDGE_DIR / "cache" / f"{tag}.jsonl"
-    summary = {}
-    all_rows = {}
-    for system in systems:
-        for testset in testsets:
-            for d in cfg["directions"]:
-                direction = Direction(d["src"], d["tgt"])
-                pairs = build_pairs(cfg, system, testset, direction, max_items)
-                if not pairs:
-                    continue
-                print(f"[{tag}] {system} {testset} {direction.key}: {len(pairs)} items")
-                records = protocol.run(pairs, backend, cfg["languages"][direction.src]["variety"],
-                                       cfg["languages"][direction.tgt]["variety"], cache, workers)
-                rows = protocol.aggregate(pairs, records, backend.name)
-                write_jsonl(JUDGE_DIR / "rows" / tag / f"{system}__{testset}__{direction.key}.jsonl", rows)
-                s = protocol.summarise(rows)
-                summary.setdefault(system, {}).setdefault(testset, {})[direction.key] = s
-                all_rows[(system, testset, direction.key)] = rows
-                print(f"    direct {s['direct_wins']}  pivot {s['pivot_wins']}  tie {s['ties']}  review {s['review']}"
-                      f"  | swap-consistent {s['position_consistency']:.0%}  kappa(blind,swap) {s['kappa_blind_vs_swap']:.2f}"
-                      f"  sign-test p={s['sign_test_p']:.3g}")
-    return tag, summary, all_rows
+    la, lb = comp["labels"]
+    return protocol.make_pairs([ts.ids[i] for i in idx], [ts.src[i] for i in idx], refs, [ca[i] for i in idx],
+                               [cb[i] for i in idx], la, lb, testset, direction.key, comp["name"],
+                               [ts.meta[i] for i in idx] if ts.meta else None, seed=cfg["project"]["seed"])
 
 
 def main():
     cfg = load_config()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--judge", default=cfg["judge"]["model"])
-    ap.add_argument("--systems", default=None)
+    ap.add_argument("--tag", default=None, help="output folder name under results/judge (default: the judge name)")
+    ap.add_argument("--comparisons", default=None, help="comma list of comparison names (default: all with outputs)")
     ap.add_argument("--testsets", default="ntrex,challenge")
-    ap.add_argument("--max-items", type=int, default=cfg["judge"]["max_items"])
+    ap.add_argument("--directions", default=None, help="comma list of direction keys (default: all)")
+    ap.add_argument("--sample", type=int, default=0, help="first N frozen judge items per direction (0 = max_items)")
     ap.add_argument("--workers", type=int, default=cfg["judge"]["workers"])
-    ap.add_argument("--council", action="store_true")
-    ap.add_argument("--jev", action="store_true")
+    ap.add_argument("--compact", action="store_true", help="short verdict-only answers (small local judges)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    systems = args.systems.split(",") if args.systems else systems_with_outputs()
-    testsets = args.testsets.split(",")
-    if not args.dry_run and not os.environ.get("ANTHROPIC_API_KEY") and not args.judge.count(":"):
+    manifest = verify_frozen(cfg)
+    spec = "mock" if args.dry_run else args.judge
+    if spec.startswith("claude") and not os.environ.get("ANTHROPIC_API_KEY"):
         raise SystemExit("ANTHROPIC_API_KEY is not set (use --dry-run to test the plumbing offline)")
+    if spec == "jev":
+        if not os.environ.get("TYPESAFE_API_KEY"):
+            raise SystemExit("TYPESAFE_API_KEY is not set: Jev needs it (repository secret)")
+        from mt4.judge.backends import JevBackend
+        backend = JevBackend(threshold=float(cfg["judge"]["jev"]["threshold"]), model=cfg["judge"]["jev"]["model"])
+    else:
+        backend = make_backend(spec, cfg["judge"]["temperature"])
+    tag = args.tag or backend.name
+    out_dir = JUDGE_DIR / tag
+    suffix = f"-{args.directions.replace(',', '+')}" if args.directions else ""     # one file set per job
+    wanted = set(args.comparisons.split(",")) if args.comparisons else None
+    dirs = [Direction(d["src"], d["tgt"]) for d in cfg["directions"]]
+    if args.directions:
+        dirs = [d for d in dirs if d.key in set(args.directions.split(","))]
 
-    summary_path = JUDGE_DIR / "summary.json"
-    all_summaries = read_json(summary_path) if summary_path.exists() else {}
-    tag, summary, rows = run_judge(cfg, args.judge, systems, testsets, args.max_items, args.workers, args.dry_run)
-    all_summaries[tag] = summary
-    write_json(summary_path, all_summaries)
-
-    if args.council:
-        council(cfg, systems, args.workers, args.dry_run)
-    if args.jev:
-        jev(cfg, systems, rows, tag)
-
-
-def council(cfg, systems, workers, dry_run):
-    """Every council model judges the same sample; majority vote + Fleiss' and pairwise Cohen's kappa."""
-    members = cfg["judge"]["council"]
-    sample = int(cfg["judge"]["council_sample"])
-    primary = systems[0]
-    votes = {}
-    for m in members:
-        tag = f"{m}-council" if not dry_run else f"mock-{m}"
-        _, _, rows = run_judge(cfg, m, [primary], ["ntrex"], sample, workers, dry_run, tag=tag)
-        for (system, testset, dkey), rs in rows.items():
-            for r in rs:
-                votes.setdefault((dkey, r["item_id"]), {})[m] = r["final"]
-    out = {"members": members, "system": primary, "directions": {}}
-    for d in cfg["directions"]:
-        dkey = f"{d['src']}-{d['tgt']}"
-        items = [(k[1], v) for k, v in votes.items() if k[0] == dkey and len(v) == len(members)]
-        if not items:
+    groups = []
+    for comp in cfg["judge"]["comparisons"]:
+        if wanted and comp["name"] not in wanted:
             continue
-        ratings = [[v[m] for m in members] for _, v in items]
-        majority = [Counter(r).most_common(1)[0][0] for r in ratings]
+        for testset in args.testsets.split(","):
+            for d in dirs:
+                pairs = build_pairs(cfg, manifest, comp, testset, d, args.sample)
+                if pairs:
+                    groups.append((comp, testset, d, pairs))
+                    print(f"[{tag}] {comp['name']} {testset} {d.key}: {len(pairs)} items")
+    if not groups:
+        raise SystemExit("nothing to judge: no translations for the requested comparisons")
+    all_pairs = [p for *_, ps in groups for p in ps]
+
+    # 1-2. write the A/B mapping down before the first judgment
+    record = {"judge": backend.name, "tag": tag, "rounds": "1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown",
+              "comparisons": sorted({c["name"] for c, *_ in groups}), "items": len(all_pairs),
+              "compact": args.compact, "started_utc": utc()}
+    mapping_path, cache_path = out_dir / f"mapping{suffix}.jsonl", out_dir / f"cache{suffix}.jsonl"
+    record["mapping_file"] = str(mapping_path.relative_to(results_dir().parent))
+    record["mapping_sha256"] = protocol.seal_mapping(all_pairs, mapping_path)
+    record["sealed_utc"] = utc()
+    runs_dir = JUDGE_DIR / "runs"
+    write_json(runs_dir / f"{tag}{suffix}.json", record | {"status": "judging"})
+    print(f"[{tag}] A/B mapping sealed: sha256 {record['mapping_sha256']}", flush=True)
+
+    # 3. every judgment, recorded blind (A / B / tie / review only)
+    records = {}
+    for comp, testset, d, pairs in groups:
+        print(f"[{tag}] judging {comp['name']} {testset} {d.key}", flush=True)
+        records.update(protocol.run(pairs, backend, cfg["languages"][d.src]["variety"], cfg["languages"][d.tgt]["variety"],
+                                    cache_path, args.workers, compact=args.compact,
+                                    log=lambda m: print(m, flush=True)))
+    record["judged_utc"] = utc()
+
+    # 4. unblind only now
+    mapping = protocol.read_mapping(mapping_path, record["mapping_sha256"])
+    record["unblinded_utc"] = utc()
+    summary_path = JUDGE_DIR / "summary.json"
+    summary = read_json(summary_path) if summary_path.exists() else {}
+    summary.setdefault(tag, {})
+    mine = {}
+    calls = tokens = errors = 0
+    for comp, testset, d, pairs in groups:
+        rows = protocol.unblind(pairs, records, mapping, backend.name)
+        write_jsonl(out_dir / "rows" / f"{comp['name']}__{testset}__{d.key}.jsonl", rows)
+        s = protocol.summarise(rows, *comp["labels"])
+        summary[tag].setdefault(comp["name"], {}).setdefault(testset, {})[d.key] = s
+        mine.setdefault(comp["name"], {}).setdefault(testset, {})[d.key] = s
+        la, lb = comp["labels"]
+        if s.get("n"):
+            print(f"  {comp['name']} {testset} {lang_name(cfg, d.src)} → {lang_name(cfg, d.tgt)}: {la} {s[f'{la}_wins']}  "
+                  f"{lb} {s[f'{lb}_wins']}  tie {s['ties']}  review {s['review']}  | same choice after swap "
+                  f"{s['position_consistency']:.0%}  κ(r1,r2) {s['kappa_round1_vs_round2']:.2f}  "
+                  f"sign test p={s['sign_test_p']:.3g}  flagged for bilingual review {s['bilingual_review_queue']}")
+        tokens += s.get("tokens", 0)
+        errors += s.get("judge_errors", 0)
+    calls = sum(1 for r in records.values() if r.get("_usage"))
+    write_json(summary_path, summary)
+    write_json(out_dir / f"summary{suffix}.json", mine)
+    record.update({"status": "done", "finished_utc": utc(), "calls": calls, "tokens": tokens, "items_with_judge_errors": errors})
+    write_json(runs_dir / f"{tag}{suffix}.json", record)
+    write_json(out_dir / f"run{suffix}.json", record)
+    if backend.name == "jev":
+        jev_summary(cfg, out_dir, records)
+    print(json.dumps(record, indent=1))
+
+
+def jev_summary(cfg, out_dir, records):
+    """Jev next to the LLM judge: agreement (Cohen's kappa) on the same items, confidence, final counts."""
+    from collections import Counter
+
+    from mt4.judge.agreement import cohen_kappa
+
+    main = cfg["judge"]["model"]
+    out = {"threshold": cfg["judge"]["jev"]["threshold"], "llm_judge": main, "directions": {}, "finals": {}}
+    confs = [r.get("confidence") for r in records.values() if r.get("confidence") is not None]
+    models = Counter(r.get("model") for r in records.values() if r.get("model"))
+    for path in sorted((out_dir / "rows").glob("routes__ntrex__*.jsonl")):
+        dkey = path.stem.split("__")[-1]
+        rows = {r["item_id"]: r for r in read_jsonl(path)}
+        llm_path = JUDGE_DIR / main / "rows" / path.name
+        llm = {r["item_id"]: r for r in read_jsonl(llm_path)} if llm_path.exists() else {}
+        both = [i for i in rows if i in llm]
+        dconf = [r.get("confidence") for r in records.values()
+                 if r.get("direction") == dkey and r.get("testset") == "ntrex" and r.get("confidence") is not None]
         out["directions"][dkey] = {
-            "n": len(items),
-            "fleiss_kappa": fleiss_kappa(ratings),
-            "pairwise_cohen": {f"{a} vs {b}": cohen_kappa([v[a] for _, v in items], [v[b] for _, v in items])
-                               for a, b in combinations(members, 2)},
-            "majority": dict(Counter(majority)),
-            "unanimous_share": sum(len(set(r)) == 1 for r in ratings) / len(ratings),
+            "n": len(rows), "final_counts": dict(Counter(r["final"] for r in rows.values())),
+            "kappa_vs_llm": cohen_kappa([rows[i]["final"] for i in both], [llm[i]["final"] for i in both]) if both else None,
+            "agreement_vs_llm": (sum(rows[i]["final"] == llm[i]["final"] for i in both) / len(both)) if both else None,
+            "mean_confidence": (sum(dconf) / len(dconf)) if dconf else None,
+            "low_confidence_share": (sum(c < out["threshold"] for c in dconf) / len(dconf)) if dconf else None,
+            "model": models.most_common(1)[0][0] if models else None,
         }
-        print(f"[council] {dkey}: Fleiss kappa {out['directions'][dkey]['fleiss_kappa']:.2f}  majority {dict(Counter(majority))}")
-    write_json(JUDGE_DIR / "council.json", out)
-
-
-def jev(cfg, systems, llm_rows, llm_tag):
-    if not os.environ.get("TYPESAFE_API_KEY"):
-        print("[jev] TYPESAFE_API_KEY not set; skipping the JEV cascade")
-        return
-    backend = JEVJudge()
-    out = {}
-    for (system, testset, dkey), rows in llm_rows.items():
-        direction = Direction.parse(dkey)
-        pairs = build_pairs(cfg, system, testset, direction, cfg["judge"]["max_items"])
-        by_id = {r["item_id"]: r for r in rows}
-        res = protocol.jev_cascade(pairs, backend, lang_name(cfg, direction.src), lang_name(cfg, direction.tgt),
-                                   cfg["judge"]["jev_threshold"], JUDGE_DIR / "cache" / "jev.jsonl")
-        acc = [r for r in res if r["accepted"]]
-        both = [r for r in res if r["llm_final"] is not None]
-        out.setdefault(system, {}).setdefault(testset, {})[dkey] = {
-            "n": len(res), "accepted_share": len(acc) / len(res) if res else None,
-            "escalated": len(res) - len(acc),
-            "kappa_jev_vs_llm": cohen_kappa([r["jev"] for r in both], [r["llm_final"] for r in both]),
-            "cascade_counts": dict(Counter(r["cascade"] for r in res)),
-            "rows": res,
-        }
-        print(f"[jev] {system} {testset} {dkey}: accepted {len(acc)}/{len(res)}  cascade {dict(Counter(r['cascade'] for r in res))}")
-        _ = by_id
+        out["finals"][dkey] = {i: r["final"] for i, r in rows.items()}
+    out["mean_confidence_all"] = (sum(confs) / len(confs)) if confs else None
     write_json(JUDGE_DIR / "jev.json", out)
+    print("wrote results/judge/jev.json")
 
 
 if __name__ == "__main__":

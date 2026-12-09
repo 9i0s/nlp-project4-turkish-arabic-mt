@@ -67,16 +67,18 @@ def main():
                    f"(a difference below {args.margin_chrf:g} chrF++ or {args.margin_bleu:g} BLEU counts as a tie). "
                    "Agreement is over items where both sides pick a route.", ""]
     examples = []
-    for tag_dir in sorted(p for p in (JUDGE_DIR / "rows").glob("*") if p.is_dir()):
-        tag = tag_dir.name
+    routes = next(c for c in cfg["judge"]["comparisons"] if c["name"] == "routes")
+    for tag_dir in sorted(p for p in JUDGE_DIR.glob("*/rows") if p.is_dir()):
+        tag = tag_dir.parent.name
         if tag.startswith("mock"):
             continue
         md += [f"## Judge `{tag}`", "",
                "| System | Direction | Judged | Judge: direct / pivot / tie / review | chrF++ prefers direct / pivot / tie "
                "| Agreement with chrF++ (both decisive) | Agreement with BLEU | κ judge vs chrF++ (3 labels) |",
                "|---|---|---|---|---|---|---|---|"]
-        for path in sorted(tag_dir.glob("*__ntrex__*.jsonl")):
-            system, _, dkey = path.stem.split("__")
+        for path in sorted(tag_dir.glob("routes__ntrex__*.jsonl")):
+            _, _, dkey = path.stem.split("__")
+            system = routes["a"][0]
             direction = Direction.parse(dkey)
             rows = read_jsonl(path)
             ts = load_testset(cfg, "ntrex", direction)
@@ -118,7 +120,7 @@ def main():
     if examples:
         md += ["## The sharpest disagreements", "",
                "Items where the judge picked one route and chrF++ preferred the other by the widest margin. "
-               "The judge's reasoning is quoted from its blind pass. Read them before trusting either side: "
+               "The judge's reasoning is quoted from round 1. Read them before trusting either side: "
                "sometimes the reference itself carries the error, sometimes the judge misses one.", ""]
         for tag, system, arrow, r, d, src, en, dt, pv, ref in examples:
             md += [f"### {system} · {arrow} · item {r['item_id']}", "",
@@ -128,7 +130,7 @@ def main():
             if en is not None:
                 md.append(f"| English (pivot leg 1) | {cell(en)} |")
             md += [f"| Direct | {cell(dt)} |", f"| Pivot | {cell(pv)} |", f"| Reference | {cell(ref)} |", "",
-                   f"> {cell(r.get('rationale_blind', ''))}", ""]
+                   f"> {cell(r.get('rationale_round1', ''))}", ""]
     write_json(JUDGE_DIR / "metric_agreement.json", out)
     (results_dir() / "JUDGE_VS_METRIC.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[:40]))
