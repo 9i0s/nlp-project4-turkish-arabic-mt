@@ -167,3 +167,24 @@ def test_prompt_schema_is_strict():
     system, user = prompts.build("Turkish", "Arabic", "src", "a", "b", reference="ref")
     assert "<reference>" in user and "participants" in user
     json.dumps(prompts.schema(True))
+
+
+# --------------------------------------------------------------------------- API request shapes
+
+def test_anthropic_requests_match_installed_sdk_signature(monkeypatch):
+    """Every keyword we send must exist on the installed SDK's messages.create (SDK 2.x dropped
+    sampling parameters such as temperature)."""
+    import inspect
+
+    anthropic = pytest.importorskip("anthropic")
+    from mt4.judge import prompts
+    from mt4.judge.backends import AnthropicJudge
+    from mt4.translate import ClaudeTranslator
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-used")
+    allowed = set(inspect.signature(anthropic.resources.messages.Messages.create).parameters)
+    judge_kwargs = AnthropicJudge("claude-haiku-5-5").request("sys", "user", True)
+    assert set(judge_kwargs) <= allowed, set(judge_kwargs) - allowed
+    tr_kwargs = ClaudeTranslator(CFG, "claude_haiku").request("prompt", {"type": "object"})
+    assert set(tr_kwargs) <= allowed, set(tr_kwargs) - allowed
+    assert judge_kwargs["output_config"]["format"]["schema"] == prompts.schema(True)

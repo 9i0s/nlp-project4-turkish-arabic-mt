@@ -174,6 +174,10 @@ class ClaudeTranslator(Translator):
     def _variety(self, code: str) -> str:
         return self.cfg["languages"][code]["variety"]
 
+    def request(self, prompt: str, schema: dict) -> dict:
+        return dict(model=self.model, max_tokens=8192, messages=[{"role": "user", "content": prompt}],
+                    output_config={"format": {"type": "json_schema", "schema": schema}})
+
     def _call(self, segments: list[str], src: str, tgt: str) -> list[str]:
         schema = {
             "type": "object",
@@ -190,11 +194,7 @@ class ClaudeTranslator(Translator):
             f"Return exactly {len(segments)} translations in the same order.\n\n"
             + json.dumps(numbered, ensure_ascii=False)
         )
-        resp = self.client.messages.create(
-            model=self.model, max_tokens=8192, temperature=0.0,
-            messages=[{"role": "user", "content": prompt}],
-            output_config={"format": {"type": "json_schema", "schema": schema}},
-        )
+        resp = self.client.messages.create(**self.request(prompt, schema))
         text = next(b.text for b in resp.content if b.type == "text")
         return json.loads(text)["translations"]
 

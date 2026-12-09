@@ -40,30 +40,26 @@ def _retry(fn, attempts: int = 6):
 
 
 class AnthropicJudge(JudgeBackend):
+    """Claude through the Anthropic Messages API with structured JSON output.
+
+    Current SDKs (2.x) expose no sampling parameters on messages.create, so `temperature` is not sent;
+    run-to-run variation is what the swap pass and the kappa statistics measure."""
+
     def __init__(self, model: str, temperature: float = 0.0, max_tokens: int = 1500):
         import anthropic
 
-        self.anthropic = anthropic
         self.name = model
         self.model = model
-        self.temperature = temperature
         self.max_tokens = max_tokens
         self.client = anthropic.Anthropic(max_retries=8)
-        self._use_temperature = True
+
+    def request(self, system: str, user: str, with_reference: bool) -> dict:
+        return dict(model=self.model, max_tokens=self.max_tokens, system=system,
+                    messages=[{"role": "user", "content": user}],
+                    output_config={"format": {"type": "json_schema", "schema": prompts.schema(with_reference)}})
 
     def judge(self, system: str, user: str, with_reference: bool) -> dict:
-        kwargs = dict(model=self.model, max_tokens=self.max_tokens, system=system,
-                      messages=[{"role": "user", "content": user}],
-                      output_config={"format": {"type": "json_schema", "schema": prompts.schema(with_reference)}})
-        if self._use_temperature:
-            kwargs["temperature"] = self.temperature
-        try:
-            resp = self.client.messages.create(**kwargs)
-        except self.anthropic.BadRequestError as exc:
-            if "temperature" in str(exc) and self._use_temperature:
-                self._use_temperature = False      # some models fix their own sampling settings
-                return self.judge(system, user, with_reference)
-            raise
+        resp = self.client.messages.create(**self.request(system, user, with_reference))
         if resp.stop_reason == "refusal":
             return {"verdict": "review", "rationale": "model refused", "needs_more_context": False,
                     "confidence": "low", "_usage": _usage(resp)}
