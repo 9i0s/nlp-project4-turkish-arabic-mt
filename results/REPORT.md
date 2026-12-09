@@ -93,22 +93,15 @@ Items where the direct and pivot outputs differ on the fact checks:
 
 ![challenge_nllb600m](figures/challenge_nllb600m.png)
 
-**NLLB-200 distilled 600M, Arabic → Turkish**: Direct 13/23, English pivot 15/23, Oracle pivot (human English) 21/23
+**NLLB-200 distilled 600M, Arabic → Turkish**: Direct 13/23, English pivot 14/23, Oracle pivot (human English) 21/23
 
 | Item | Category | Direct | Pivot | What failed |
 |---|---|---|---|---|
-| ar-tr-10 | idiom | ✗ Seçim hazırlıkları ayak ve bacaklarla yürütülüyor. | ✓ Seçimlere hazırlıklar yürüyerek ve yürüyerek gerçekleşiyor. | contains forbidden: ayak; contains forbidden: bacak |
 | ar-tr-20 | negation | ✓ Ay sonuna kadar başvurular kabul edilir, gecikmiş başvurular kabul edilmez. | ✗ Başvurular ay sonuna kadar kabul edilir ve geç başvurular yapılmaz. | missing one of: edilmez | edilmeyecek | edilmiyor | kabul görmez | alınmaz | alınmayacak | kabul edilmeyecektir |
 | ar-tr-21 | names places | ✗ Bakan Perşembe günü Ankara'da Türk eşliğinde buluştu. | ✓ Bakan Perşembe günü Ankara'da Türk meslektaşıyla görüştü. | missing one of: mevkidaş | muadil | meslektaş | karşılığı |
 | ar-tr-22 | numbers | ✗ Suriye'deki 120 öğrenci bu yıl burs aldı. | ✓ Bu yıl 120 Suriyeli öğrenci burs aldı. | missing one of: suriyeli |
 
-**NLLB-200 distilled 600M, Turkish → Arabic**: Direct 23/43, English pivot 22/43, Oracle pivot (human English) 29/43
-
-| Item | Category | Direct | Pivot | What failed |
-|---|---|---|---|---|
-| tr-ar-08 | gender pronoun | ✗ لقد أتت السيدة (آيشي) وقعت على الطلب | ✓ السيدة عائشة قد وصلت وقعت على نموذج الطلب | missing one of: عائشه | ايشه | عايشه | آيشه |
-| tr-ar-28 | idiom | ✓ لم يستمع السلطات إلى شكاوى الضوضاء | ✗ السلطات لم تستمع إلى شكاوى الضوضاء. | missing one of: تجاهل | لم يكترث | لم يبال | لم يلتفت | لم يعيروا | لم يهتم | لم يصغ | لم يستمع |
-| tr-ar-39 | register | ✓ من فضلك أحضر بطاقة الهوية معك | ✗ من فضلك احضر بطاقتك الشخصية معك | missing one of: هوي |
+**NLLB-200 distilled 600M, Turkish → Arabic**: Direct 24/43, English pivot 24/43, Oracle pivot (human English) 31/43
 
 **M2M100 418M, Arabic → Turkish**: Direct 12/23, English pivot 13/23, Oracle pivot (human English) 17/23
 
@@ -116,15 +109,11 @@ Items where the direct and pivot outputs differ on the fact checks:
 |---|---|---|---|---|
 | ar-tr-02 | role | ✗ Okul otobüsleri bir ay sürdü. | ✓ Belediye, okul otobüsleri bir ay boyunca terk ediyor. | missing one of: belediye |
 
-**M2M100 418M, Turkish → Arabic**: Direct 22/43, English pivot 21/43, Oracle pivot (human English) 26/43
+**M2M100 418M, Turkish → Arabic**: Direct 24/43, English pivot 23/43, Oracle pivot (human English) 27/43
 
 | Item | Category | Direct | Pivot | What failed |
 |---|---|---|---|---|
-| tr-ar-01 | role | ✗ وأعطى المتحف اللوحة للمدينة لمدة عامين. | ✓ وقد استأجر المتحف اللوحة إلى البلدية لمدة عامين. | missing one of: بلدي |
-| tr-ar-02 | role | ✓ قررت البلدية اثنين من اللوحات من المتحف. | ✗ وقد استأجرت المدينة اثنين من اللوحات من المتحف. | missing one of: بلدي |
-| tr-ar-04 | role | ✗ استأجر المالك الشقة لطلاب الجامعة. | ✓ استأجر صاحب الشقة للطالب. | missing one of: طالب |
 | tr-ar-27 | idiom | ✓ سكان الحي ينتظرون بفارغ الصبر افتتاح الحديقة الجديدة. | ✗ وتتطلع السكان إلى افتتاح الحديقة الجديدة. | missing one of: بفارغ الصبر | بشوق | بلهفه | بترقب | متشوق | بشغف |
-| tr-ar-28 | idiom | ✓ ولم يستمع السلطات إلى الشكاوى الصاخبة. | ✗ ولم تستمع السلطات إلى الشكاوى الصاخبة. | missing one of: تجاهل | لم يكترث | لم يبال | لم يلتفت | لم يعيروا | لم يهتم | لم يصغ | لم يستمع |
 | tr-ar-32 | modality | ✓ يمكن إغلاق المدارس غدا بسبب الثلوج. | ✗ غداً إجازة المدرسة ممكنة. | missing one of: قد | ربما | محتمل | يحتمل | المحتمل | امكانيه | يمكن; missing one of: ثلج | ثلوج |
 | tr-ar-41 | negation | ✗ لا تستخدم المصعد أثناء الزلزال ، اذهب إلى أقرب منطقة تجميع. | ✓ لا تستخدم المصعد أثناء الزلزال ، اذهب إلى أقرب منطقة تجمع. | missing one of: تجمع |
 

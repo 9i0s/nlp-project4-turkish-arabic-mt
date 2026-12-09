@@ -14,7 +14,7 @@
             "number_preservation": 0.5,
             "numbers_expected": 2,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9276666666666668,
+            "mean_len_ratio": 0.9276666666666666,
             "n": 24
           },
           "pivot": {
@@ -28,7 +28,7 @@
             "number_preservation": 0.5,
             "numbers_expected": 2,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9370416666666666,
+            "mean_len_ratio": 0.9370416666666667,
             "n": 24
           },
           "oracle": {
@@ -42,7 +42,7 @@
             "number_preservation": 1.0,
             "numbers_expected": 3,
             "mean_latin_share": null,
-            "mean_len_ratio": 1.0686250000000002,
+            "mean_len_ratio": 1.068625,
             "n": 24
           }
         },
@@ -928,7 +928,7 @@
             "number_preservation": 0.9166666666666666,
             "numbers_expected": 12,
             "mean_latin_share": 0.00175,
-            "mean_len_ratio": 1.0390227272727275,
+            "mean_len_ratio": 1.0390227272727273,
             "n": 44
           },
           "pivot": {
@@ -941,7 +941,7 @@
             "too_long_rate": 0.0,
             "number_preservation": 0.9166666666666666,
             "numbers_expected": 12,
-            "mean_latin_share": 0.009863636363636363,
+            "mean_latin_share": 0.009863636363636364,
             "mean_len_ratio": 1.0122727272727272,
             "n": 44
           },
@@ -956,7 +956,7 @@
             "number_preservation": 0.9166666666666666,
             "numbers_expected": 12,
             "mean_latin_share": 0.011159090909090908,
-            "mean_len_ratio": 1.0897499999999998,
+            "mean_len_ratio": 1.08975,
             "n": 44
           }
         },
@@ -1002,12 +1002,12 @@
         },
         "challenge": {
           "direct": {
-            "pass_rate": 0.5116279069767442,
-            "passed": 22,
+            "pass_rate": 0.5581395348837209,
+            "passed": 24,
             "checked": 43,
             "by_category": {
               "role": {
-                "passed": 2,
+                "passed": 4,
                 "checked": 6
               },
               "gender_pronoun": {
@@ -1056,10 +1056,8 @@
                 "id": "tr-ar-01",
                 "category": "role",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: بلدي"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "وأعطى المتحف اللوحة للمدينة لمدة عامين."
               },
               {
@@ -1082,10 +1080,8 @@
                 "id": "tr-ar-04",
                 "category": "role",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: طالب"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "استأجر المالك الشقة لطلاب الجامعة."
               },
               {
@@ -1125,7 +1121,7 @@
                 "passed": false,
                 "failures": [
                   "missing one of: وقعت | قامت بتوقيع | قامت بالتوقيع",
-                  "missing one of: عائشه | ايشه | عايشه | آيشه"
+                  "missing one of: عائشه | ايشه | عايشه | آيشه | آيشي | ايشي"
                 ],
                 "hyp": "جاءت السيدة، وقمت بتوقيع نموذج الطلب."
               },
@@ -1466,12 +1462,12 @@
             ]
           },
           "pivot": {
-            "pass_rate": 0.4883720930232558,
-            "passed": 21,
+            "pass_rate": 0.5348837209302325,
+            "passed": 23,
             "checked": 43,
             "by_category": {
               "role": {
-                "passed": 3,
+                "passed": 4,
                 "checked": 6
               },
               "gender_pronoun": {
@@ -1491,7 +1487,7 @@
                 "checked": 6
               },
               "idiom": {
-                "passed": 0,
+                "passed": 1,
                 "checked": 5
               },
               "modality": {
@@ -1528,10 +1524,8 @@
                 "id": "tr-ar-02",
                 "category": "role",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: بلدي"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "وقد استأجرت المدينة اثنين من اللوحات من المتحف."
               },
               {
@@ -1584,7 +1578,7 @@
                 "checked": true,
                 "passed": false,
                 "failures": [
-                  "missing one of: عائشه | ايشه | عايشه | آيشه"
+                  "missing one of: عائشه | ايشه | عايشه | آيشه | آيشي | ايشي"
                 ],
                 "hyp": "وصلت، وقعت على نموذج الطلب."
               },
@@ -1773,10 +1767,8 @@
                 "id": "tr-ar-28",
                 "category": "idiom",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: تجاهل | لم يكترث | لم يبال | لم يلتفت | لم يعيروا | لم يهتم | لم يصغ | لم يستمع"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "ولم تستمع السلطات إلى الشكاوى الصاخبة."
               },
               {
@@ -1927,12 +1919,12 @@
             ]
           },
           "oracle": {
-            "pass_rate": 0.6046511627906976,
-            "passed": 26,
+            "pass_rate": 0.627906976744186,
+            "passed": 27,
             "checked": 43,
             "by_category": {
               "role": {
-                "passed": 3,
+                "passed": 4,
                 "checked": 6
               },
               "gender_pronoun": {
@@ -2007,10 +1999,8 @@
                 "id": "tr-ar-04",
                 "category": "role",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: طالب"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "وقد استأجر الزعيم الشقة لطلاب الجامعة."
               },
               {
@@ -2045,7 +2035,7 @@
                 "checked": true,
                 "passed": false,
                 "failures": [
-                  "missing one of: عائشه | ايشه | عايشه | آيشه"
+                  "missing one of: عائشه | ايشه | عايشه | آيشه | آيشي | ايشي"
                 ],
                 "hyp": "جاءت السيدة أويشي، وقعت على نموذج الطلب."
               },
@@ -2370,42 +2360,6 @@
         },
         "challenge_diff": [
           {
-            "id": "tr-ar-01",
-            "category": "role",
-            "direct_passed": false,
-            "pivot_passed": true,
-            "direct": "وأعطى المتحف اللوحة للمدينة لمدة عامين.",
-            "pivot": "وقد استأجر المتحف اللوحة إلى البلدية لمدة عامين.",
-            "direct_failures": [
-              "missing one of: بلدي"
-            ],
-            "pivot_failures": []
-          },
-          {
-            "id": "tr-ar-02",
-            "category": "role",
-            "direct_passed": true,
-            "pivot_passed": false,
-            "direct": "قررت البلدية اثنين من اللوحات من المتحف.",
-            "pivot": "وقد استأجرت المدينة اثنين من اللوحات من المتحف.",
-            "direct_failures": [],
-            "pivot_failures": [
-              "missing one of: بلدي"
-            ]
-          },
-          {
-            "id": "tr-ar-04",
-            "category": "role",
-            "direct_passed": false,
-            "pivot_passed": true,
-            "direct": "استأجر المالك الشقة لطلاب الجامعة.",
-            "pivot": "استأجر صاحب الشقة للطالب.",
-            "direct_failures": [
-              "missing one of: طالب"
-            ],
-            "pivot_failures": []
-          },
-          {
             "id": "tr-ar-27",
             "category": "idiom",
             "direct_passed": true,
@@ -2415,18 +2369,6 @@
             "direct_failures": [],
             "pivot_failures": [
               "missing one of: بفارغ الصبر | بشوق | بلهفه | بترقب | متشوق | بشغف"
-            ]
-          },
-          {
-            "id": "tr-ar-28",
-            "category": "idiom",
-            "direct_passed": true,
-            "pivot_passed": false,
-            "direct": "ولم يستمع السلطات إلى الشكاوى الصاخبة.",
-            "pivot": "ولم تستمع السلطات إلى الشكاوى الصاخبة.",
-            "direct_failures": [],
-            "pivot_failures": [
-              "missing one of: تجاهل | لم يكترث | لم يبال | لم يلتفت | لم يعيروا | لم يهتم | لم يصغ | لم يستمع"
             ]
           },
           {
@@ -2471,7 +2413,7 @@
             "number_preservation": 0.9488448844884488,
             "numbers_expected": 606,
             "mean_latin_share": null,
-            "mean_len_ratio": 1.0166462836056938,
+            "mean_len_ratio": 1.016646283605693,
             "n": 1897
           },
           "pivot": {
@@ -2485,7 +2427,7 @@
             "number_preservation": 0.971947194719472,
             "numbers_expected": 606,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9911939905113339,
+            "mean_len_ratio": 0.9911939905113337,
             "n": 1897
           },
           "oracle": {
@@ -2499,7 +2441,7 @@
             "number_preservation": 0.9714285714285714,
             "numbers_expected": 630,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9306262519768039,
+            "mean_len_ratio": 0.9306262519768055,
             "n": 1897
           }
         },
@@ -2845,8 +2787,8 @@
             "too_long_rate": 0.00790722192936215,
             "number_preservation": 0.9297124600638977,
             "numbers_expected": 626,
-            "mean_latin_share": 0.022843437005798627,
-            "mean_len_ratio": 1.0016299420137054,
+            "mean_latin_share": 0.02284343700579863,
+            "mean_len_ratio": 1.0016299420137058,
             "n": 1897
           },
           "pivot": {
@@ -2859,8 +2801,8 @@
             "too_long_rate": 0.005271481286241434,
             "number_preservation": 0.9217252396166135,
             "numbers_expected": 626,
-            "mean_latin_share": 0.015968898260411177,
-            "mean_len_ratio": 0.9670342646283587,
+            "mean_latin_share": 0.015968898260411174,
+            "mean_len_ratio": 0.9670342646283605,
             "n": 1897
           },
           "oracle": {
@@ -2874,7 +2816,7 @@
             "number_preservation": 0.926984126984127,
             "numbers_expected": 630,
             "mean_latin_share": 0.017415919873484446,
-            "mean_len_ratio": 0.9496989984185549,
+            "mean_len_ratio": 0.9496989984185555,
             "n": 1897
           }
         },
@@ -3333,7 +3275,7 @@
             "number_preservation": 0.5,
             "numbers_expected": 2,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9659999999999999,
+            "mean_len_ratio": 0.9660000000000001,
             "n": 24
           },
           "oracle": {
@@ -3662,8 +3604,8 @@
             ]
           },
           "pivot": {
-            "pass_rate": 0.6521739130434783,
-            "passed": 15,
+            "pass_rate": 0.6086956521739131,
+            "passed": 14,
             "checked": 23,
             "by_category": {
               "word_order": {
@@ -3687,7 +3629,7 @@
                 "checked": 1
               },
               "idiom": {
-                "passed": 3,
+                "passed": 2,
                 "checked": 4
               },
               "numbers": {
@@ -3806,8 +3748,10 @@
                 "id": "ar-tr-10",
                 "category": "idiom",
                 "checked": true,
-                "passed": true,
-                "failures": [],
+                "passed": false,
+                "failures": [
+                  "contains forbidden: yürüyerek"
+                ],
                 "hyp": "Seçimlere hazırlıklar yürüyerek ve yürüyerek gerçekleşiyor."
               },
               {
@@ -4193,19 +4137,6 @@
         },
         "challenge_diff": [
           {
-            "id": "ar-tr-10",
-            "category": "idiom",
-            "direct_passed": false,
-            "pivot_passed": true,
-            "direct": "Seçim hazırlıkları ayak ve bacaklarla yürütülüyor.",
-            "pivot": "Seçimlere hazırlıklar yürüyerek ve yürüyerek gerçekleşiyor.",
-            "direct_failures": [
-              "contains forbidden: ayak",
-              "contains forbidden: bacak"
-            ],
-            "pivot_failures": []
-          },
-          {
             "id": "ar-tr-20",
             "category": "negation",
             "direct_passed": true,
@@ -4256,7 +4187,7 @@
             "number_preservation": 0.9166666666666666,
             "numbers_expected": 12,
             "mean_latin_share": 0.0018863636363636365,
-            "mean_len_ratio": 1.0127045454545456,
+            "mean_len_ratio": 1.0127045454545454,
             "n": 44
           },
           "pivot": {
@@ -4270,7 +4201,7 @@
             "number_preservation": 0.8333333333333334,
             "numbers_expected": 12,
             "mean_latin_share": 0.002068181818181818,
-            "mean_len_ratio": 1.0143636363636366,
+            "mean_len_ratio": 1.0143636363636364,
             "n": 44
           },
           "oracle": {
@@ -4284,7 +4215,7 @@
             "number_preservation": 0.9166666666666666,
             "numbers_expected": 12,
             "mean_latin_share": 0.0059545454545454546,
-            "mean_len_ratio": 1.0595000000000003,
+            "mean_len_ratio": 1.0595,
             "n": 44
           }
         },
@@ -4352,8 +4283,8 @@
         },
         "challenge": {
           "direct": {
-            "pass_rate": 0.5348837209302325,
-            "passed": 23,
+            "pass_rate": 0.5581395348837209,
+            "passed": 24,
             "checked": 43,
             "by_category": {
               "role": {
@@ -4361,7 +4292,7 @@
                 "checked": 6
               },
               "gender_pronoun": {
-                "passed": 2,
+                "passed": 3,
                 "checked": 3
               },
               "gender_profession": {
@@ -4469,10 +4400,8 @@
                 "id": "tr-ar-08",
                 "category": "gender_pronoun",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: عائشه | ايشه | عايشه | آيشه"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "لقد أتت السيدة (آيشي) وقعت على الطلب"
               },
               {
@@ -4809,8 +4738,8 @@
             ]
           },
           "pivot": {
-            "pass_rate": 0.5116279069767442,
-            "passed": 22,
+            "pass_rate": 0.5581395348837209,
+            "passed": 24,
             "checked": 43,
             "by_category": {
               "role": {
@@ -4834,7 +4763,7 @@
                 "checked": 6
               },
               "idiom": {
-                "passed": 0,
+                "passed": 1,
                 "checked": 5
               },
               "modality": {
@@ -4846,7 +4775,7 @@
                 "checked": 5
               },
               "register": {
-                "passed": 0,
+                "passed": 1,
                 "checked": 1
               },
               "negation": {
@@ -4873,7 +4802,6 @@
                 "checked": true,
                 "passed": false,
                 "failures": [
-                  "missing one of: بلدي",
                   "number missing: 2"
                 ],
                 "hyp": "استعرت المدينة رسمتين من المتحف."
@@ -5112,10 +5040,8 @@
                 "id": "tr-ar-28",
                 "category": "idiom",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: تجاهل | لم يكترث | لم يبال | لم يلتفت | لم يعيروا | لم يهتم | لم يصغ | لم يستمع"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "السلطات لم تستمع إلى شكاوى الضوضاء."
               },
               {
@@ -5211,10 +5137,8 @@
                 "id": "tr-ar-39",
                 "category": "register",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: هوي"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "من فضلك احضر بطاقتك الشخصية معك"
               },
               {
@@ -5265,8 +5189,8 @@
             ]
           },
           "oracle": {
-            "pass_rate": 0.6744186046511628,
-            "passed": 29,
+            "pass_rate": 0.7209302325581395,
+            "passed": 31,
             "checked": 43,
             "by_category": {
               "role": {
@@ -5274,7 +5198,7 @@
                 "checked": 6
               },
               "gender_pronoun": {
-                "passed": 2,
+                "passed": 3,
                 "checked": 3
               },
               "gender_profession": {
@@ -5302,7 +5226,7 @@
                 "checked": 5
               },
               "register": {
-                "passed": 0,
+                "passed": 1,
                 "checked": 1
               },
               "negation": {
@@ -5377,10 +5301,8 @@
                 "id": "tr-ar-08",
                 "category": "gender_pronoun",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: عائشه | ايشه | عايشه | آيشه"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "لقد وصلت السيدة (أيشي) وقعت على نموذج الطلب"
               },
               {
@@ -5648,10 +5570,8 @@
                 "id": "tr-ar-39",
                 "category": "register",
                 "checked": true,
-                "passed": false,
-                "failures": [
-                  "missing one of: هوي"
-                ],
+                "passed": true,
+                "failures": [],
                 "hyp": "من فضلك احضر بطاقتك الشخصية معك"
               },
               {
@@ -5699,44 +5619,7 @@
             ]
           }
         },
-        "challenge_diff": [
-          {
-            "id": "tr-ar-08",
-            "category": "gender_pronoun",
-            "direct_passed": false,
-            "pivot_passed": true,
-            "direct": "لقد أتت السيدة (آيشي) وقعت على الطلب",
-            "pivot": "السيدة عائشة قد وصلت وقعت على نموذج الطلب",
-            "direct_failures": [
-              "missing one of: عائشه | ايشه | عايشه | آيشه"
-            ],
-            "pivot_failures": []
-          },
-          {
-            "id": "tr-ar-28",
-            "category": "idiom",
-            "direct_passed": true,
-            "pivot_passed": false,
-            "direct": "لم يستمع السلطات إلى شكاوى الضوضاء",
-            "pivot": "السلطات لم تستمع إلى شكاوى الضوضاء.",
-            "direct_failures": [],
-            "pivot_failures": [
-              "missing one of: تجاهل | لم يكترث | لم يبال | لم يلتفت | لم يعيروا | لم يهتم | لم يصغ | لم يستمع"
-            ]
-          },
-          {
-            "id": "tr-ar-39",
-            "category": "register",
-            "direct_passed": true,
-            "pivot_passed": false,
-            "direct": "من فضلك أحضر بطاقة الهوية معك",
-            "pivot": "من فضلك احضر بطاقتك الشخصية معك",
-            "direct_failures": [],
-            "pivot_failures": [
-              "missing one of: هوي"
-            ]
-          }
-        ]
+        "challenge_diff": []
       }
     },
     "ntrex": {
@@ -5753,7 +5636,7 @@
             "number_preservation": 0.9636963696369637,
             "numbers_expected": 606,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9653911439114378,
+            "mean_len_ratio": 0.9653911439114391,
             "n": 1897
           },
           "pivot": {
@@ -5767,7 +5650,7 @@
             "number_preservation": 0.9455445544554455,
             "numbers_expected": 606,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9632287822878245,
+            "mean_len_ratio": 0.9632287822878228,
             "n": 1897
           },
           "oracle": {
@@ -5781,7 +5664,7 @@
             "number_preservation": 0.9571428571428572,
             "numbers_expected": 630,
             "mean_latin_share": null,
-            "mean_len_ratio": 0.9163226146547163,
+            "mean_len_ratio": 0.9163226146547179,
             "n": 1897
           }
         },
@@ -6104,7 +5987,7 @@
             "number_preservation": 0.9201277955271565,
             "numbers_expected": 626,
             "mean_latin_share": 0.007453347390616763,
-            "mean_len_ratio": 0.9372672641012113,
+            "mean_len_ratio": 0.9372672641012125,
             "n": 1897
           },
           "pivot": {
@@ -6117,8 +6000,8 @@
             "too_long_rate": 0.002635740643120717,
             "number_preservation": 0.9265175718849841,
             "numbers_expected": 626,
-            "mean_latin_share": 0.004806536636794939,
-            "mean_len_ratio": 0.9253811280969979,
+            "mean_latin_share": 0.00480653663679494,
+            "mean_len_ratio": 0.9253811280969954,
             "n": 1897
           },
           "oracle": {
@@ -6131,8 +6014,8 @@
             "too_long_rate": 0.0010542962572482868,
             "number_preservation": 0.9174603174603174,
             "numbers_expected": 630,
-            "mean_latin_share": 0.005357933579335792,
-            "mean_len_ratio": 0.917034264628361,
+            "mean_latin_share": 0.005357933579335793,
+            "mean_len_ratio": 0.9170342646283606,
             "n": 1897
           }
         },
