@@ -33,9 +33,11 @@ def main():
             continue
         judge = {r["item_id"]: r for r in read_jsonl(rows_path)}
         human, machine, blind, disagreements = [], [], [], []
-        with open(sheet, encoding="utf-8-sig") as f:
+        labels_csv = ROOT / "review" / f"labels_{dkey}.csv"        # exported from review/review.html
+        source = labels_csv if labels_csv.exists() else sheet
+        with open(source, encoding="utf-8-sig") as f:
             for rec in csv.DictReader(f):
-                label = (rec.get("label (A/B/tie/review)") or "").strip()
+                label = (rec.get("label (A/B/tie/review)") or rec.get("label") or "").strip()
                 if not label:
                     continue
                 ab = key["items"][f"{dkey}|{rec['item_id']}"]
