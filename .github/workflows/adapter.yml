@@ -1,0 +1,61 @@
+name: adapter
+
+# Bonus "Train your own tagged model": LoRA adapters on the frozen NLLB-200 baseline (FARABI-style),
+# trained on Turkish-Arabic TED2020 (OPUS) in both directions with NLLB language tags. The adapter is
+# committed to adapters/; then run the translate workflow with systems=nllb600m_adapter to compare it
+# with the baseline on the frozen held-out items.
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Training time budget in minutes"
+        default: "290"
+      max_pairs:
+        description: "Training pairs sampled after filtering"
+        default: "60000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adapter
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+  TOKENIZERS_PARALLELISM: "false"
+  PYTHONUNBUFFERED: "1"
+  HF_CACHE_KEY: hf-nllb-200-distilled-600M-main-v2
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install transformers + PEFT + PyTorch (CPU)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-mt.txt -r requirements.txt
+      - name: Restore the Hugging Face model cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: ${{ env.HF_CACHE_KEY }}
+      - run: python scripts/prepare_data.py
+      - name: Train the adapter (base model frozen)
+        run: python scripts/train_adapter.py --minutes "${{ inputs.minutes }}" --max-pairs "${{ inputs.max_pairs }}"
+      - name: Commit the adapter and its training record
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add adapters || true
+          git commit -m "Adapter: LoRA on frozen NLLB-200 (Turkish-Arabic, tagged)" || echo "nothing to commit"
+          git pull --rebase --autostash
+          git push
