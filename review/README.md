@@ -13,3 +13,7 @@ in random A/B order; you do not know which one is the direct or the pivot output
 4. Do not open `calibration_key.json` before you finish (it reveals which route is A or B).
 5. Commit the filled CSVs; the `judge` workflow (or `python scripts/review_agreement.py`) reports
    Cohen's kappa with a 95% CI and lists every disagreement for inspection.
+
+**Easier: the review desk.** A private web page with the same 100 items (one at a time, Arabic shown
+right to left, keys 1–4) is published as a Claude artifact owned by the repository owner. Labels typed
+there are saved per reviewer, and Claude can read them back to run `scripts/review_agreement.py`.

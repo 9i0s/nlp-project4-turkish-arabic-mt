@@ -21,124 +21,159 @@ PAGE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 4 bilingual review</title>
+<title>Bilingual review desk</title>
+<meta name="claude:search" content="A blind review desk for comparing two machine translations of the same sentence, Turkish to Arabic and Arabic to Turkish. The reviewer reads the source, picks candidate A, B, a tie, or review when context is missing, and adds a note. It works like an exam answer sheet, one item at a time with keyboard shortcuts and a progress bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@500&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <style>
-  :root { --ink:#191919; --ink2:#5f5f5f; --line:#e4e4e4; --bg:#fafaf8; --card:#ffffff; --accent:#257de0; --done:#00895f; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#efefef; --ink2:#a3a3a3; --line:#333; --bg:#141414; --card:#1d1d1d; --accent:#4d9bf0; --done:#2fbf8f; } }
-  * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
-  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; z-index:2; }
-  header h1 { font-size:16px; margin:0 12px 0 0; }
-  select, button, textarea { font:inherit; color:inherit; }
-  select { padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
-  .progress { color:var(--ink2); font-size:14px; }
-  .bar { flex:1; min-width:120px; height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
-  .bar > div { height:100%; background:var(--done); width:0; transition:width .2s; }
-  main { max-width:920px; margin:0 auto; padding:24px; }
-  .help { color:var(--ink2); font-size:14px; margin:0 0 20px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:14px; }
-  .label { font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink2); margin-bottom:6px; }
-  .text { font-size:19px; white-space:pre-wrap; }
-  .text[dir=rtl] { font-size:21px; line-height:1.8; font-family: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", system-ui, sans-serif; }
-  .cands { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  @media (max-width:760px) { .cands { grid-template-columns:1fr; } }
-  .choices { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 10px; }
-  .choices button { flex:1; min-width:120px; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--card); cursor:pointer; }
-  .choices button kbd { color:var(--ink2); font-size:12px; margin-left:6px; }
-  .choices button.on { border-color:var(--accent); outline:2px solid var(--accent); }
-  textarea { width:100%; min-height:56px; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--card); }
-  nav { display:flex; justify-content:space-between; margin-top:16px; gap:10px; }
-  nav button, .export { padding:10px 16px; border-radius:10px; border:1px solid var(--line); background:var(--card); cursor:pointer; }
-  .export { background:var(--accent); color:#fff; border-color:var(--accent); }
-  .muted { color:var(--ink2); font-size:13px; }
+/* VOICE: calm annotation tool, exam-sheet clarity. IDEA: the YDS answer sheet from the lecture: pick the closer option.
+   PICTURE: the working desk itself, source on top, two candidates side by side, four big answer keys.
+   COLOUR and TYPE: white paper, ink, one ultramarine accent; Spectral for headings, Inter for UI, Noto Naskh for Arabic.
+   LAYOUT: one centred column up to 980px; candidates stack under 700px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--paper:light-dark(#f6f6f9,#151729);--ink:light-dark(#14110f,#eceaf4);--ink2:light-dark(#5b5866,#a6a3b8);--line:light-dark(#e2e1ea,#2a2c45);--acc:light-dark(#1d2bd8,#8b94ff);--ok:light-dark(#00704a,#4fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Bilingual review · Project 4</h1>
+<style>
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.top h1{font:500 22px/1.1 Spectral,Georgia,serif;margin:0 8px 0 0}
+.top select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.meter{flex:1 1 160px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.store{font-size:13px;color:var(--ink2)}
+</style>
+<header class="top">
+  <h1>Bilingual review desk</h1>
   <select id="dir" aria-label="Direction"></select>
-  <span class="progress" id="progress"></span>
-  <div class="bar" aria-hidden="true"><div id="barfill"></div></div>
-  <button class="export" id="export">Export labels CSV</button>
+  <div class="meter"><span id="count">0 labelled</span><div class="bar"><i id="fill"></i></div></div>
+  <span class="store" id="store">Saving in this browser</span>
 </header>
+<style>
+main{max-width:980px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 48px}
+.how{color:var(--ink2);margin:0 0 18px;max-width:70ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+.lab{font-size:13px;color:var(--ink2);margin-bottom:4px}
+.txt{font-size:19px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.txt[dir=rtl]{font:21px/1.9 "Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 12px}
+@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.keys button{min-height:56px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600}
+.keys button small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.keys button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.nav button,.copy{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.copy{background:var(--acc);border-color:var(--acc);color:#fff}
+.id{font-size:13px;color:var(--ink2);text-align:center}
+.foot{margin-top:28px;color:var(--ink2);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.msg{font-size:14px;color:var(--ok)}
+</style>
 <main>
-  <p class="help">Read the <b>source</b> first: who does what to whom, numbers, dates, names, negation. Then choose the candidate that keeps the meaning better.
-  Use <b>review</b> when the source cannot be decided without more context. Keys: <b>1</b> A · <b>2</b> B · <b>3</b> tie · <b>4</b> review · ← → move.</p>
-  <div class="card"><div class="label" id="srclabel">Source</div><div class="text" id="src" dir="auto"></div></div>
-  <div class="cands">
-    <div class="card"><div class="label">Candidate A</div><div class="text" id="a"></div></div>
-    <div class="card"><div class="label">Candidate B</div><div class="text" id="b"></div></div>
+  <p class="how">Read the <b>source</b> first: who does what to whom, numbers, dates, names, negation. Then pick the candidate that keeps the meaning better. You do not know which system wrote A or B. Choose <b>review</b> when the source cannot be decided without more context. Keys: 1 A, 2 B, 3 tie, 4 review, arrows to move.</p>
+  <section class="card"><div class="lab" id="srclab">Source</div><div class="txt" id="src" dir="auto"></div></section>
+  <div class="pair">
+    <section class="card"><div class="lab">Candidate A</div><div class="txt" id="a"></div></section>
+    <section class="card"><div class="lab">Candidate B</div><div class="txt" id="b"></div></section>
   </div>
-  <div class="choices" role="group" aria-label="Your verdict">
-    <button data-v="A">A is better <kbd>1</kbd></button>
-    <button data-v="B">B is better <kbd>2</kbd></button>
-    <button data-v="tie">Tie <kbd>3</kbd></button>
-    <button data-v="review">Review: needs context <kbd>4</kbd></button>
+  <div class="keys" role="group" aria-label="Your verdict">
+    <button data-v="A">A is better<small>key 1</small></button>
+    <button data-v="B">B is better<small>key 2</small></button>
+    <button data-v="tie">Tie<small>key 3</small></button>
+    <button data-v="review">Review<small>needs context, key 4</small></button>
   </div>
-  <textarea id="notes" placeholder="Notes (optional): what decided it?"></textarea>
-  <nav><button id="prev">← Previous</button><span class="muted" id="itemid"></span><button id="next">Next →</button></nav>
-  <p class="muted">Labels are saved in this browser only. When you finish a direction, press Export and commit the CSV to <code>review/</code> in the repository.</p>
+  <textarea id="notes" placeholder="Note (optional): what decided it?" aria-label="Note"></textarea>
+  <div class="nav"><button id="prev">Previous</button><span class="id" id="itemid"></span><button id="next">Next</button></div>
+  <div class="foot"><button class="copy" id="copy">Copy labels as CSV</button><span class="msg" id="msg" role="status"></span>
+  <span>Labels are blind to the system. When the desk says "Saved to the project", Claude can read them to compute Cohen's kappa.</span></div>
 </main>
 <script>
+{
 const DATA = __DATA__;
-const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-};
-const dirSel = document.getElementById("dir");
-let dkey = Object.keys(DATA)[0], idx = 0, labels = {};
-for (const k of Object.keys(DATA)) { const o = document.createElement("option"); o.value = k; o.textContent = DATA[k].title; dirSel.appendChild(o); }
-function load() { labels = store.get("p4-labels-" + dkey); idx = Math.min(idx, DATA[dkey].items.length - 1); render(); }
-function save() { store.set("p4-labels-" + dkey, labels); }
+const $ = id => document.getElementById(id);
+const local = {get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let dkey = Object.keys(DATA)[0], idx = 0, labels = {}, db = null, uid = null, unsub = null;
+for (const k of Object.keys(DATA)) { const o = document.createElement("option"); o.value = k; o.textContent = DATA[k].title; $("dir").appendChild(o); }
 function render() {
   const d = DATA[dkey], it = d.items[idx], lab = labels[it.item_id] || {};
-  document.getElementById("srclabel").textContent = "Source · " + d.src_name;
-  document.getElementById("src").textContent = it.source;
-  for (const side of ["a", "b"]) {
-    const el = document.getElementById(side);
-    el.textContent = it[side];
-    el.dir = d.tgt_rtl ? "rtl" : "ltr";
+  $("srclab").textContent = "Source, " + d.src_name;
+  $("src").textContent = it.source;
+  for (const s of ["a", "b"]) { $(s).textContent = it[s]; $(s).dir = d.tgt_rtl ? "rtl" : "ltr"; }
+  document.querySelectorAll(".keys button").forEach(b => b.classList.toggle("on", b.dataset.v === lab.label));
+  if (document.activeElement !== $("notes")) $("notes").value = lab.notes || "";
+  $("itemid").textContent = (idx + 1) + " of " + d.items.length + " · " + it.item_id;
+  const n = d.items.filter(x => (labels[x.item_id] || {}).label).length;
+  $("count").textContent = n + " of " + d.items.length + " labelled";
+  $("fill").style.width = (100 * n / d.items.length) + "%";
+}
+function key(item) { return uid + "__" + dkey + "__" + item; }
+function persist(item) {
+  const rec = labels[item] || {};
+  local.set("p4-labels-" + dkey, labels);
+  if (db && uid) {
+    db.doc("labels/" + key(item)).set({reviewer: uid, direction: dkey, item_id: item, label: rec.label || "", notes: rec.notes || "", ts: Date.now()})
+      .catch(() => { $("store").textContent = "Saving in this browser (project save refused)"; });
   }
-  document.querySelectorAll(".choices button").forEach(b => b.classList.toggle("on", b.dataset.v === lab.label));
-  document.getElementById("notes").value = lab.notes || "";
-  document.getElementById("itemid").textContent = (idx + 1) + " / " + d.items.length + " · " + it.item_id;
-  const n = d.items.filter(x => labels[x.item_id] && labels[x.item_id].label).length;
-  document.getElementById("progress").textContent = n + " of " + d.items.length + " labelled";
-  document.getElementById("barfill").style.width = (100 * n / d.items.length) + "%";
 }
 function choose(v) {
   const it = DATA[dkey].items[idx];
-  labels[it.item_id] = Object.assign({}, labels[it.item_id], { label: v });
-  save();
+  labels[it.item_id] = Object.assign({}, labels[it.item_id], {label: v});
+  persist(it.item_id);
   if (idx < DATA[dkey].items.length - 1) idx++;
   render();
 }
-document.querySelectorAll(".choices button").forEach(b => b.addEventListener("click", () => choose(b.dataset.v)));
-document.getElementById("notes").addEventListener("input", e => {
+function subscribe() {
+  if (unsub) { unsub(); unsub = null; }
+  labels = local.get("p4-labels-" + dkey);
+  render();
+  if (!db || !uid) return;
+  unsub = db.collection("labels").where("reviewer", "==", uid).onSnapshot(snap => {
+    for (const docSnap of snap.docs) {
+      const r = docSnap.data();
+      if (r.direction === dkey && r.label) labels[r.item_id] = {label: r.label, notes: r.notes};
+    }
+    render();
+  }, () => { $("store").textContent = "Saving in this browser"; });
+}
+document.querySelectorAll(".keys button").forEach(b => b.addEventListener("click", () => choose(b.dataset.v)));
+let noteTimer = null;
+$("notes").addEventListener("input", e => {
   const it = DATA[dkey].items[idx];
-  labels[it.item_id] = Object.assign({}, labels[it.item_id], { notes: e.target.value });
-  save();
+  labels[it.item_id] = Object.assign({}, labels[it.item_id], {notes: e.target.value});
+  clearTimeout(noteTimer); noteTimer = setTimeout(() => persist(it.item_id), 600);
 });
-document.getElementById("prev").onclick = () => { if (idx > 0) { idx--; render(); } };
-document.getElementById("next").onclick = () => { if (idx < DATA[dkey].items.length - 1) { idx++; render(); } };
-dirSel.onchange = () => { dkey = dirSel.value; idx = 0; load(); };
+$("prev").onclick = () => { if (idx > 0) { idx--; render(); } };
+$("next").onclick = () => { if (idx < DATA[dkey].items.length - 1) { idx++; render(); } };
+$("dir").onchange = () => { dkey = $("dir").value; idx = 0; subscribe(); };
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "TEXTAREA") return;
-  const map = { "1": "A", "2": "B", "3": "tie", "4": "review" };
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+  const map = {"1": "A", "2": "B", "3": "tie", "4": "review"};
   if (map[e.key]) choose(map[e.key]);
-  if (e.key === "ArrowLeft") document.getElementById("prev").click();
-  if (e.key === "ArrowRight") document.getElementById("next").click();
+  if (e.key === "ArrowLeft") $("prev").click();
+  if (e.key === "ArrowRight") $("next").click();
 });
-document.getElementById("export").onclick = () => {
+$("copy").onclick = async () => {
   const esc = s => '"' + String(s || "").replace(/"/g, '""') + '"';
   const rows = [["item_id", "label", "notes"]].concat(DATA[dkey].items.map(it => [it.item_id, (labels[it.item_id] || {}).label || "", (labels[it.item_id] || {}).notes || ""]));
-  const blob = new Blob(["﻿" + rows.map(r => r.map(esc).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "labels_" + dkey + ".csv";
-  a.click();
+  try { await navigator.clipboard.writeText(rows.map(r => r.map(esc).join(",")).join("\n")); $("msg").textContent = "Copied: paste it into review/labels_" + dkey + ".csv"; }
+  catch (e) { $("msg").textContent = "Copy was refused by the browser"; }
 };
-load();
+subscribe();
+(async () => {
+  try {
+    const user = await window.claude?.use?.("user");
+    db = await window.claude?.use?.("db");
+    if (user && db) { uid = await user.id(); $("store").textContent = "Saved to the project"; subscribe(); }
+  } catch (e) { db = null; }
+})();
+}
 </script>
 </body>
 </html>
