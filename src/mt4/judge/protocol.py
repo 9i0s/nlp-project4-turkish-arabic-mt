@@ -72,9 +72,14 @@ def run(pairs: list[Pair], backend, src_name: str, tgt_name: str, cache: Path, w
     def work(job):
         k, ps, p = job
         a_route, b_route = p.shown(ps)
-        system, user = prompts.build(src_name, tgt_name, p.src, p.candidates[a_route], p.candidates[b_route],
-                                     reference=p.ref if ps == "reference" else None)
-        out = backend.judge(system, user, with_reference=(ps == "reference"))
+        if p.candidates[a_route].strip() == p.candidates[b_route].strip():
+            # identical outputs: a tie by definition, no API call (saves cost, removes judge noise)
+            out = {"verdict": "tie", "rationale": "identical candidates", "needs_more_context": False,
+                   "confidence": "high", "reference_conflict": False, "_usage": {}}
+        else:
+            system, user = prompts.build(src_name, tgt_name, p.src, p.candidates[a_route], p.candidates[b_route],
+                                         reference=p.ref if ps == "reference" else None)
+            out = backend.judge(system, user, with_reference=(ps == "reference"))
         verdict = out.get("verdict", "review")
         route = {"A": a_route, "B": b_route}.get(verdict, verdict)     # tie / review stay as they are
         return {"key": k, "judge": backend.name, "pass": ps, "item_id": p.item_id, "system": p.system,
