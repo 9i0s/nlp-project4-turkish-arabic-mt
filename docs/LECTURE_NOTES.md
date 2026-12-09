@@ -1,8 +1,12 @@
 # NLP Final Lecture (Week 12) — Notes & Project 4 Requirements
 
 Editable copy: the Claude doc "NLP Final Lecture (Week 12) — Notes & Project 4 Requirements".
-Full timestamped transcript: [`lecture_transcript.txt`](lecture_transcript.txt) (automatic speech
-recognition; names and foreign words are approximate).
+Timestamps (hh:mm) refer to the lecture recording. The full transcript stays with the team and is not
+published here, because it contains the lecturer's and classmates' words.
+
+The professor's follow-up announcement on Blackboard ("Project 4: baselines and bonus points",
+9 Dec 2026) fixes the baseline methods; [`ANNOUNCEMENT_CHECKLIST.md`](ANNOUNCEMENT_CHECKLIST.md) maps
+each line of it to what this repository does.
 
 ## At a glance
 
