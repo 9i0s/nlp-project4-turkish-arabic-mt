@@ -120,6 +120,7 @@ jobs:
           python scripts/analyze.py
           python scripts/make_review_sheet.py
           python scripts/make_review_page.py
+          python scripts/examples.py
           python scripts/make_report.py
       - name: Commit results
         run: |
