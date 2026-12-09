@@ -1,8 +1,8 @@
 """Held-out test data.
 
 * NTREX-128 (Federmann et al., 2022): 1,997 English news sentences (WMT19 newstest) professionally
-  translated into 128 languages. Multi-way parallel, so every route can be scored against the same
-  references and the original English is available for the oracle pivot. CC BY-SA 4.0.
+  translated into 128 languages. Multi-way parallel, so every route is scored against the same
+  references, and the original English lets us check the pivot's first leg. CC BY-SA 4.0.
   Caveat: Turkish and Arabic are *both* translations of the English original, which tends to favour
   the English pivot on reference-based metrics (the analysis reports this explicitly).
 * Challenge sets (data/challenge/*.jsonl): our own source-original sentences, written to probe the
@@ -11,6 +11,8 @@
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -28,7 +30,7 @@ class TestSet:
     direction: Direction
     src: list[str]
     ref: list[str]
-    eng: list[str] | None = None            # English for the oracle pivot (human for NTREX, gloss for challenge)
+    eng: list[str] | None = None            # English original (NTREX) or gloss (challenge), to check leg 1
     ids: list[str] = field(default_factory=list)
     docs: list[str] | None = None           # document ids for document-level bootstrap
     meta: list[dict] | None = None          # per-item metadata (challenge sets)
@@ -148,3 +150,52 @@ def available_testsets(cfg: dict, direction: Direction) -> list[str]:
     if challenge_file(cfg, direction).exists():
         names.append("challenge")
     return names
+
+
+# --------------------------------------------------------------------------- frozen held-out items
+# Announcement: "Freeze the held-out items before you look at any output. Run both routes on the same
+# items." scripts/freeze_testset.py writes the manifest once; every translation run verifies it.
+
+FROZEN_TESTSETS = ("ntrex", "challenge")
+
+
+def testset_digest(ts: TestSet) -> str:
+    h = hashlib.sha256()
+    for k in range(len(ts)):
+        item = ts.meta[k] if ts.meta else {"src": ts.src[k], "ref": ts.ref[k]}
+        h.update((ts.ids[k] + "\t" + json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
+    return h.hexdigest()
+
+
+def frozen_entries(cfg: dict) -> dict:
+    out = {}
+    for d in cfg["directions"]:
+        direction = Direction(d["src"], d["tgt"])
+        for name in FROZEN_TESTSETS:
+            ts = load_testset(cfg, name, direction)
+            if len(ts):
+                out[f"{name}:{direction.key}"] = {"n": len(ts), "first_id": ts.ids[0], "last_id": ts.ids[-1],
+                                                  "sha256": testset_digest(ts)}
+    return out
+
+
+def manifest_path(cfg: dict) -> Path:
+    return ROOT / cfg["data"].get("frozen_manifest", "data/frozen/MANIFEST.json")
+
+
+def manifest_digest(cfg: dict) -> str | None:
+    p = manifest_path(cfg)
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
+
+
+def verify_frozen(cfg: dict) -> dict:
+    """Stop if the held-out items differ from the frozen manifest."""
+    p = manifest_path(cfg)
+    if not p.exists():
+        raise SystemExit("The held-out items are not frozen yet: run scripts/freeze_testset.py first.")
+    manifest = json.loads(p.read_text(encoding="utf-8"))
+    now = frozen_entries(cfg)
+    for key, entry in manifest["testsets"].items():
+        if now.get(key, {}).get("sha256") != entry["sha256"]:
+            raise SystemExit(f"Frozen held-out items changed: {key}. Restore them or re-freeze with a documented reason.")
+    return manifest

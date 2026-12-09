@@ -15,8 +15,8 @@ from mt4.io_utils import read_json  # noqa: E402
 R = results_dir()
 FIG = R / "figures"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
-ROUTE_COLOR = {"direct": "#257de0", "pivot": "#f47230", "oracle": "#00b894"}
-ROUTE_LABEL = {"direct": "Direct", "pivot": "English pivot", "oracle": "Oracle pivot (human English)"}
+ROUTE_COLOR = {"direct": "#257de0", "pivot": "#f47230"}
+ROUTE_LABEL = {"direct": "Direct", "pivot": "English pivot"}
 plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2,
                      "ytick.color": INK, "axes.edgecolor": GRID, "font.family": "DejaVu Sans"})
 
@@ -60,11 +60,11 @@ def fig_scores(cfg, metrics, metric, title):
         ylabels = []
         for k, s in enumerate(systems):
             routes = metrics[s]["ntrex"].get(dkey, {}).get("routes", {})
-            for j, route in enumerate(["direct", "pivot", "oracle"]):
+            for j, route in enumerate(["direct", "pivot"]):
                 if route not in routes:
                     continue
                 v = routes[route][metric]
-                y = k + (j - 1) * 0.22
+                y = k + (j - 0.5) * 0.3
                 ax.plot([v["lo"], v["hi"]], [y, y], color=ROUTE_COLOR[route], lw=2, solid_capstyle="round")
                 ax.plot(v["value"], y, "o", ms=7, color=ROUTE_COLOR[route], mec="white", mew=1.5,
                         label=ROUTE_LABEL[route] if (k == 0 and ax is axes[0]) else None)
@@ -188,7 +188,7 @@ def section_scores(cfg, metrics, lines):
                   "|---|---|---|---|" + "---|" * len(names)]
         for s, by_ts in ordered(cfg, metrics):
             for dkey, e in by_ts.get(testset, {}).items():
-                for route in ["direct", "pivot", "oracle"]:
+                for route in ["direct", "pivot"]:
                     if route in e["routes"]:
                         v = e["routes"][route]
                         cells = " | ".join(fmt_ci(v[m]) if m in v else "–" for m in names)
@@ -208,19 +208,48 @@ def section_scores(cfg, metrics, lines):
                     lines.append(f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {b['delta']:+.1f} "
                                  f"[{b['lo']:+.1f}, {b['hi']:+.1f}] | {pval(b['p_value'])} | {ch['delta']:+.1f} "
                                  f"[{ch['lo']:+.1f}, {ch['hi']:+.1f}] | {pval(ch['p_value'])} |")
-    lines += ["", "### Where the pivot loses information: first leg and oracle", "",
-              "Leg 1 is the machine English scored against the NTREX English original. The oracle feeds the "
-              "human English to the second leg; oracle minus pivot is the damage done by leg 1.", "",
-              "| System | Direction | Leg-1 English chrF++ | Pivot chrF++ | Oracle chrF++ | Oracle − pivot |",
-              "|---|---|---|---|---|---|"]
+    lines.append("")
+    vs = metrics.get("_vs_baseline", {})
+    if vs:
+        lines += ["### Bonus model against the baseline (same items)", "",
+                  "Δ = bonus model's direct route minus the baseline route; paired document-level bootstrap.", "",
+                  "| Model | Test set | Direction | Compared with | Δ BLEU [95% CI] | p | Δ chrF++ [95% CI] | p |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for s, by_ts in vs.items():
+            for testset, by_d in by_ts.items():
+                for dkey, comps in by_d.items():
+                    for name, c in comps.items():
+                        b, ch = c["bleu"], c["chrf"]
+                        other = "baseline " + ROUTE_LABEL.get(name.split(":")[-1], name).lower()
+                        lines.append(f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {other} | "
+                                     f"{b['delta']:+.1f} [{b['lo']:+.1f}, {b['hi']:+.1f}] | {pval(b['p_value'])} | "
+                                     f"{ch['delta']:+.1f} [{ch['lo']:+.1f}, {ch['hi']:+.1f}] | {pval(ch['p_value'])} |")
+        lines.append("")
+
+
+def section_steps(cfg, metrics, analysis, lines):
+    """Which pivot step made the error, read from the saved English string."""
+    lines += ["The pivot saves its English string. Step 1 is source → English, step 2 is English → target.", "",
+              "| System | Direction | English (step 1) chrF++ vs NTREX English | Pivot − direct chrF++, by quality of the English |",
+              "|---|---|---|---|"]
     for s, by_ts in ordered(cfg, metrics):
         for dkey, e in by_ts.get("ntrex", {}).items():
             r = e["routes"]
-            if "pivot" in r and "oracle" in r:
-                leg1 = fmt_ci(r["pivot_en"]["chrf"]) if "pivot_en" in r else "–"
-                gap = r["oracle"]["chrf"]["value"] - r["pivot"]["chrf"]["value"]
-                lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {leg1} | {fmt_ci(r['pivot']['chrf'])} | "
-                             f"{fmt_ci(r['oracle']['chrf'])} | {gap:+.1f} |")
+            if "pivot_en" not in r:
+                continue
+            b = analysis.get(s, {}).get("ntrex", {}).get(dkey, {}).get("leg1_buckets", [])
+            buckets = "; ".join(f"English {x['leg1_chrf']}: {x['pivot_minus_direct']:+.1f} (n={x['n']})" for x in b)
+            lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {fmt_ci(r['pivot_en']['chrf'])} | {buckets or '–'} |")
+    lines += ["", "Challenge items the pivot fails, by the step that made the error:", "",
+              "| System | Direction | Pivot failures | Step 1 (already wrong in English) | Step 2 | Examples (step 1) |",
+              "|---|---|---|---|---|---|"]
+    for s, by_ts in ordered(cfg, analysis):
+        for dkey, e in by_ts.get("challenge", {}).items():
+            st = e.get("pivot_error_step")
+            if not st:
+                continue
+            ex = "; ".join([f"{x['id']}: “{x['english']}” ({x['why']})" for x in st["items"] if x["step"] == 1][:3])
+            lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {st['failed']} | {st['step1']} | {st['step2']} | {ex or '–'} |")
     lines.append("")
 
 
@@ -334,7 +363,12 @@ def main():
     metrics, analysis = load("metrics.json") or {}, load("analysis.json") or {}
     lines = [f"# Results: {cfg['project']['title']}", "",
              "Generated by `scripts/make_report.py` from `results/metrics.json`, `results/analysis.json` and "
-             "`results/judge/`. Every interval is a 95% confidence interval.", ""]
+             "`results/judge/`. Every interval is a 95% confidence interval.", "",
+             "**Baseline method (as announced):** `facebook/nllb-200-distilled-600M` from Hugging Face; source "
+             "code set on the tokenizer, target code forced as the first token (`forced_bos_token_id`); direct = one "
+             "call, pivot = two calls through `eng_Latn` with the same checkpoint (English saved); beam search with "
+             "4 beams on both routes; held-out items frozen first ([`data/frozen/MANIFEST.json`](../data/frozen/MANIFEST.json)); "
+             "corpus BLEU as the floor. Every run's settings, seed and date: [RUN_RECORDS.md](RUN_RECORDS.md).", ""]
     figs = [fig_scores(cfg, metrics, "chrf", "chrF++"), fig_scores(cfg, metrics, "bleu", "BLEU")]
     lines += ["## 1. Reference-based scores", ""]
     for f in figs:
@@ -345,8 +379,8 @@ def main():
     if comet:
         lines += ["### COMET (wmt22-comet-da, a learned metric trained on human judgments)", "",
                   "Mean segment score with 95% bootstrap CI; Δ is the paired mean difference direct − pivot.", "",
-                  "| System | Test set | Direction | Direct | Pivot | Oracle | Δ direct − pivot | p | Direct better on |",
-                  "|---|---|---|---|---|---|---|---|---|"]
+                  "| System | Test set | Direction | Direct | Pivot | Δ direct − pivot | p | Direct better on |",
+                  "|---|---|---|---|---|---|---|---|"]
         for s, by_ts in ordered(cfg, comet):
             for testset, by_d in by_ts.items():
                 for dkey, e in by_d.items():
@@ -354,9 +388,11 @@ def main():
                     c = e.get("direct-pivot")
                     delta = f"{c['delta']:+.3f} [{c['lo']:+.3f}, {c['hi']:+.3f}]" if c else "–"
                     lines.append(f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {cell('direct')} | "
-                                 f"{cell('pivot')} | {cell('oracle')} | {delta} | {pval(c['p_value']) if c else '–'} | "
+                                 f"{cell('pivot')} | {delta} | {pval(c['p_value']) if c else '–'} | "
                                  f"{pct(c['direct_better_share']) if c else '–'} of segments |")
         lines.append("")
+    lines += ["### Which pivot step made the error", ""]
+    section_steps(cfg, metrics, analysis, lines)
     lines += ["## 2. Automatic error analysis (NTREX)", ""]
     section_errors(cfg, analysis, lines)
     lines += ["## 3. Challenge set: one fact to preserve per item", "",

@@ -20,7 +20,7 @@ from mt4.data import load_testset
 from mt4.io_utils import read_json, read_lines, write_json
 from mt4.stats import bootstrap_mean
 
-ROUTES = ["direct", "pivot", "oracle"]
+ROUTES = ["direct", "pivot"]
 COMET_DIR = results_dir() / "comet"
 
 

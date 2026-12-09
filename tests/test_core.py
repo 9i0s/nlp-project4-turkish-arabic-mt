@@ -185,7 +185,7 @@ def test_anthropic_requests_match_installed_sdk_signature(monkeypatch):
     allowed = set(inspect.signature(anthropic.resources.messages.Messages.create).parameters)
     judge_kwargs = AnthropicJudge("claude-haiku-5-5").request("sys", "user", True)
     assert set(judge_kwargs) <= allowed, set(judge_kwargs) - allowed
-    tr_kwargs = ClaudeTranslator(CFG, "claude_haiku").request("prompt", {"type": "object"})
+    tr_kwargs = ClaudeTranslator("claude-haiku-5-5").request("prompt", {"type": "object"})
     assert set(tr_kwargs) <= allowed, set(tr_kwargs) - allowed
     assert judge_kwargs["output_config"]["format"]["schema"] == prompts.schema(True)
 

@@ -1,7 +1,9 @@
 name: translate
 
-# Runs every route (direct, English pivot, oracle) for NLLB-200 and M2M100 on the held-out sets,
-# then scores, analyses and commits the results. Start it from the Actions tab ("Run workflow").
+# The announced baseline: facebook/nllb-200-distilled-600M from Hugging Face (transformers + PyTorch),
+# source code on the tokenizer, target code forced with forced_bos_token_id, beam search with 4 beams,
+# direct and English-pivot routes on the frozen held-out items, both directions. Then scores, analyses,
+# rebuilds the review sheets and the run records, and commits everything.
 
 on:
   workflow_dispatch:
@@ -11,7 +13,10 @@ on:
         default: "0"
       shards:
         description: "Parallel runners per system and direction"
-        default: "2"
+        default: "8"
+      systems:
+        description: "Comma list of systems (empty = the baseline)"
+        default: ""
 
 permissions:
   contents: write
@@ -24,6 +29,8 @@ env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   HF_HUB_DISABLE_PROGRESS_BARS: "1"
   TOKENIZERS_PARALLELISM: "false"
+  PYTHONUNBUFFERED: "1"
+  HF_CACHE_KEY: hf-nllb-200-distilled-600M-main-v2
 
 jobs:
   prepare:
@@ -36,60 +43,66 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Restore converted models
-        id: models
+      - run: pip install pyyaml "huggingface_hub>=0.25"
+      - name: Check the frozen held-out items
+        run: python scripts/freeze_testset.py --check
+      - name: Restore the Hugging Face model cache
+        id: hf
         uses: actions/cache@v4
         with:
-          path: models
-          key: ct2-int8-nllb600m-m2m418m-v1
-      - name: Install conversion dependencies
-        if: steps.models.outputs.cache-hit != 'true'
+          path: ~/.cache/huggingface/hub
+          key: ${{ env.HF_CACHE_KEY }}
+      - name: Download facebook/nllb-200-distilled-600M from Hugging Face
+        if: steps.hf.outputs.cache-hit != 'true'
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements-mt.txt pyyaml
-      - name: Convert NLLB-200 and M2M100 to CTranslate2 int8
-        if: steps.models.outputs.cache-hit != 'true'
-        run: python scripts/convert_models.py
+          python - <<'EOF'
+          from huggingface_hub import snapshot_download
+          path = snapshot_download("facebook/nllb-200-distilled-600M", revision="main",
+                                   allow_patterns=["*.json", "*.model", "pytorch_model.bin", "*.safetensors"])
+          print(path)
+          EOF
       - name: Build job matrix
         id: matrix
-        run: |
-          pip install pyyaml
-          python scripts/ci_matrix.py --shards "${{ inputs.shards }}" >> "$GITHUB_OUTPUT"
+        run: python scripts/ci_matrix.py --shards "${{ inputs.shards }}" --systems "${{ inputs.systems }}" >> "$GITHUB_OUTPUT"
 
   translate:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     name: ${{ matrix.system }} ${{ matrix.direction }} ${{ matrix.shard_id }}
+    env:
+      HF_HUB_OFFLINE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install inference dependencies
-        run: pip install -r requirements-mt.txt pyyaml
-      - name: Restore converted models
+      - name: Install transformers + PyTorch (CPU)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-mt.txt pyyaml
+      - name: Restore the Hugging Face model cache
         uses: actions/cache/restore@v4
         with:
-          path: models
-          key: ct2-int8-nllb600m-m2m418m-v1
+          path: ~/.cache/huggingface/hub
+          key: ${{ env.HF_CACHE_KEY }}
           fail-on-cache-miss: true
-      - name: Build test sets (and drop translations committed by earlier runs)
+      - name: Build the test sets (and drop translations committed by earlier runs)
         run: |
           python scripts/prepare_data.py
           rm -rf "results/translations/${{ matrix.system }}"
-      - name: Translate (direct, pivot, oracle)
+      - name: Translate (routes from config.yaml)
         run: >
           python scripts/translate.py --system "${{ matrix.system }}" --direction "${{ matrix.direction }}"
-          --shard "${{ matrix.shard }}" --limit "${{ inputs.limit }}" --backend ct2
+          --shard "${{ matrix.shard }}" --limit "${{ inputs.limit }}"
       - uses: actions/upload-artifact@v4
         with:
           name: tr-${{ matrix.system }}-${{ matrix.direction }}-${{ matrix.shard_id }}
           path: results/translations
-          retention-days: 3
+          retention-days: 7
 
   collect:
     needs: translate
@@ -102,31 +115,35 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - name: Drop neural-system translations from earlier runs
+      - name: Drop translations of the systems that were just re-run
         run: |
-          for s in $(python -c "import yaml; c = yaml.safe_load(open('config.yaml')); print(' '.join(k for k, v in c['systems'].items() if v['family'] in ('nllb', 'm2m100')))"); do
-            rm -rf "results/translations/$s"
-          done
+          SYSTEMS="${{ inputs.systems }}"
+          if [ -z "$SYSTEMS" ]; then
+            SYSTEMS=$(python -c "import yaml; c = yaml.safe_load(open('config.yaml')); print(','.join(k for k, v in c['systems'].items() if v.get('role') == 'baseline'))")
+          fi
+          for s in ${SYSTEMS//,/ }; do rm -rf "results/translations/$s"; done
       - uses: actions/download-artifact@v4
         with:
           pattern: tr-*
           path: results/translations
           merge-multiple: true
-      - name: Merge shards, score, analyse, build review sheets and report
+      - name: Merge shards, score, analyse, build review sheets, run records and report
         run: |
           python scripts/prepare_data.py
+          python scripts/freeze_testset.py --check
           python scripts/merge_shards.py
           python scripts/score.py
           python scripts/analyze.py
           python scripts/make_review_sheet.py
           python scripts/make_review_page.py
           python scripts/examples.py
+          python scripts/run_records.py
           python scripts/make_report.py
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results review
-          git commit -m "Translation results (limit=${{ inputs.limit }})" || echo "nothing to commit"
+          git commit -m "Translation results: ${{ inputs.systems || 'baseline' }} (limit=${{ inputs.limit }})" || echo "nothing to commit"
           git pull --rebase --autostash
           git push

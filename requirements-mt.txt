@@ -1,8 +1,9 @@
-# Translation with NLLB-200 / M2M100 through CTranslate2 (CPU, int8).
-# Model *conversion* additionally needs PyTorch:
+# Translation with the announced baseline: facebook/nllb-200-distilled-600M through Hugging Face
+# transformers + PyTorch (CPU). Install PyTorch's CPU build first:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
-ctranslate2>=4.4
-transformers>=4.44
+transformers>=4.46,<5
 sentencepiece>=0.2
-tokenizers>=0.19
+tokenizers>=0.20
 protobuf>=4.25
+huggingface_hub>=0.25
+peft>=0.13

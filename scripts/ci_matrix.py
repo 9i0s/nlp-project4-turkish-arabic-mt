@@ -19,7 +19,9 @@ def main():
     wanted = set(filter(None, args.systems.split(",")))
     include = []
     for s, spec in cfg["systems"].items():
-        if spec["family"] not in ("nllb", "m2m100") or (wanted and s not in wanted):
+        if spec["family"] != "nllb":
+            continue
+        if (wanted and s not in wanted) or (not wanted and spec.get("role") != "baseline"):
             continue
         for d in cfg["directions"]:
             for i in range(1, args.shards + 1):

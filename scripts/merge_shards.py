@@ -31,7 +31,14 @@ def main():
             metas = [read_json(parts[i]) for i in range(1, n + 1)]
             merged = metas[0] | {"part": f"merged from {n}", "segments": sum(m["segments"] for m in metas),
                                  "seconds": {k: round(sum(m["seconds"].get(k, 0) for m in metas), 2)
-                                             for k in set().union(*[m["seconds"] for m in metas])}}
+                                             for k in set().union(*[m["seconds"] for m in metas])},
+                                 "started_utc": min(m.get("started_utc", "") for m in metas),
+                                 "finished_utc": max(m.get("finished_utc", "") for m in metas),
+                                 "last_item": metas[-1].get("last_item"),
+                                 "shards": [{k: m.get(k) for k in ("part", "first_item", "last_item", "started_utc",
+                                                                    "finished_utc", "seconds", "output_sha256")}
+                                            for m in metas]}
+            merged.pop("output_sha256", None)
             write_json(folder / f"{route}.json", merged)
         for p in parts.values():
             p.unlink()

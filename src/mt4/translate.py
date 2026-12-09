@@ -1,29 +1,43 @@
-"""Translation backends and the three routes.
+"""Translation with the announced baseline method, and the two routes.
 
-Routes (same model, same decoding settings, same held-out messages):
-  direct : src -> tgt                         one pass
-  pivot  : src -> English -> tgt              two passes; the English is machine output (saved as pivot_en.txt)
-  oracle : human English -> tgt               the pivot's second leg fed with the NTREX English original;
-                                              pivot vs oracle isolates the damage done by the first leg
+Baseline (professor's announcement, 9 Dec 2026, "Baseline methods"):
+  * Model: facebook/nllb-200-distilled-600M from Hugging Face. One many-to-many checkpoint runs both
+    routes, so the route is the only thing that changes.
+  * Language tags: NLLB language-and-script codes. The source code is set on the tokenizer
+    (`tokenizer.src_lang`) and the target code is forced as the first generated token
+    (`forced_bos_token_id`), e.g. tur_Latn -> arb_Arab.
+  * Direct route: one call, source -> target.
+  * Pivot route: two calls with the same checkpoint, source -> eng_Latn, then eng_Latn -> target. The
+    English string is saved (pivot_en.txt) so we can see which step made an error.
+  * Decoding: beam search with 4 beams, the same for both routes. Decoding settings, seed and date are
+    recorded for every run (results/translations/<system>/<testset>/<direction>/meta.json and
+    results/RUN_RECORDS.md).
 
-Multilingual models choose the destination with a target-language tag, exactly the mechanism from
-the lecture (slide "Tell a multilingual model the destination"): NLLB forces `arb_Arab` / `tur_Latn`
-as the first decoder token, M2M100 forces `__ar__` / `__tr__`.
+Bonus system: the same checkpoint with our LoRA adapter merged in (see scripts/train_adapter.py).
 """
 from __future__ import annotations
 
+import datetime as _dt
+import hashlib
 import json
 import os
+import platform
 import time
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Callable
 
 from .config import ROOT, Direction, translation_path
-from .data import TestSet
+from .data import TestSet, manifest_digest
 from .io_utils import read_lines, write_json, write_lines
 
-MODELS_DIR = ROOT / "models"
+
+def utc_now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_lines(lines: list[str]) -> str:
+    return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
 
 
 # =========================================================================== backends
@@ -39,199 +53,142 @@ class Translator(ABC):
         return {"backend": self.name}
 
 
-def _lang_code(cfg: dict, family: str, code: str) -> str:
-    return cfg["languages"][code][family]
-
-
-class _SeqToSeqBase(Translator):
-    """Shared tokenizer logic for NLLB and M2M100."""
-
-    def __init__(self, cfg: dict, system: str):
-        from transformers import AutoTokenizer
-
-        self.cfg = cfg
-        self.system = system
-        spec = cfg["systems"][system]
-        self.hf_name = spec["hf_name"]
-        self.family = spec["family"]
-        self.decoding = cfg["decoding"]
-        self.tokenizer = AutoTokenizer.from_pretrained(self.hf_name)
-
-    def _set_src(self, code: str) -> None:
-        self.tokenizer.src_lang = _lang_code(self.cfg, self.family, code)
-
-    def _target_token(self, code: str) -> str:
-        lang = _lang_code(self.cfg, self.family, code)
-        if self.family == "m2m100":
-            return self.tokenizer.get_lang_token(lang)       # "__ar__"
-        return lang                                           # NLLB: "arb_Arab"
-
-    @staticmethod
-    def _order(texts: list[str]) -> list[int]:
-        # sort by length so each batch holds similar lengths (less padding, faster)
-        return sorted(range(len(texts)), key=lambda i: len(texts[i]))
-
-
-class CT2Translator(_SeqToSeqBase):
-    """CTranslate2 int8 inference: ~3-4x faster than PyTorch on the 2-core GitHub runners."""
-
-    name = "ctranslate2"
-
-    def __init__(self, cfg: dict, system: str):
-        super().__init__(cfg, system)
-        import ctranslate2
-
-        quant = cfg["decoding"].get("compute_type", "int8")
-        self.model_dir = MODELS_DIR / f"{system}-ct2-{quant}"
-        ensure_ct2_model(self.hf_name, self.model_dir, quant)
-        threads = int(os.environ.get("MT4_THREADS", os.cpu_count() or 2))
-        self.translator = ctranslate2.Translator(
-            str(self.model_dir), device="cpu", compute_type=quant, inter_threads=1, intra_threads=threads)
-
-    def translate(self, texts: list[str], src: str, tgt: str) -> list[str]:
-        self._set_src(src)
-        prefix = self._target_token(tgt)
-        out = [""] * len(texts)
-        order = [i for i in self._order(texts) if texts[i].strip()]
-        bs = int(self.decoding["batch_size"])
-        for start in range(0, len(order), bs):
-            idx = order[start:start + bs]
-            batch_tokens = []
-            for i in idx:
-                ids = self.tokenizer.encode(texts[i], truncation=True, max_length=400)
-                batch_tokens.append(self.tokenizer.convert_ids_to_tokens(ids))
-            results = self.translator.translate_batch(
-                batch_tokens,
-                target_prefix=[[prefix]] * len(idx),
-                beam_size=int(self.decoding["beam_size"]),
-                max_decoding_length=int(self.decoding["max_decoding_length"]),
-            )
-            for i, res in zip(idx, results):
-                hyp = res.hypotheses[0]
-                if hyp and hyp[0] == prefix:
-                    hyp = hyp[1:]
-                ids = self.tokenizer.convert_tokens_to_ids(hyp)
-                out[i] = self.tokenizer.decode(ids, skip_special_tokens=True).strip()
-        return out
-
-    def describe(self) -> dict:
-        return {"backend": self.name, "hf_name": self.hf_name, "model_dir": str(self.model_dir.name),
-                "compute_type": self.cfg["decoding"].get("compute_type", "int8")}
-
-
-class HFTranslator(_SeqToSeqBase):
-    """Plain transformers + PyTorch; use on a GPU (Colab) or for debugging."""
+class HFTranslator(Translator):
+    """NLLB-200 through Hugging Face transformers + PyTorch, exactly as in the announcement."""
 
     name = "transformers"
 
     def __init__(self, cfg: dict, system: str):
-        super().__init__(cfg, system)
         import torch
-        from transformers import AutoModelForSeq2SeqLM
+        import transformers
+        from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        dtype = torch.float16 if self.device == "cuda" else torch.float32
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(self.hf_name, torch_dtype=dtype).to(self.device).eval()
+        self.cfg = cfg
+        self.system = system
+        spec = cfg["systems"][system]
+        self.spec = spec
+        self.hf_name = spec["hf_name"]
+        self.revision = spec.get("revision", "main")
+        self.family = spec["family"]
+        self.dec = cfg["decoding"]
+        self.seed = int(cfg["project"]["seed"])
         self.torch = torch
 
-    def translate(self, texts: list[str], src: str, tgt: str) -> list[str]:
-        self._set_src(src)
-        forced = self.tokenizer.convert_tokens_to_ids(self._target_token(tgt))
-        out = [""] * len(texts)
-        order = [i for i in self._order(texts) if texts[i].strip()]
-        bs = int(self.decoding["batch_size"])
+        threads = int(os.environ.get("MT4_THREADS", os.cpu_count() or 2))
+        torch.set_num_threads(threads)
+        torch.manual_seed(self.seed)
+        self.threads = threads
+        dtype = getattr(torch, self.dec.get("dtype", "float32"))
+
+        self.tokenizer = AutoTokenizer.from_pretrained(self.hf_name, revision=self.revision)
+        model = AutoModelForSeq2SeqLM.from_pretrained(self.hf_name, revision=self.revision, torch_dtype=dtype)
+        self.commit = getattr(model.config, "_commit_hash", None)
+        self.adapter = spec.get("adapter")
+        self.adapter_info = None
+        if self.adapter:
+            from peft import PeftModel
+
+            adapter_dir = ROOT / self.adapter
+            model = PeftModel.from_pretrained(model, str(adapter_dir)).merge_and_unload()
+            info = adapter_dir / "training_record.json"
+            self.adapter_info = json.loads(info.read_text()) if info.exists() else {"path": self.adapter}
+        self.model = model.eval()
+        self.versions = {"transformers": transformers.__version__, "torch": torch.__version__}
+
+    # -- the announced recipe ------------------------------------------------------------
+    def _code(self, code: str) -> str:
+        return self.cfg["languages"][code][self.family]          # NLLB codes: tur_Latn, arb_Arab, eng_Latn
+
+    def generation_kwargs(self, tgt: str) -> dict:
+        return {
+            "forced_bos_token_id": self.tokenizer.convert_tokens_to_ids(self._code(tgt)),
+            "num_beams": int(self.dec["num_beams"]),
+            "do_sample": False,
+            "num_return_sequences": 1,
+            "max_new_tokens": int(self.dec["max_new_tokens"]),
+        }
+
+    def translate(self, texts: list[str], src: str, tgt: str, n_best: int = 1):
+        self.tokenizer.src_lang = self._code(src)                # source code set on the tokenizer
+        kwargs = self.generation_kwargs(tgt)                     # target code forced as first token
+        if n_best > 1:
+            kwargs["num_return_sequences"] = n_best
+        out: list = [("" if n_best == 1 else [""] * n_best)] * len(texts)
+        out = list(out)
+        order = sorted((i for i in range(len(texts)) if texts[i].strip()), key=lambda i: len(texts[i]))
+        bs = int(self.dec["batch_size"])
         for start in range(0, len(order), bs):
             idx = order[start:start + bs]
-            enc = self.tokenizer([texts[i] for i in idx], return_tensors="pt", padding=True,
-                                 truncation=True, max_length=400).to(self.device)
-            with self.torch.no_grad():
-                gen = self.model.generate(**enc, forced_bos_token_id=forced,
-                                          num_beams=int(self.decoding["beam_size"]),
-                                          max_new_tokens=int(self.decoding["max_decoding_length"]))
-            dec = self.tokenizer.batch_decode(gen, skip_special_tokens=True)
-            for i, text in zip(idx, dec):
-                out[i] = text.strip()
+            enc = self.tokenizer([texts[i] for i in idx], return_tensors="pt", padding=True, truncation=True,
+                                 max_length=int(self.dec["max_input_tokens"]))
+            with self.torch.inference_mode():
+                gen = self.model.generate(**enc, **kwargs)
+            dec = [t.strip() for t in self.tokenizer.batch_decode(gen, skip_special_tokens=True)]
+            for k, i in enumerate(idx):
+                out[i] = dec[k] if n_best == 1 else dec[k * n_best:(k + 1) * n_best]
         return out
 
     def describe(self) -> dict:
-        return {"backend": self.name, "hf_name": self.hf_name, "device": self.device}
+        gc = self.model.generation_config.to_dict()
+        keep = ("num_beams", "length_penalty", "early_stopping", "no_repeat_ngram_size", "repetition_penalty",
+                "max_length", "do_sample", "decoder_start_token_id")
+        return {
+            "backend": self.name, "hf_name": self.hf_name, "revision_requested": self.revision,
+            "revision_commit": self.commit, "adapter": self.adapter_info, "dtype": self.dec.get("dtype", "float32"),
+            "device": "cpu", "threads": self.threads, "seed": self.seed, **self.versions,
+            "tokenizer": "tokenizer.src_lang = <source NLLB code>",
+            "generate_kwargs": {k: v for k, v in self.generation_kwargs("arb_Arab").items() if k != "forced_bos_token_id"}
+            | {"forced_bos_token_id": "<target NLLB code>"},
+            "model_generation_config_defaults": {k: gc.get(k) for k in keep},
+            "batch_size": int(self.dec["batch_size"]), "max_input_tokens": int(self.dec["max_input_tokens"]),
+        }
 
 
 class ClaudeTranslator(Translator):
-    """LLM translation through the Anthropic API (optional third system)."""
+    """LLM translation through the Anthropic API, used only in the bonus experiments."""
 
     name = "anthropic"
 
-    def __init__(self, cfg: dict, system: str):
+    def __init__(self, model: str = "claude-haiku-5-5", varieties: dict | None = None):
         import anthropic
 
-        self.cfg = cfg
-        spec = cfg["systems"][system]
-        self.model = spec["model"]
-        self.batch_size = int(spec.get("batch_size", 16))
-        self.client = anthropic.Anthropic(max_retries=8)
+        self.model = model
+        self.varieties = varieties or {}
+        self.client = anthropic.Anthropic(max_retries=8, timeout=120)
 
-    def _variety(self, code: str) -> str:
-        return self.cfg["languages"][code]["variety"]
-
-    def request(self, prompt: str, schema: dict) -> dict:
-        return dict(model=self.model, max_tokens=8192, messages=[{"role": "user", "content": prompt}],
+    def request(self, prompt: str, schema: dict, max_tokens: int = 4096) -> dict:
+        return dict(model=self.model, max_tokens=max_tokens, messages=[{"role": "user", "content": prompt}],
                     output_config={"format": {"type": "json_schema", "schema": schema}})
 
-    def _call(self, segments: list[str], src: str, tgt: str) -> list[str]:
-        schema = {
-            "type": "object",
-            "properties": {"translations": {"type": "array", "items": {"type": "string"}}},
-            "required": ["translations"],
-            "additionalProperties": False,
-        }
-        numbered = [{"id": i + 1, "text": s} for i, s in enumerate(segments)]
-        prompt = (
-            f"Translate each segment from {self._variety(src)} into {self._variety(tgt)}.\n"
-            "Rules: translate every segment independently and completely; keep personal names as names "
-            "(transliterate, never translate their meaning); keep numbers, dates and amounts exact; "
-            "write only the translation of each segment.\n"
-            f"Return exactly {len(segments)} translations in the same order.\n\n"
-            + json.dumps(numbered, ensure_ascii=False)
-        )
-        resp = self.client.messages.create(**self.request(prompt, schema))
-        text = next(b.text for b in resp.content if b.type == "text")
-        return json.loads(text)["translations"]
+    def complete_json(self, prompt: str, schema: dict, max_tokens: int = 4096) -> dict:
+        for attempt in range(3):
+            resp = self.client.messages.create(**self.request(prompt, schema, max_tokens))
+            if resp.stop_reason == "max_tokens":
+                max_tokens *= 2
+                continue
+            text = next((b.text for b in resp.content if b.type == "text"), "")
+            try:
+                return json.loads(text)
+            except json.JSONDecodeError:
+                continue
+        raise RuntimeError("no valid JSON after 3 attempts")
 
     def translate(self, texts: list[str], src: str, tgt: str) -> list[str]:
-        out: list[str] = []
-        for start in range(0, len(texts), self.batch_size):
-            chunk = texts[start:start + self.batch_size]
-            got = self._call(chunk, src, tgt)
-            if len(got) != len(chunk):            # alignment broke: fall back to one call per segment
-                got = [self._call([s], src, tgt)[0] for s in chunk]
-            out.extend(g.strip() for g in got)
+        schema = {"type": "object", "properties": {"translation": {"type": "string"}},
+                  "required": ["translation"], "additionalProperties": False}
+        out = []
+        for t in texts:
+            prompt = (f"Translate this {self.varieties.get(src, src)} text into {self.varieties.get(tgt, tgt)}. "
+                      "Keep personal names as names (transliterate them), keep numbers exact.\n\n" + t)
+            out.append(self.complete_json(prompt, schema)["translation"].strip())
         return out
 
     def describe(self) -> dict:
         return {"backend": self.name, "model": self.model}
 
 
-def ensure_ct2_model(hf_name: str, out_dir: Path, quantization: str = "int8") -> None:
-    if (out_dir / "model.bin").exists():
-        return
-    from ctranslate2.converters import TransformersConverter
-
-    out_dir.parent.mkdir(parents=True, exist_ok=True)
-    TransformersConverter(hf_name).convert(str(out_dir), quantization=quantization, force=True)
-
-
-def make_translator(cfg: dict, system: str, backend: str = "auto") -> Translator:
-    family = cfg["systems"][system]["family"]
-    if family == "anthropic":
-        return ClaudeTranslator(cfg, system)
-    if backend == "auto":
-        try:
-            import torch  # noqa: F401
-            backend = "hf" if torch.cuda.is_available() else "ct2"
-        except ImportError:
-            backend = "ct2"
-    return HFTranslator(cfg, system) if backend == "hf" else CT2Translator(cfg, system)
+def make_translator(cfg: dict, system: str) -> Translator:
+    return HFTranslator(cfg, system)
 
 
 # =========================================================================== routes
@@ -247,6 +204,7 @@ def run_routes(cfg: dict, translator: Translator, system: str, ts: TestSet, rout
     pivot = cfg["pivot"]
     n = len(ts)
     timings: dict[str, float] = {}
+    started = utc_now()
 
     def out(route: str) -> Path:
         p = translation_path(system, ts.name, d, route)
@@ -261,18 +219,25 @@ def run_routes(cfg: dict, translator: Translator, system: str, ts: TestSet, rout
         hyps = translator.translate(texts, src, tgt)
         timings[route] = round(time.time() - t0, 2)
         write_lines(path, hyps)
-        log(f"  {route}: {n} segments in {timings[route]:.1f}s ({n / max(timings[route], 1e-9):.2f} seg/s)")
+        log(f"  {route}: {n} segments in {timings[route]:.1f}s ({n / max(timings[route], 1e-9):.2f} seg/s)", )
         return hyps
 
+    outputs = {}
     if "direct" in routes:
-        step("direct", ts.src, d.src, d.tgt)
+        outputs["direct"] = step("direct", ts.src, d.src, d.tgt)                   # one call
     if "pivot" in routes:
-        english = step("pivot_en", ts.src, d.src, pivot)
-        step("pivot", english, pivot, d.tgt)
-    if "oracle" in routes and ts.eng and any(e.strip() for e in ts.eng):
-        step("oracle", ts.eng, pivot, d.tgt)
+        outputs["pivot_en"] = step("pivot_en", ts.src, d.src, pivot)               # call 1: source -> English
+        outputs["pivot"] = step("pivot", outputs["pivot_en"], pivot, d.tgt)        # call 2: English -> target
 
-    meta = {"system": system, "testset": ts.name, "direction": d.key, "segments": n, "part": part,
-            "routes": routes, "seconds": timings, "decoding": cfg["decoding"], **translator.describe()}
+    meta = {
+        "system": system, "testset": ts.name, "direction": d.key, "segments": n, "part": part,
+        "first_item": ts.ids[0] if ts.ids else None, "last_item": ts.ids[-1] if ts.ids else None,
+        "routes": routes, "seconds": timings, "started_utc": started, "finished_utc": utc_now(),
+        "git_commit": os.environ.get("GITHUB_SHA"), "github_run": os.environ.get("GITHUB_RUN_ID"),
+        "runner": {"os": platform.platform(), "cpu_count": os.cpu_count(), "python": platform.python_version()},
+        "frozen_manifest_sha256": manifest_digest(cfg),
+        "output_sha256": {r: sha256_lines(h) for r, h in outputs.items()},
+        **translator.describe(),
+    }
     write_json(out("meta").with_suffix(".json"), meta)
     return meta

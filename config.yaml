@@ -26,35 +26,44 @@ data:
   dev_size: 100
   # Held-out items per direction that the bilingual reviewer labels to calibrate the judge.
   calibration_size: 50
+  # Frozen before any output was produced (scripts/freeze_testset.py); every run checks it.
+  frozen_manifest: data/frozen/MANIFEST.json
   challenge_dir: data/challenge
 
-# Neural MT systems. Each system translates every route with the same decoding settings.
+# MT systems. The baseline follows the professor's announcement (9 Dec 2026) exactly:
+# facebook/nllb-200-distilled-600M from Hugging Face (PyTorch, float32), one many-to-many checkpoint
+# for both routes, so the route is the only thing that changes.
 systems:
   nllb600m:
     label: "NLLB-200 distilled 600M"
     hf_name: facebook/nllb-200-distilled-600M
+    revision: main            # the resolved commit hash is written into every run record
     family: nllb
-  m2m418m:
-    label: "M2M100 418M"
-    hf_name: facebook/m2m100_418M
-    family: m2m100
-  claude_haiku:            # optional LLM translator, runs only when ANTHROPIC_API_KEY is set
-    label: "Claude Haiku 5.5 (LLM)"
-    model: claude-haiku-5-5
-    family: anthropic
-    batch_size: 16
+    role: baseline
+    routes: [direct, pivot]
+  nllb600m_adapter:           # bonus "train your own tagged model": LoRA adapter on the frozen baseline
+    label: "NLLB-200 600M + our Turkish-Arabic adapter"
+    hf_name: facebook/nllb-200-distilled-600M
+    revision: main
+    family: nllb
+    role: bonus
+    adapter: adapters/nllb600m-tr-ar-lora
+    routes: [direct]
 
+# Decoding: beam search with 4 beams, the same for both routes (announcement, "Decoding").
+# Everything else is the transformers default and is written into the run records.
 decoding:
-  beam_size: 4            # beam search (lecture: beam keeps promising phrases greedy drops)
-  max_decoding_length: 256
-  batch_size: 24          # sentences per CTranslate2 batch
-  compute_type: int8      # CTranslate2 quantisation on CPU runners
+  num_beams: 4
+  max_new_tokens: 256
+  max_input_tokens: 400       # longer inputs are truncated (no NTREX sentence comes close)
+  batch_size: 16              # sentences per generate() call, sorted by length
+  dtype: float32
 
-# Routes compared on the same held-out messages.
-#   direct : src -> tgt
-#   pivot  : src -> eng (machine) -> tgt
-#   oracle : eng (human NTREX original) -> tgt   (upper bound for the pivot's second leg)
-routes: [direct, pivot, oracle]
+# Routes compared on the same frozen held-out items:
+#   direct : src -> tgt                           one call
+#   pivot  : src -> eng_Latn -> tgt               two calls with the same checkpoint; the English
+#                                                 string is saved as pivot_en.txt
+routes: [direct, pivot]
 
 metrics:
   bootstrap_samples: 1000
