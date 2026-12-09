@@ -1,0 +1,28 @@
+{
+  "system": "nllb600m",
+  "testset": "challenge",
+  "direction": "arb_Arab-tur_Latn",
+  "segments": 24,
+  "part": "",
+  "routes": [
+    "direct",
+    "pivot",
+    "oracle"
+  ],
+  "seconds": {
+    "direct": 2.97,
+    "pivot_en": 2.66,
+    "pivot": 2.84,
+    "oracle": 2.98
+  },
+  "decoding": {
+    "beam_size": 4,
+    "max_decoding_length": 256,
+    "batch_size": 24,
+    "compute_type": "int8"
+  },
+  "backend": "ctranslate2",
+  "hf_name": "facebook/nllb-200-distilled-600M",
+  "model_dir": "nllb600m-ct2-int8",
+  "compute_type": "int8"
+}

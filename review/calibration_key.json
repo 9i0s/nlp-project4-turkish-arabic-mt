@@ -1,0 +1,405 @@
+{
+  "system": "nllb600m",
+  "items": {
+    "tur_Latn-arb_Arab|ntrex-1289": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0261": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1409": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1269": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0832": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1772": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1215": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1831": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0831": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1742": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1695": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1302": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0339": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0436": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1657": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1199": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0225": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0756": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0710": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0332": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1448": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1664": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0595": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0333": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1337": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1937": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1758": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1989": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0621": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0785": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0826": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1792": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0655": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0707": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1903": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1743": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0113": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1037": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0763": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0404": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0601": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0701": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1963": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0108": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-1388": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1568": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "tur_Latn-arb_Arab|ntrex-0449": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0796": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-1892": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "tur_Latn-arb_Arab|ntrex-0716": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1952": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1311": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0911": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1423": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0625": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0141": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0981": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1431": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1510": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1816": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1872": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0747": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1178": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0425": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0841": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0859": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1679": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0961": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0216": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1203": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1604": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1064": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0210": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1369": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0397": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0614": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0199": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1224": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0707": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1235": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1476": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1964": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0552": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0604": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0878": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0130": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1371": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0104": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0299": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1963": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1761": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1628": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0974": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1319": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1054": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-1291": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-0640": {
+      "A": "direct",
+      "B": "pivot"
+    },
+    "arb_Arab-tur_Latn|ntrex-0935": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1107": {
+      "A": "pivot",
+      "B": "direct"
+    },
+    "arb_Arab-tur_Latn|ntrex-1579": {
+      "A": "pivot",
+      "B": "direct"
+    }
+  }
+}
