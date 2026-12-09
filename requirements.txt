@@ -1,0 +1,10 @@
+# Scoring, analysis, judge and report (no deep-learning libraries needed)
+sacrebleu>=2.4
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6.0
+requests>=2.31
+matplotlib>=3.8
+lingua-language-detector>=2.0
+anthropic>=0.75
+pytest>=8.0

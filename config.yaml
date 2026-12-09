@@ -1,0 +1,73 @@
+# Project 4 — rare translation direction with two non-English endpoints.
+# Everything in the pipeline reads this file, so switching the pair means editing
+# `pair`, `languages` and the challenge-set files, nothing else.
+
+project:
+  title: "Turkish → Arabic: direct vs English-pivot machine translation"
+  arrow: "Turkish (Türkiye) → Arabic (MSA)"
+  seed: 13
+
+# Directions evaluated. The first one is the main task; the second is the
+# reverse-direction bonus the professor asked for ("you will switch source and target").
+directions:
+  - {src: tur_Latn, tgt: arb_Arab}
+  - {src: arb_Arab, tgt: tur_Latn}
+pivot: eng_Latn
+
+languages:
+  tur_Latn: {name: "Turkish", variety: "Turkish (Türkiye)", ntrex: tur, nllb: tur_Latn, m2m100: tr, iso: tr, script: Latn}
+  arb_Arab: {name: "Arabic", variety: "Modern Standard Arabic", ntrex: arb, nllb: arb_Arab, m2m100: ar, iso: ar, script: Arab}
+  eng_Latn: {name: "English", variety: "English (US, NTREX original)", ntrex: eng, nllb: eng_Latn, m2m100: en, iso: en, script: Latn}
+
+data:
+  ntrex_base_url: "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/main"
+  # The first `dev_size` NTREX lines are kept for smoke tests and prompt development only.
+  # Everything after them is the held-out test set that all routes translate.
+  dev_size: 100
+  # Held-out items per direction that the bilingual reviewer labels to calibrate the judge.
+  calibration_size: 50
+  challenge_dir: data/challenge
+
+# Neural MT systems. Each system translates every route with the same decoding settings.
+systems:
+  nllb600m:
+    label: "NLLB-200 distilled 600M"
+    hf_name: facebook/nllb-200-distilled-600M
+    family: nllb
+  m2m418m:
+    label: "M2M100 418M"
+    hf_name: facebook/m2m100_418M
+    family: m2m100
+  claude_haiku:            # optional LLM translator, runs only when ANTHROPIC_API_KEY is set
+    label: "Claude Haiku 5.5 (LLM)"
+    model: claude-haiku-5-5
+    family: anthropic
+    batch_size: 16
+
+decoding:
+  beam_size: 4            # beam search (lecture: beam keeps promising phrases greedy drops)
+  max_decoding_length: 256
+  batch_size: 24          # sentences per CTranslate2 batch
+  compute_type: int8      # CTranslate2 quantisation on CPU runners
+
+# Routes compared on the same held-out messages.
+#   direct : src -> tgt
+#   pivot  : src -> eng (machine) -> tgt
+#   oracle : eng (human NTREX original) -> tgt   (upper bound for the pivot's second leg)
+routes: [direct, pivot, oracle]
+
+metrics:
+  bootstrap_samples: 1000
+  confidence: 0.95
+
+judge:
+  # Main judge (cheap) and the stronger models used for the optional council.
+  model: claude-haiku-5-5
+  council: [claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5]
+  council_sample: 120      # items per direction judged by every council member
+  max_items: 0             # 0 = judge every held-out NTREX item
+  workers: 4
+  temperature: 0.0
+  # JEV (TypeSafe AI) cascade: accept JEV's label when its top probability >= threshold,
+  # otherwise escalate to the LLM judge. Needs TYPESAFE_API_KEY and TYPESAFE_JEV_URL.
+  jev_threshold: 0.9

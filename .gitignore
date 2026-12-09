@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+models/
+data/ntrex/raw/
+data/testsets/
+*.part*of*.txt
+*.part*of*.json
+.env
+.DS_Store

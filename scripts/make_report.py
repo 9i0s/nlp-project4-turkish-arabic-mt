@@ -1,0 +1,348 @@
+"""Build results/REPORT.md and results/figures/*.png from metrics, analysis and judge outputs.
+
+    python scripts/make_report.py
+"""
+import _bootstrap  # noqa: F401
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from mt4.config import load_config, results_dir  # noqa: E402
+from mt4.io_utils import read_json  # noqa: E402
+
+R = results_dir()
+FIG = R / "figures"
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+ROUTE_COLOR = {"direct": "#257de0", "pivot": "#f47230", "oracle": "#00b894"}
+ROUTE_LABEL = {"direct": "Direct", "pivot": "English pivot", "oracle": "Oracle pivot (human English)"}
+plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2,
+                     "ytick.color": INK, "axes.edgecolor": GRID, "font.family": "DejaVu Sans"})
+
+
+def load(name):
+    p = R / name
+    return read_json(p) if p.exists() else None
+
+
+def arrow(cfg, dkey):
+    s, t = dkey.split("-")
+    return f"{cfg['languages'][s]['name']} → {cfg['languages'][t]['name']}"
+
+
+def sys_label(cfg, s):
+    return cfg["systems"].get(s, {}).get("label", s)
+
+
+def fmt_ci(v, nd=1):
+    return f"{v['value']:.{nd}f} [{v['lo']:.{nd}f}, {v['hi']:.{nd}f}]"
+
+
+def pval(p):
+    return "<0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def pct(x):
+    return "–" if x is None else f"{x:.0%}" if x == x else "–"
+
+
+# =========================================================================== figures
+
+def fig_scores(cfg, metrics, metric, title):
+    dirs = [f"{d['src']}-{d['tgt']}" for d in cfg["directions"]]
+    systems = [s for s, v in ordered(cfg, metrics) if "ntrex" in v]
+    if not systems:
+        return None
+    fig, axes = plt.subplots(1, len(dirs), figsize=(10, 1.0 + 0.9 * len(systems)), sharey=True)
+    axes = axes if len(dirs) > 1 else [axes]
+    for ax, dkey in zip(axes, dirs):
+        ylabels = []
+        for k, s in enumerate(systems):
+            routes = metrics[s]["ntrex"].get(dkey, {}).get("routes", {})
+            for j, route in enumerate(["direct", "pivot", "oracle"]):
+                if route not in routes:
+                    continue
+                v = routes[route][metric]
+                y = k + (j - 1) * 0.22
+                ax.plot([v["lo"], v["hi"]], [y, y], color=ROUTE_COLOR[route], lw=2, solid_capstyle="round")
+                ax.plot(v["value"], y, "o", ms=7, color=ROUTE_COLOR[route], mec="white", mew=1.5,
+                        label=ROUTE_LABEL[route] if (k == 0 and ax is axes[0]) else None)
+                ax.annotate(f"{v['value']:.1f}", (v["hi"], y), xytext=(4, 0), textcoords="offset points",
+                            va="center", fontsize=8, color=INK2)
+            ylabels.append(sys_label(cfg, s))
+        ax.set_yticks(range(len(systems)), ylabels)
+        ax.set_title(arrow(cfg, dkey), fontsize=11, loc="left", color=INK)
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.set_xlabel(f"{title} (95% CI, document-level bootstrap)")
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    axes[0].invert_yaxis()                      # shared y: invert once, first system on top
+    fig.legend(loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    FIG.mkdir(parents=True, exist_ok=True)
+    path = FIG / f"scores_{metric}.png"
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    return path
+
+
+def fig_judge(cfg, summary, judge):
+    rows = []
+    for s, by_ts in summary.items():
+        for dkey, v in by_ts.get("ntrex", {}).items():
+            if v.get("n"):
+                rows.append((f"{sys_label(cfg, s)}\n{arrow(cfg, dkey)}", v))
+    if not rows:
+        return None
+    parts = [("direct_wins", "Direct wins", ROUTE_COLOR["direct"]), ("ties", "Tie", "#c9c9c9"),
+             ("review", "Review", "#9c9c9c"), ("pivot_wins", "Pivot wins", ROUTE_COLOR["pivot"])]
+    fig, ax = plt.subplots(figsize=(10, 0.8 + 0.75 * len(rows)))
+    for i, (label, v) in enumerate(rows):
+        left = 0.0
+        for key, name, color in parts:
+            share = v[key] / v["n"]
+            ax.barh(i, share, left=left, color=color, edgecolor="white", linewidth=2, height=0.62,
+                    label=name if i == 0 else None)
+            if share >= 0.06:
+                ax.text(left + share / 2, i, f"{share:.0%}", ha="center", va="center", fontsize=9,
+                        color="white" if key in ("direct_wins", "pivot_wins") else INK)
+            left += share
+        ax.text(1.01, i, f"n={v['n']}", va="center", fontsize=8, color=INK2)
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.set_xlabel(f"Share of held-out NTREX items, final verdict of {judge} after the swap check")
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.12))
+    fig.tight_layout()
+    path = FIG / "judge_outcomes.png"
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    return path
+
+
+def fig_challenge(cfg, analysis, system):
+    dirs = [f"{d['src']}-{d['tgt']}" for d in cfg["directions"]]
+    data = {d: analysis.get(system, {}).get("challenge", {}).get(d, {}).get("challenge", {}) for d in dirs}
+    if not any(data.values()):
+        return None
+    n_cats = max(len({c for r in ch.values() for c in r["by_category"]}) for ch in data.values() if ch)
+    fig, axes = plt.subplots(1, len(dirs), figsize=(10, 1.6 + 0.5 * n_cats))
+    axes = axes if len(dirs) > 1 else [axes]
+    for ax, dkey in zip(axes, dirs):
+        ch = data[dkey]
+        if not ch:
+            ax.set_visible(False)
+            continue
+        cats = sorted({c for r in ch.values() for c in r["by_category"]})
+        for j, route in enumerate(["direct", "pivot"]):
+            if route not in ch:
+                continue
+            vals = [ch[route]["by_category"].get(c, {"passed": 0, "checked": 0}) for c in cats]
+            share = [v["passed"] / v["checked"] if v["checked"] else 0 for v in vals]
+            ys = [i + (j - 0.5) * 0.38 for i in range(len(cats))]
+            ax.barh(ys, share, height=0.34, color=ROUTE_COLOR[route], edgecolor="white", linewidth=1,
+                    label=ROUTE_LABEL[route] if ax is axes[0] else None)
+            for y, x, v in zip(ys, share, vals):
+                ax.text(x + 0.015, y, f"{v['passed']}/{v['checked']}", va="center", fontsize=7.5, color=INK2)
+        ax.set_yticks(range(len(cats)), [c.replace("_", " ") for c in cats])
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1.12)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+        ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+        ax.set_title(arrow(cfg, dkey), fontsize=11, loc="left")
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.set_xlabel("Items whose fact checks pass")
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.legend(loc="upper right", ncol=2, frameon=False, bbox_to_anchor=(1.0, 0.99))
+    fig.suptitle(f"Challenge set: fact checks passed, {sys_label(cfg, system)}", x=0.01, ha="left", y=0.98, fontsize=11)
+    path = FIG / f"challenge_{system}.png"
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    return path
+
+
+# =========================================================================== markdown
+
+def ordered(cfg, d):
+    keys = [k for k in cfg["systems"] if k in d] + sorted(k for k in d if k not in cfg["systems"])
+    return [(k, d[k]) for k in keys if not k.startswith("_")]
+
+
+def section_scores(cfg, metrics, lines):
+    names = ["bleu", "chrf"] + (["spbleu"] if any("spbleu" in r for s in metrics.values() for t in s.values()
+                                                  for d in t.values() for r in d["routes"].values()) else [])
+    head = {"bleu": "BLEU", "chrf": "chrF++", "spbleu": "spBLEU"}
+    for testset, title in [("ntrex", "NTREX-128 news test set"), ("challenge", "Challenge set (source-original)")]:
+        lines += [f"### {title}", "", "| System | Direction | Route | n | " + " | ".join(head[m] for m in names) + " |",
+                  "|---|---|---|---|" + "---|" * len(names)]
+        for s, by_ts in ordered(cfg, metrics):
+            for dkey, e in by_ts.get(testset, {}).items():
+                for route in ["direct", "pivot", "oracle"]:
+                    if route in e["routes"]:
+                        v = e["routes"][route]
+                        cells = " | ".join(fmt_ci(v[m]) if m in v else "–" for m in names)
+                        lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {ROUTE_LABEL[route]} | {e['n']}"
+                                     f"{' (partial)' if e['partial'] else ''} | {cells} |")
+        lines.append("")
+    lines += ["### Paired tests: direct minus pivot", "",
+              "Positive Δ means the direct route scores higher. Same bootstrap resamples for both routes; "
+              "p is the two-sided bootstrap p-value.", "",
+              "| System | Test set | Direction | Δ BLEU [95% CI] | p | Δ chrF++ [95% CI] | p |", "|---|---|---|---|---|---|---|"]
+    for s, by_ts in ordered(cfg, metrics):
+        for testset, by_d in by_ts.items():
+            for dkey, e in by_d.items():
+                c = e["comparisons"].get("direct-pivot")
+                if c:
+                    b, ch = c["bleu"], c["chrf"]
+                    lines.append(f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {b['delta']:+.1f} "
+                                 f"[{b['lo']:+.1f}, {b['hi']:+.1f}] | {pval(b['p_value'])} | {ch['delta']:+.1f} "
+                                 f"[{ch['lo']:+.1f}, {ch['hi']:+.1f}] | {pval(ch['p_value'])} |")
+    lines += ["", "### Where the pivot loses information: first leg and oracle", "",
+              "Leg 1 is the machine English scored against the NTREX English original. The oracle feeds the "
+              "human English to the second leg; oracle minus pivot is the damage done by leg 1.", "",
+              "| System | Direction | Leg-1 English chrF++ | Pivot chrF++ | Oracle chrF++ | Oracle − pivot |",
+              "|---|---|---|---|---|---|"]
+    for s, by_ts in ordered(cfg, metrics):
+        for dkey, e in by_ts.get("ntrex", {}).items():
+            r = e["routes"]
+            if "pivot" in r and "oracle" in r:
+                leg1 = fmt_ci(r["pivot_en"]["chrf"]) if "pivot_en" in r else "–"
+                gap = r["oracle"]["chrf"]["value"] - r["pivot"]["chrf"]["value"]
+                lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {leg1} | {fmt_ci(r['pivot']['chrf'])} | "
+                             f"{fmt_ci(r['oracle']['chrf'])} | {gap:+.1f} |")
+    lines.append("")
+
+
+def section_errors(cfg, analysis, lines):
+    lines += ["| System | Direction | Route | Loops | Wrong language | Copied source | Too short | Too long | Numbers kept |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    for s, by_ts in ordered(cfg, analysis):
+        for dkey, e in by_ts.get("ntrex", {}).items():
+            for route, v in e["routes"].items():
+                lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {ROUTE_LABEL[route]} | {pct(v['loop_rate'])} | "
+                             f"{pct(v['wrong_language_rate'])} | {pct(v['copied_source_rate'])} | {pct(v['too_short_rate'])} | "
+                             f"{pct(v['too_long_rate'])} | {pct(v['number_preservation'])} |")
+    lines.append("")
+
+
+def section_challenge(cfg, analysis, lines):
+    for s, by_ts in ordered(cfg, analysis):
+        for dkey, e in by_ts.get("challenge", {}).items():
+            ch = e.get("challenge", {})
+            if not ch:
+                continue
+            lines += [f"**{sys_label(cfg, s)}, {arrow(cfg, dkey)}**: " + ", ".join(
+                f"{ROUTE_LABEL[r]} {v['passed']}/{v['checked']}" for r, v in ch.items()), ""]
+            diff = e.get("challenge_diff", [])
+            if diff:
+                lines += ["| Item | Category | Direct | Pivot | What failed |", "|---|---|---|---|---|"]
+                for d in diff:
+                    why = "; ".join(d["direct_failures"] if not d["direct_passed"] else d["pivot_failures"])
+                    mark = lambda ok: "✓" if ok else "✗"  # noqa: E731
+                    lines.append(f"| {d['id']} | {d['category'].replace('_', ' ')} | {mark(d['direct_passed'])} "
+                                 f"{d['direct']} | {mark(d['pivot_passed'])} {d['pivot']} | {why} |")
+                lines.append("")
+
+
+def section_judge(cfg, lines):
+    summary = load("judge/summary.json")
+    if not summary:
+        lines += ["The judge has not run yet. Add the `ANTHROPIC_API_KEY` repository secret and run the "
+                  "**judge** workflow, or run `python scripts/judge.py` locally.", ""]
+        return None
+    figure = None
+    for judge, by_sys in summary.items():
+        if judge == "mock":
+            continue
+        figure = fig_judge(cfg, by_sys, judge) or figure
+        lines += [f"Judge: `{judge}`, three passes per item (blind, swapped, reference revealed).", "",
+                  "| System | Test set | Direction | n | Direct wins | Pivot wins | Tie | Review | Sign test p | "
+                  "Swap-consistent | κ blind vs swap | κ final vs reference | Review queue |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for s, by_ts in by_sys.items():
+            for testset, by_d in by_ts.items():
+                for dkey, v in by_d.items():
+                    if not v.get("n"):
+                        continue
+                    lines.append(
+                        f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {v['n']} | {fmt_ci(v['direct_win_rate'], 2)} | "
+                        f"{fmt_ci(v['pivot_win_rate'], 2)} | {v['ties']} | {v['review']} | {v['sign_test_p']:.3g} | "
+                        f"{v['position_consistency']:.0%} | {v['kappa_blind_vs_swap']:.2f} | {v['kappa_final_vs_reference']:.2f} | "
+                        f"{v['bilingual_review_queue']} |")
+        lines.append("")
+        amb = [(s, t, d, v) for s, bt in by_sys.items() for t, bd in bt.items() for d, v in bd.items()
+               if v.get("review_recall_on_ambiguous") is not None]
+        if amb:
+            lines += ["On the challenge items that cannot be decided without context, a good judge answers "
+                      "\"review\" (lecture: the seal / mühür / fok example):", "",
+                      "| System | Direction | Ambiguous items flagged | Clear items flagged |", "|---|---|---|---|"]
+            for s, t, d, v in amb:
+                lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, d)} | {pct(v['review_recall_on_ambiguous'])} | "
+                             f"{pct(v['review_rate_on_clear'])} |")
+            lines.append("")
+    cal = load("judge/calibration.json")
+    if cal and cal.get("directions"):
+        lines += ["**Calibration against the bilingual reviewer** (held-out items, blind labels):", "",
+                  "| Direction | n | Agreement | Cohen's κ [95% CI] | Reading |", "|---|---|---|---|---|"]
+        for dkey, v in cal["directions"].items():
+            k = v["kappa"]
+            lines.append(f"| {arrow(cfg, dkey)} | {v['n']} | {v['percent_agreement']:.0%} | {k['value']:.2f} "
+                         f"[{k['lo']:.2f}, {k['hi']:.2f}] | {k['reading']} |")
+        lines.append("")
+    else:
+        lines += ["Calibration pending: the bilingual reviewer fills `review/calibration_*.csv`, then "
+                  "`python scripts/review_agreement.py` reports Cohen's κ against the judge.", ""]
+    council = load("judge/council.json")
+    if council and council.get("directions") and not council.get("members", [""])[0].startswith("mock"):
+        lines += [f"**Council** ({', '.join(council['members'])}) on {council['system']}:", "",
+                  "| Direction | n | Fleiss' κ | Unanimous | Majority verdicts |", "|---|---|---|---|---|"]
+        for dkey, v in council["directions"].items():
+            lines.append(f"| {arrow(cfg, dkey)} | {v['n']} | {v['fleiss_kappa']:.2f} | {v['unanimous_share']:.0%} | "
+                         f"{v['majority']} |")
+        lines.append("")
+    return figure
+
+
+def main():
+    cfg = load_config()
+    metrics, analysis = load("metrics.json") or {}, load("analysis.json") or {}
+    lines = [f"# Results: {cfg['project']['title']}", "",
+             "Generated by `scripts/make_report.py` from `results/metrics.json`, `results/analysis.json` and "
+             "`results/judge/`. Every interval is a 95% confidence interval.", ""]
+    figs = [fig_scores(cfg, metrics, "chrf", "chrF++"), fig_scores(cfg, metrics, "bleu", "BLEU")]
+    lines += ["## 1. Reference-based scores", ""]
+    for f in figs:
+        if f:
+            lines += [f"![{f.stem}](figures/{f.name})", ""]
+    section_scores(cfg, metrics, lines)
+    lines += ["## 2. Automatic error analysis (NTREX)", ""]
+    section_errors(cfg, analysis, lines)
+    lines += ["## 3. Challenge set: one fact to preserve per item", "",
+              "Items where the direct and pivot outputs differ on the fact checks:", ""]
+    for s in analysis:
+        if not s.startswith("_"):
+            f = fig_challenge(cfg, analysis, s)
+            if f:
+                lines += [f"![{f.stem}](figures/{f.name})", ""]
+    section_challenge(cfg, analysis, lines)
+    lines += ["## 4. LLM-as-judge", ""]
+    jf = section_judge(cfg, lines)
+    if jf:
+        lines.insert(lines.index("## 4. LLM-as-judge") + 2, f"![judge outcomes](figures/{jf.name})\n")
+    (R / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")
+    print("wrote results/REPORT.md")
+
+
+if __name__ == "__main__":
+    main()

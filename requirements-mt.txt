@@ -1,0 +1,8 @@
+# Translation with NLLB-200 / M2M100 through CTranslate2 (CPU, int8).
+# Model *conversion* additionally needs PyTorch:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+ctranslate2>=4.4
+transformers>=4.44
+sentencepiece>=0.2
+tokenizers>=0.19
+protobuf>=4.25

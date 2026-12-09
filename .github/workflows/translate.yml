@@ -1,0 +1,130 @@
+name: translate
+
+# Runs every route (direct, English pivot, oracle) for NLLB-200 and M2M100 on the held-out sets,
+# then scores, analyses and commits the results. Start it from the Actions tab ("Run workflow").
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Translate only the first N segments of each test set (0 = all; 8 = smoke test)"
+        default: "0"
+      shards:
+        description: "Parallel runners per system and direction"
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+  TOKENIZERS_PARALLELISM: "false"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Restore converted models
+        id: models
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: ct2-int8-nllb600m-m2m418m-v1
+      - name: Install conversion dependencies
+        if: steps.models.outputs.cache-hit != 'true'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-mt.txt pyyaml
+      - name: Convert NLLB-200 and M2M100 to CTranslate2 int8
+        if: steps.models.outputs.cache-hit != 'true'
+        run: python scripts/convert_models.py
+      - name: Build job matrix
+        id: matrix
+        run: |
+          pip install pyyaml
+          python scripts/ci_matrix.py --shards "${{ inputs.shards }}" >> "$GITHUB_OUTPUT"
+
+  translate:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: ${{ matrix.system }} ${{ matrix.direction }} ${{ matrix.shard_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install inference dependencies
+        run: pip install -r requirements-mt.txt pyyaml
+      - name: Restore converted models
+        uses: actions/cache/restore@v4
+        with:
+          path: models
+          key: ct2-int8-nllb600m-m2m418m-v1
+          fail-on-cache-miss: true
+      - name: Build test sets (and drop translations committed by earlier runs)
+        run: |
+          python scripts/prepare_data.py
+          rm -rf "results/translations/${{ matrix.system }}"
+      - name: Translate (direct, pivot, oracle)
+        run: >
+          python scripts/translate.py --system "${{ matrix.system }}" --direction "${{ matrix.direction }}"
+          --shard "${{ matrix.shard }}" --limit "${{ inputs.limit }}" --backend ct2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tr-${{ matrix.system }}-${{ matrix.direction }}-${{ matrix.shard_id }}
+          path: results/translations
+          retention-days: 3
+
+  collect:
+    needs: translate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Drop neural-system translations from earlier runs
+        run: |
+          for s in $(python -c "import yaml; c = yaml.safe_load(open('config.yaml')); print(' '.join(k for k, v in c['systems'].items() if v['family'] in ('nllb', 'm2m100')))"); do
+            rm -rf "results/translations/$s"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tr-*
+          path: results/translations
+          merge-multiple: true
+      - name: Merge shards, score, analyse, build review sheets and report
+        run: |
+          python scripts/prepare_data.py
+          python scripts/merge_shards.py
+          python scripts/score.py
+          python scripts/analyze.py
+          python scripts/make_review_sheet.py
+          python scripts/make_report.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results review
+          git commit -m "Translation results (limit=${{ inputs.limit }})" || echo "nothing to commit"
+          git pull --rebase --autostash
+          git push

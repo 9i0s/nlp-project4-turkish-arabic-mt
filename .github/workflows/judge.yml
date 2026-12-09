@@ -1,0 +1,72 @@
+name: judge
+
+# LLM-as-judge (three passes per item) with Claude. Needs the repository secret ANTHROPIC_API_KEY
+# (Settings > Secrets and variables > Actions > New repository secret). Optional: TYPESAFE_API_KEY
+# enables the JEV cascade bonus.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_items:
+        description: "NTREX items per system and direction (0 = all held-out items)"
+        default: "300"
+      council:
+        description: "Also run the council (Haiku + Sonnet + Opus) on a sample"
+        type: boolean
+        default: false
+      llm_system:
+        description: "Also translate with Claude Haiku as a third MT system (direct + pivot)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: judge
+  cancel-in-progress: false
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Check the API key secret
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the repository secret ANTHROPIC_API_KEY first"; exit 1
+          fi
+      - run: python scripts/prepare_data.py
+      - name: Claude as a third MT system (optional)
+        if: ${{ inputs.llm_system }}
+        run: |
+          python scripts/translate.py --system claude_haiku --direction tur_Latn-arb_Arab
+          python scripts/translate.py --system claude_haiku --direction arb_Arab-tur_Latn
+      - name: Judge direct vs pivot
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.council }}" = "true" ]; then EXTRA="$EXTRA --council"; fi
+          if [ -n "$TYPESAFE_API_KEY" ]; then EXTRA="$EXTRA --jev"; fi
+          python scripts/judge.py --max-items "${{ inputs.max_items }}" $EXTRA
+      - name: Calibration (if the bilingual reviewer has filled the sheets) and report
+        run: |
+          python scripts/score.py
+          python scripts/analyze.py
+          python scripts/review_agreement.py || true
+          python scripts/make_report.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results review
+          git commit -m "Judge results" || echo "nothing to commit"
+          git pull --rebase --autostash
+          git push
