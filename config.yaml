@@ -49,6 +49,21 @@ systems:
     role: bonus
     adapter: adapters/nllb600m-tr-ar-lora
     routes: [direct]
+  graph_nllb:                 # bonus "facts as a graph": NLLB with the graph's personal names protected
+    label: "NLLB-200 600M + facts-as-graph (names protected)"
+    family: graph
+    role: bonus
+    routes: [direct]
+  llm_plain:                  # bonus ablation: Claude translating without the graph
+    label: "Claude Haiku 5.5, no graph"
+    family: anthropic
+    role: bonus
+    routes: [direct]
+  llm_graph:                  # bonus: Claude translating with the graph
+    label: "Claude Haiku 5.5 + facts graph"
+    family: anthropic
+    role: bonus
+    routes: [direct]
 
 # Decoding: beam search with 4 beams, the same for both routes (announcement, "Decoding").
 # Everything else is the transformers default and is written into the run records.
@@ -78,6 +93,7 @@ judge:
   comparisons:
     - {name: routes, a: [nllb600m, direct], b: [nllb600m, pivot], labels: [direct, pivot]}
     - {name: adapter, a: [nllb600m_adapter, direct], b: [nllb600m, direct], labels: [adapter, baseline]}
+    - {name: graph, a: [graph_nllb, direct], b: [nllb600m, direct], labels: [graph, baseline]}
   # NTREX items per direction come from the frozen manifest (subsets.judge_ids, calibration items first);
   # every challenge item is judged too.
   max_items: 300
