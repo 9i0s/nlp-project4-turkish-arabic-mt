@@ -263,6 +263,180 @@
           "review_rate_on_clear": 0.17391304347826086
         }
       }
+    },
+    "adapter": {
+      "ntrex": {
+        "tur_Latn-arb_Arab": {
+          "n": 300,
+          "labels": [
+            "adapter",
+            "baseline"
+          ],
+          "adapter_wins": 89,
+          "baseline_wins": 78,
+          "ties": 69,
+          "review": 64,
+          "adapter_win_rate": {
+            "value": 0.2966666666666667,
+            "lo": 0.24781139053784687,
+            "hi": 0.35066341776013515
+          },
+          "baseline_win_rate": {
+            "value": 0.26,
+            "lo": 0.21362060325993487,
+            "hi": 0.3124480229278472
+          },
+          "tie_rate": {
+            "value": 0.23,
+            "lo": 0.18597181807303015,
+            "hi": 0.28085538638822466
+          },
+          "review_rate": {
+            "value": 0.21333333333333335,
+            "lo": 0.1707525956382275,
+            "hi": 0.2631627078638455
+          },
+          "decisive_share_for_adapter": 0.5329341317365269,
+          "sign_test_p": 0.4391289287803372,
+          "position_consistency": 0.7866666666666666,
+          "kappa_round1_vs_round2": 0.6806705917573096,
+          "kappa_final_vs_round3": 0.6110826374023939,
+          "conflict_rate": 0.03,
+          "reference_conflict_rate": 0.4033333333333333,
+          "bilingual_review_queue": 163,
+          "judge_errors": 0,
+          "tokens": 2581881
+        },
+        "arb_Arab-tur_Latn": {
+          "n": 300,
+          "labels": [
+            "adapter",
+            "baseline"
+          ],
+          "adapter_wins": 71,
+          "baseline_wins": 83,
+          "ties": 79,
+          "review": 67,
+          "adapter_win_rate": {
+            "value": 0.23666666666666666,
+            "lo": 0.19208870391653038,
+            "hi": 0.28790326092839713
+          },
+          "baseline_win_rate": {
+            "value": 0.27666666666666667,
+            "lo": 0.22911058318108624,
+            "hi": 0.32986994396587765
+          },
+          "tie_rate": {
+            "value": 0.2633333333333333,
+            "lo": 0.21671150294236005,
+            "hi": 0.3159395034372583
+          },
+          "review_rate": {
+            "value": 0.22333333333333333,
+            "lo": 0.17987135808006235,
+            "hi": 0.27379108599751967
+          },
+          "decisive_share_for_adapter": 0.461038961038961,
+          "sign_test_p": 0.37545688817317885,
+          "position_consistency": 0.7766666666666666,
+          "kappa_round1_vs_round2": 0.6651674162918539,
+          "kappa_final_vs_round3": 0.5669693871413967,
+          "conflict_rate": 0.04,
+          "reference_conflict_rate": 0.36666666666666664,
+          "bilingual_review_queue": 158,
+          "judge_errors": 0,
+          "tokens": 2586715
+        }
+      },
+      "challenge": {
+        "tur_Latn-arb_Arab": {
+          "n": 44,
+          "labels": [
+            "adapter",
+            "baseline"
+          ],
+          "adapter_wins": 9,
+          "baseline_wins": 12,
+          "ties": 15,
+          "review": 8,
+          "adapter_win_rate": {
+            "value": 0.20454545454545456,
+            "lo": 0.11153253070081293,
+            "hi": 0.34500578061101655
+          },
+          "baseline_win_rate": {
+            "value": 0.2727272727272727,
+            "lo": 0.16346381623843378,
+            "hi": 0.418488730924512
+          },
+          "tie_rate": {
+            "value": 0.3409090909090909,
+            "lo": 0.21875819519344444,
+            "hi": 0.48860858782061756
+          },
+          "review_rate": {
+            "value": 0.18181818181818182,
+            "lo": 0.09512805715627728,
+            "hi": 0.3196055088718468
+          },
+          "decisive_share_for_adapter": 0.42857142857142855,
+          "sign_test_p": 0.6636238098144531,
+          "position_consistency": 0.8181818181818182,
+          "kappa_round1_vs_round2": 0.7275541795665634,
+          "kappa_final_vs_round3": 0.6820809248554913,
+          "conflict_rate": 0.0,
+          "reference_conflict_rate": 0.06818181818181818,
+          "bilingual_review_queue": 10,
+          "judge_errors": 0,
+          "tokens": 239562,
+          "review_recall_on_ambiguous": 0.25,
+          "review_rate_on_clear": 0.175
+        },
+        "arb_Arab-tur_Latn": {
+          "n": 24,
+          "labels": [
+            "adapter",
+            "baseline"
+          ],
+          "adapter_wins": 1,
+          "baseline_wins": 4,
+          "ties": 14,
+          "review": 5,
+          "adapter_win_rate": {
+            "value": 0.041666666666666664,
+            "lo": 0.0073934561655057685,
+            "hi": 0.20241806478655938
+          },
+          "baseline_win_rate": {
+            "value": 0.16666666666666666,
+            "lo": 0.06678676328632951,
+            "hi": 0.3585307064969906
+          },
+          "tie_rate": {
+            "value": 0.5833333333333334,
+            "lo": 0.3883466586522876,
+            "hi": 0.7553239739018824
+          },
+          "review_rate": {
+            "value": 0.20833333333333334,
+            "lo": 0.09244825352851857,
+            "hi": 0.40470453253188665
+          },
+          "decisive_share_for_adapter": 0.2,
+          "sign_test_p": 0.375,
+          "position_consistency": 0.8333333333333334,
+          "kappa_round1_vs_round2": 0.6701030927835053,
+          "kappa_final_vs_round3": 0.6952380952380953,
+          "conflict_rate": 0.0,
+          "reference_conflict_rate": 0.0,
+          "bilingual_review_queue": 5,
+          "judge_errors": 0,
+          "tokens": 69108,
+          "review_recall_on_ambiguous": 1.0,
+          "review_rate_on_clear": 0.17391304347826086
+        }
+      }
     }
   },
   "jev": {

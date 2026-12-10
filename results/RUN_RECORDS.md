@@ -32,6 +32,7 @@ The A/B mapping is written and hashed before the first judgment and read again o
 
 | Date (UTC) | Judge | Comparisons | Rounds | Items | A/B mapping sealed (SHA-256) | Unblinded after | Calls | Tokens |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-10T04:58:12Z → 2026-12-10T05:25:18Z | claude-haiku-5-5 | adapter | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `0a18dd891c1b5a7e…` | 2026-12-10T05:25:18Z | 1800 | 5477266 |
 | 2026-12-10T03:04:03Z → 2026-12-10T03:04:24Z | claude-haiku-5-5 | graph | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 68 | `6e8fb5e2e73329cd…` | 2026-12-10T03:04:24Z | 36 | 69054 |
 | 2026-12-10T02:21:57Z → 2026-12-10T02:55:41Z | claude-haiku-5-5 | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:55:41Z | 1935 | 5917392 |
 | 2026-12-10T02:22:01Z → 2026-12-10T03:41:52Z | llama-3.1-8b-instruct | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 60 | `564611d3c15b7e57…` | 2026-12-10T03:41:52Z | 174 | 74449 |

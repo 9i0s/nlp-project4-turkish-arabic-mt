@@ -95,6 +95,270 @@
       }
     }
   },
+  "council-llama-3.1-8b-instruct": {
+    "nllb600m": {
+      "arb_Arab-tur_Latn": {
+        "chrf": {
+          "n": 60,
+          "both_decisive": 2,
+          "agree": 1,
+          "agreement": {
+            "value": 0.5,
+            "lo": 0.09453120573423074,
+            "hi": 0.9054687942657693
+          },
+          "kappa_3way": 0.33333333333333326,
+          "metric_prefers": {
+            "direct": 16,
+            "pivot": 37,
+            "tie": 7
+          },
+          "judge_says": {
+            "direct": 1,
+            "pivot": 2,
+            "tie": 2,
+            "review": 55
+          }
+        },
+        "bleu": {
+          "n": 60,
+          "both_decisive": 1,
+          "agree": 0,
+          "agreement": {
+            "value": 0.0,
+            "lo": 0.0,
+            "hi": 0.7934506856227626
+          },
+          "kappa_3way": 0.0,
+          "metric_prefers": {
+            "direct": 14,
+            "pivot": 21,
+            "tie": 25
+          },
+          "judge_says": {
+            "direct": 1,
+            "pivot": 2,
+            "tie": 2,
+            "review": 55
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "chrf": {
+          "n": 60,
+          "both_decisive": 0,
+          "agree": 0,
+          "agreement": null,
+          "kappa_3way": 1.0,
+          "metric_prefers": {
+            "direct": 21,
+            "pivot": 28,
+            "tie": 11
+          },
+          "judge_says": {
+            "direct": 0,
+            "pivot": 0,
+            "tie": 2,
+            "review": 58
+          }
+        },
+        "bleu": {
+          "n": 60,
+          "both_decisive": 0,
+          "agree": 0,
+          "agreement": null,
+          "kappa_3way": 0.0,
+          "metric_prefers": {
+            "direct": 12,
+            "pivot": 23,
+            "tie": 25
+          },
+          "judge_says": {
+            "direct": 0,
+            "pivot": 0,
+            "tie": 2,
+            "review": 58
+          }
+        }
+      }
+    }
+  },
+  "council-mistral-7b-instruct-v0.3": {
+    "nllb600m": {
+      "arb_Arab-tur_Latn": {
+        "chrf": {
+          "n": 60,
+          "both_decisive": 0,
+          "agree": 0,
+          "agreement": null,
+          "kappa_3way": 0.0,
+          "metric_prefers": {
+            "direct": 16,
+            "pivot": 37,
+            "tie": 7
+          },
+          "judge_says": {
+            "direct": 0,
+            "pivot": 0,
+            "tie": 22,
+            "review": 38
+          }
+        },
+        "bleu": {
+          "n": 60,
+          "both_decisive": 0,
+          "agree": 0,
+          "agreement": null,
+          "kappa_3way": 0.0,
+          "metric_prefers": {
+            "direct": 14,
+            "pivot": 21,
+            "tie": 25
+          },
+          "judge_says": {
+            "direct": 0,
+            "pivot": 0,
+            "tie": 22,
+            "review": 38
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "chrf": {
+          "n": 60,
+          "both_decisive": 0,
+          "agree": 0,
+          "agreement": null,
+          "kappa_3way": 0.0,
+          "metric_prefers": {
+            "direct": 21,
+            "pivot": 28,
+            "tie": 11
+          },
+          "judge_says": {
+            "direct": 0,
+            "pivot": 0,
+            "tie": 32,
+            "review": 28
+          }
+        },
+        "bleu": {
+          "n": 60,
+          "both_decisive": 0,
+          "agree": 0,
+          "agreement": null,
+          "kappa_3way": 0.0,
+          "metric_prefers": {
+            "direct": 12,
+            "pivot": 23,
+            "tie": 25
+          },
+          "judge_says": {
+            "direct": 0,
+            "pivot": 0,
+            "tie": 32,
+            "review": 28
+          }
+        }
+      }
+    }
+  },
+  "council-qwen2.5-7b-instruct": {
+    "nllb600m": {
+      "arb_Arab-tur_Latn": {
+        "chrf": {
+          "n": 60,
+          "both_decisive": 5,
+          "agree": 4,
+          "agreement": {
+            "value": 0.8,
+            "lo": 0.37553462976252533,
+            "hi": 0.9637758913675698
+          },
+          "kappa_3way": 0.4599999999999999,
+          "metric_prefers": {
+            "direct": 16,
+            "pivot": 37,
+            "tie": 7
+          },
+          "judge_says": {
+            "direct": 2,
+            "pivot": 4,
+            "tie": 3,
+            "review": 51
+          }
+        },
+        "bleu": {
+          "n": 60,
+          "both_decisive": 3,
+          "agree": 2,
+          "agreement": {
+            "value": 0.6666666666666666,
+            "lo": 0.2076596008020477,
+            "hi": 0.9385080552796037
+          },
+          "kappa_3way": 0.16666666666666663,
+          "metric_prefers": {
+            "direct": 14,
+            "pivot": 21,
+            "tie": 25
+          },
+          "judge_says": {
+            "direct": 2,
+            "pivot": 4,
+            "tie": 3,
+            "review": 51
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "chrf": {
+          "n": 60,
+          "both_decisive": 13,
+          "agree": 8,
+          "agreement": {
+            "value": 0.6153846153846154,
+            "lo": 0.355228915126657,
+            "hi": 0.8229029220223743
+          },
+          "kappa_3way": 0.1111111111111111,
+          "metric_prefers": {
+            "direct": 21,
+            "pivot": 28,
+            "tie": 11
+          },
+          "judge_says": {
+            "direct": 5,
+            "pivot": 11,
+            "tie": 6,
+            "review": 38
+          }
+        },
+        "bleu": {
+          "n": 60,
+          "both_decisive": 7,
+          "agree": 4,
+          "agreement": {
+            "value": 0.5714285714285714,
+            "lo": 0.2504583645276572,
+            "hi": 0.8417801447485302
+          },
+          "kappa_3way": -0.050955414012738856,
+          "metric_prefers": {
+            "direct": 12,
+            "pivot": 23,
+            "tie": 25
+          },
+          "judge_says": {
+            "direct": 5,
+            "pivot": 11,
+            "tie": 6,
+            "review": 38
+          }
+        }
+      }
+    }
+  },
   "jev": {
     "nllb600m": {
       "arb_Arab-tur_Latn": {

@@ -193,6 +193,15 @@ On challenge items that cannot be decided without context, a good judge answers 
 | Turkish → Arabic | 50% | 25% |
 | Arabic → Turkish | 100% | 17% |
 
+**Comparison `adapter`**. adapter = NLLB-200 600M + our Turkish-Arabic adapter, direct route; baseline = NLLB-200 distilled 600M, direct route. Mapping for this comparison sealed (SHA-256 `0a18dd891c1b5a7e…`) at 2026-12-10T04:58:12Z, unblinded at 2026-12-10T05:25:18Z; 1800 calls (identical outputs count as ties without a call).
+
+| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ntrex | Turkish → Arabic | 300 | adapter: 0.30 [0.25, 0.35] | baseline: 0.26 [0.21, 0.31] | 69 | 64 | 0.439 | 79% | 0.68 | 0.61 | 163 |
+| ntrex | Arabic → Turkish | 300 | adapter: 0.24 [0.19, 0.29] | baseline: 0.28 [0.23, 0.33] | 79 | 67 | 0.375 | 78% | 0.67 | 0.57 | 158 |
+| challenge | Turkish → Arabic | 44 | adapter: 0.20 [0.11, 0.35] | baseline: 0.27 [0.16, 0.42] | 15 | 8 | 0.664 | 82% | 0.73 | 0.68 | 10 |
+| challenge | Arabic → Turkish | 24 | adapter: 0.04 [0.01, 0.20] | baseline: 0.17 [0.07, 0.36] | 14 | 5 | 0.375 | 83% | 0.67 | 0.70 | 5 |
+
 **Comparison `graph`**. graph = NLLB-200 600M + facts-as-graph (names protected), direct route; baseline = NLLB-200 distilled 600M, direct route. Mapping for this comparison sealed (SHA-256 `6e8fb5e2e73329cd…`) at 2026-12-10T03:04:03Z, unblinded at 2026-12-10T03:04:24Z; 36 calls (identical outputs count as ties without a call).
 
 | Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
@@ -224,6 +233,12 @@ On challenge items that cannot be decided without context, a good judge answers 
 |---|---|---|---|---|
 | claude-haiku-5-5 | NLLB-200 distilled 600M | Arabic → Turkish | 64% [56%, 71%] of 169 | 58% [49%, 67%] of 115 |
 | claude-haiku-5-5 | NLLB-200 distilled 600M | Turkish → Arabic | 65% [58%, 72%] of 179 | 65% [57%, 73%] of 138 |
+| council-llama-3.1-8b-instruct | NLLB-200 distilled 600M | Arabic → Turkish | 50% [9%, 91%] of 2 | 0% [0%, 79%] of 1 |
+| council-llama-3.1-8b-instruct | NLLB-200 distilled 600M | Turkish → Arabic | n/a | n/a |
+| council-mistral-7b-instruct-v0.3 | NLLB-200 distilled 600M | Arabic → Turkish | n/a | n/a |
+| council-mistral-7b-instruct-v0.3 | NLLB-200 distilled 600M | Turkish → Arabic | n/a | n/a |
+| council-qwen2.5-7b-instruct | NLLB-200 distilled 600M | Arabic → Turkish | 80% [38%, 96%] of 5 | 67% [21%, 94%] of 3 |
+| council-qwen2.5-7b-instruct | NLLB-200 distilled 600M | Turkish → Arabic | 62% [36%, 82%] of 13 | 57% [25%, 84%] of 7 |
 | jev | NLLB-200 distilled 600M | Arabic → Turkish | 72% [49%, 88%] of 18 | 77% [50%, 92%] of 13 |
 | jev | NLLB-200 distilled 600M | Turkish → Arabic | 70% [49%, 84%] of 23 | 62% [36%, 82%] of 13 |
 

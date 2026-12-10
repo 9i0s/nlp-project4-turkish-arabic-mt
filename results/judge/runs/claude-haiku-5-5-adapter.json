@@ -1,0 +1,21 @@
+{
+  "judge": "claude-haiku-5-5",
+  "tag": "claude-haiku-5-5",
+  "rounds": "1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown",
+  "comparisons": [
+    "adapter"
+  ],
+  "items": 668,
+  "compact": false,
+  "started_utc": "2026-12-10T04:58:12Z",
+  "mapping_file": "results/judge/claude-haiku-5-5/mapping-adapter.jsonl",
+  "mapping_sha256": "0a18dd891c1b5a7e1e53daf68db28b9585fb9db233046cdb6bd703c1c4132033",
+  "sealed_utc": "2026-12-10T04:58:12Z",
+  "judged_utc": "2026-12-10T05:25:18Z",
+  "unblinded_utc": "2026-12-10T05:25:18Z",
+  "status": "done",
+  "finished_utc": "2026-12-10T05:25:18Z",
+  "calls": 1800,
+  "tokens": 5477266,
+  "items_with_judge_errors": 0
+}
