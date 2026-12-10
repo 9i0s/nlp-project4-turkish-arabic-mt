@@ -1,0 +1,12 @@
+{
+  "note": "A first labelling pass on the review desk (10 Dec 2026) was set aside unused: 50 items per direction labelled in about one second per item, too fast to read a source and two candidates. Its agreement with the judge was at chance level, as expected without reading. The careful pass (pass 2) starts empty, ignores a choice in an item's first 3 seconds and records seconds per item.",
+  "pass1": {
+    "seconds_per_item": "about 1",
+    "kappa": {"tur_Latn-arb_Arab": 0.05, "arb_Arab-tur_Latn": 0.00}
+  },
+  "discussed_before_pass2": {
+    "note": "While checking pass 1 we read some of its disagreements in chat, which showed the reviewer which candidate had a clear error. Kappa is also reported without these items.",
+    "tur_Latn-arb_Arab": ["ntrex-1742", "ntrex-0707", "ntrex-0763", "ntrex-0332", "ntrex-0655", "ntrex-1963"],
+    "arb_Arab-tur_Latn": ["ntrex-0911", "ntrex-0961", "ntrex-1311", "ntrex-0625", "ntrex-0981"]
+  }
+}

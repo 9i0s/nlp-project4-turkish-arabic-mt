@@ -57,10 +57,13 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 .id{font-size:13px;color:var(--ink2);text-align:center}
 .foot{margin-top:28px;color:var(--ink2);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .msg{font-size:14px;color:var(--ok)}
+.how.pass{border-left:3px solid var(--acc);padding-left:12px}
+.hint{min-height:1.4em;margin:0 0 8px;font-size:14px;color:var(--acc)}
 </style>
 <main>
   <p class="how">Read the <b>source</b> first: who does what to whom, numbers, dates, names, negation. Then pick the candidate that keeps the meaning better. You do not know which system wrote A or B. Choose <b>review</b> when the source cannot be decided without more context. Keys: 1 A, 2 B, 3 tie, 4 review, arrows to move.</p>
-<p class="how"><b>How much:</b> 50 items per direction; switch direction at the top. About half a minute an item, and every choice is saved at once. Short on time? Label at least the first 25 in <b>each</b> direction: the items are in random order, so that is already enough for a first Cohen’s kappa.</p>
+  <p class="how"><b>How much:</b> 50 items per direction; switch direction at the top. About half a minute an item, and every choice is saved at once. Short on time? Label at least the first 25 in <b>each</b> direction, in order and without skipping: the items are in random order, so that is already enough for a first Cohen’s kappa.</p>
+  <p class="how pass"><b>Careful pass:</b> this desk starts empty; earlier quick labels are kept aside and not counted. It records how many seconds each item took, and a choice in an item’s first 3 seconds is not taken, so a held key cannot skip ahead. Tie when neither candidate is clearly better.</p>
   <section class="card"><div class="lab" id="srclab">Source</div><div class="txt" id="src" dir="auto"></div></section>
   <div class="pair">
     <section class="card"><div class="lab">Candidate A</div><div class="txt" id="a"></div></section>
@@ -72,6 +75,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
     <button data-v="tie">Tie<small>key 3</small></button>
     <button data-v="review">Review<small>needs context, key 4</small></button>
   </div>
+  <p class="hint" id="hint" role="status"></p>
   <textarea id="notes" placeholder="Note (optional): what decided it?" aria-label="Note"></textarea>
   <div class="nav"><button id="prev">Previous</button><span class="id" id="itemid"></span><button id="next">Next</button></div>
   <div class="foot"><button class="copy" id="copy">Copy labels as CSV</button><span class="msg" id="msg" role="status"></span>
@@ -83,9 +87,14 @@ const DATA = {"tur_Latn-arb_Arab": {"title": "Turkish → Arabic (50 items)", "s
 const $ = id => document.getElementById(id);
 const local = {get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let dkey = Object.keys(DATA)[0], idx = 0, labels = {}, db = null, uid = null, unsub = null;
+// Pass 2 is the careful pass: its own document ids and browser key, so pass-1 labels never show or count.
+const PASS = 2, MIN_MS = 3000, LOCAL = () => "p4-labels-p" + PASS + "-" + dkey;
+let shown = "", shownAt = Date.now(), hintTimer = null;
+function hint(t) { $("hint").textContent = t; clearTimeout(hintTimer); hintTimer = setTimeout(() => { $("hint").textContent = ""; }, 4000); }
 for (const k of Object.keys(DATA)) { const o = document.createElement("option"); o.value = k; o.textContent = DATA[k].title; $("dir").appendChild(o); }
 function render() {
   const d = DATA[dkey], it = d.items[idx], lab = labels[it.item_id] || {};
+  if (shown !== dkey + ":" + idx) { shown = dkey + ":" + idx; shownAt = Date.now(); }
   $("srclab").textContent = "Source, " + d.src_name;
   $("src").textContent = it.source;
   for (const s of ["a", "b"]) { $(s).textContent = it[s]; $(s).dir = d.tgt_rtl ? "rtl" : "ltr"; }
@@ -96,31 +105,32 @@ function render() {
   $("count").textContent = n + " of " + d.items.length + " labelled";
   $("fill").style.width = (100 * n / d.items.length) + "%";
 }
-function key(item) { return uid + "__" + dkey + "__" + item; }
+function key(item) { return uid + "__p" + PASS + "__" + dkey + "__" + item; }
 function persist(item) {
   const rec = labels[item] || {};
-  local.set("p4-labels-" + dkey, labels);
+  local.set(LOCAL(), labels);
   if (db && uid) {
-    db.doc("labels/" + key(item)).set({reviewer: uid, direction: dkey, item_id: item, label: rec.label || "", notes: rec.notes || "", ts: Date.now()})
+    db.doc("labels/" + key(item)).set({reviewer: uid, pass: PASS, direction: dkey, item_id: item, label: rec.label || "", notes: rec.notes || "", ms: rec.ms || 0, ts: Date.now()})
       .catch(() => { $("store").textContent = "Saving in this browser (project save refused)"; });
   }
 }
 function choose(v) {
-  const it = DATA[dkey].items[idx];
-  labels[it.item_id] = Object.assign({}, labels[it.item_id], {label: v});
+  const it = DATA[dkey].items[idx], ms = Date.now() - shownAt;
+  if (ms < MIN_MS) { hint("Not taken: read the source and both candidates first."); return; }
+  labels[it.item_id] = Object.assign({}, labels[it.item_id], {label: v, ms: ms});
   persist(it.item_id);
   if (idx < DATA[dkey].items.length - 1) idx++;
   render();
 }
 function subscribe() {
   if (unsub) { unsub(); unsub = null; }
-  labels = local.get("p4-labels-" + dkey);
+  labels = local.get(LOCAL());
   render();
   if (!db || !uid) return;
   unsub = db.collection("labels").where("reviewer", "==", uid).onSnapshot(snap => {
     for (const docSnap of snap.docs) {
       const r = docSnap.data();
-      if (r.direction === dkey && r.label) labels[r.item_id] = {label: r.label, notes: r.notes};
+      if (r.pass === PASS && r.direction === dkey && r.label) labels[r.item_id] = {label: r.label, notes: r.notes, ms: r.ms};
     }
     render();
   }, () => { $("store").textContent = "Saving in this browser"; });
@@ -138,13 +148,14 @@ $("dir").onchange = () => { dkey = $("dir").value; idx = 0; subscribe(); };
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
   const map = {"1": "A", "2": "B", "3": "tie", "4": "review"};
+  if (e.repeat) return;
   if (map[e.key]) choose(map[e.key]);
   if (e.key === "ArrowLeft") $("prev").click();
   if (e.key === "ArrowRight") $("next").click();
 });
 $("copy").onclick = async () => {
   const esc = s => '"' + String(s || "").replace(/"/g, '""') + '"';
-  const rows = [["item_id", "label", "notes"]].concat(DATA[dkey].items.map(it => [it.item_id, (labels[it.item_id] || {}).label || "", (labels[it.item_id] || {}).notes || ""]));
+  const rows = [["item_id", "label", "notes", "seconds"]].concat(DATA[dkey].items.map(it => { const r = labels[it.item_id] || {}; return [it.item_id, r.label || "", r.notes || "", r.ms ? (r.ms / 1000).toFixed(1) : ""]; }));
   try { await navigator.clipboard.writeText(rows.map(r => r.map(esc).join(",")).join("\n")); $("msg").textContent = "Copied: paste it into review/labels_" + dkey + ".csv"; }
   catch (e) { $("msg").textContent = "Copy was refused by the browser"; }
 };

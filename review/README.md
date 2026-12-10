@@ -17,3 +17,15 @@ in random A/B order; you do not know which one is the direct or the pivot output
 **Easier: the review desk.** A private web page with the same 100 items (one at a time, Arabic shown
 right to left, keys 1–4) is published as a Claude artifact owned by the repository owner. Labels typed
 there are saved per reviewer, and Claude can read them back to run `scripts/review_agreement.py`.
+
+**The careful pass (pass 2).** A first pass was clicked through in about one second per item, so it was
+set aside unused (`pass1_set_aside.json`). The desk now saves pass-2 labels under their own ids and opens
+empty, ignores a choice made in an item's first 3 seconds (a held key cannot skip ahead), and records the
+seconds each item took. Label in order without skipping, at least the first 25 per direction. Then:
+
+    python scripts/desk_labels_to_csv.py desk_labels.jsonl     # the desk's "labels" documents, one per line
+    python scripts/review_agreement.py --reviewer "Name (languages)"
+
+The first writes `labels_<direction>.csv` (item_id, label, notes, seconds) and says whether the labelled
+items are the first N in the frozen order; the second reports Cohen's κ, the median time per item, κ without
+the items discussed in chat before this pass, and every disagreement in `results/CALIBRATION.md`.

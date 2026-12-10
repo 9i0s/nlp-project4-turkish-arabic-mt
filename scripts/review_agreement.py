@@ -24,10 +24,15 @@ def main():
     cfg = load_config()
     ap = argparse.ArgumentParser()
     ap.add_argument("--judge", default=cfg["judge"]["model"])
+    ap.add_argument("--reviewer", default="a team member who reads both Turkish and Arabic",
+                    help="who labelled, as it should appear in results/CALIBRATION.md")
     args = ap.parse_args()
     key = read_json(ROOT / "review" / "calibration_key.json")
     system = key["system"]
-    out = {"judge": args.judge, "system": system, "directions": {}}
+    aside_path = ROOT / "review" / "pass1_set_aside.json"
+    aside = read_json(aside_path) if aside_path.exists() else {}
+    discussed = aside.get("discussed_before_pass2", {})
+    out = {"judge": args.judge, "system": system, "reviewer": args.reviewer, "directions": {}}
     for d in cfg["directions"]:
         dkey = f"{d['src']}-{d['tgt']}"
         sheet = ROOT / "review" / f"calibration_{dkey}.csv"
@@ -36,8 +41,8 @@ def main():
             print(f"{dkey}: missing sheet or judge rows")
             continue
         judge = {r["item_id"]: r for r in read_jsonl(rows_path)}
-        human, machine, blind, disagreements, human_ids = [], [], [], [], []
-        labels_csv = ROOT / "review" / f"labels_{dkey}.csv"        # exported from review/review.html
+        human, machine, blind, disagreements, human_ids, seconds = [], [], [], [], [], []
+        labels_csv = ROOT / "review" / f"labels_{dkey}.csv"        # from the review desk (desk_labels_to_csv.py)
         source = labels_csv if labels_csv.exists() else sheet
         with open(source, encoding="utf-8-sig") as f:
             for rec in csv.DictReader(f):
@@ -49,6 +54,8 @@ def main():
                 j = judge.get(rec["item_id"])
                 if h is None or j is None:
                     continue
+                if (rec.get("seconds") or "").strip():
+                    seconds.append(float(rec["seconds"]))
                 human.append(h)
                 human_ids.append(rec["item_id"])
                 machine.append(j["final"])
@@ -69,7 +76,19 @@ def main():
             "labels": LABELS, "confusion_human_rows_judge_cols": confusion(human, machine, LABELS),
             "disagreements": disagreements,
             "others": other_judges(dkey, dict(zip(ids_labelled, human))),
+            "source": str(source.relative_to(ROOT)),
         }
+        if seconds:
+            s = sorted(seconds)
+            out["directions"][dkey]["seconds"] = {"n": len(s), "median": s[len(s) // 2] if len(s) % 2 else
+                                                  (s[len(s) // 2 - 1] + s[len(s) // 2]) / 2,
+                                                  "under_8": sum(x < 8 for x in s)}
+        seen = set(discussed.get(dkey, []))
+        keep = [i for i, item in enumerate(human_ids) if item not in seen]
+        if seen & set(human_ids) and len(keep) >= 5:
+            kx = cohen_kappa_ci([human[i] for i in keep], [machine[i] for i in keep])
+            out["directions"][dkey]["kappa_without_discussed"] = {
+                "n": len(keep), "excluded": sorted(seen & set(human_ids)), "value": kx[0], "lo": kx[1], "hi": kx[2]}
         print(f"{dkey}: n={len(human)} agreement {percent_agreement(human, machine):.0%} "
               f"kappa {k:.2f} [{lo:.2f}, {hi:.2f}] ({interpret(k)}); {len(disagreements)} disagreements to inspect")
     write_json(results_dir() / "judge" / "calibration.json", out)
@@ -104,6 +123,19 @@ def write_markdown(cfg, out):
              f"Judge `{out['judge']}`, baseline `{out['system']}`, direct vs pivot on the held-out calibration items "
              "(50 frozen items per direction, listed in `data/frozen/MANIFEST.json`). The reviewer labels them blind, "
              "without the judge's answers, on the review desk or in `review/calibration_*.csv`.", ""]
+    aside_path = ROOT / "review" / "pass1_set_aside.json"
+    aside = read_json(aside_path) if aside_path.exists() else {}
+    if out["directions"]:
+        from_desk = any(v.get("seconds") for v in out["directions"].values())
+        lines += [f"**Reviewer:** {out.get('reviewer', 'a bilingual team member')}. "
+                  + ("Labels from the careful pass on the blind review desk (one item at a time, source first, "
+                     "candidates A and B in the sealed random order of `review/calibration_key.json`), exported with "
+                     "`scripts/desk_labels_to_csv.py`." if from_desk else "Labels from `review/`."), ""]
+        if aside.get("note"):
+            p1 = aside.get("pass1", {}).get("kappa", {})
+            arrow = lambda k: " → ".join(cfg["languages"][x]["name"] for x in k.split("-"))  # noqa: E731
+            lines += ["**Set aside:** " + aside["note"] + (" Its κ: " + "; ".join(
+                f"{arrow(k)} {x:.2f}" for k, x in p1.items()) + "." if p1 else ""), ""]
     missing = [d for d in cfg["directions"] if f"{d['src']}-{d['tgt']}" not in out["directions"]]
     if missing:
         names = ("both directions" if len(missing) == len(cfg["directions"]) else
@@ -111,13 +143,20 @@ def write_markdown(cfg, out):
         lines += [f"**Status: pending for {names}.** There are no usable labels from a bilingual reviewer yet, so "
                   "this file reports no reviewer kappa there. We use labels only from a reviewer who reads both "
                   "languages well and has read each item.", ""]
-        lines += interim_evidence(cfg)
     for dkey, v in out["directions"].items():
         s, t = dkey.split("-")
         k = v["kappa"]
         lines += [f"## {cfg['languages'][s]['name']} → {cfg['languages'][t]['name']}", "",
                   f"n = {v['n']}, agreement {v['percent_agreement']:.0%}, Cohen's κ = {k['value']:.2f} "
                   f"[{k['lo']:.2f}, {k['hi']:.2f}] ({k['reading']}).", ""]
+        if v.get("seconds"):
+            sec = v["seconds"]
+            lines += [f"Time: median {sec['median']:.0f} s per item; {sec['under_8']} of {sec['n']} items under 8 s.", ""]
+        if v.get("kappa_without_discussed"):
+            kx = v["kappa_without_discussed"]
+            lines += [f"Without the {len(kx['excluded'])} items whose earlier labels we discussed in chat before this "
+                      f"pass ({', '.join('`' + i + '`' for i in kx['excluded'])}): n = {kx['n']}, κ = {kx['value']:.2f} "
+                      f"[{kx['lo']:.2f}, {kx['hi']:.2f}].", ""]
         if v.get("others"):
             lines += ["| Judge | n | Cohen's κ vs reviewer [95% CI] |", "|---|---|---|"]
             for name, o in v["others"].items():
@@ -128,12 +167,13 @@ def write_markdown(cfg, out):
         for d in v["disagreements"]:
             lines.append(f"| {d['item_id']} | {d['human']} | {d['judge']} | {d['judge_rationale']} | {d.get('notes', '')} |")
         lines.append("")
+    lines += interim_evidence(cfg, pending=bool(missing))
     (results_dir() / "CALIBRATION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def interim_evidence(cfg):
-    """What we can say about the judge without a person, until the reviewer's labels are in."""
-    lines = ["## Meanwhile: checks on the judge that need no person", ""]
+def interim_evidence(cfg, pending=True):
+    """What we can say about the judge without a person (kept next to the reviewer's kappa once it is in)."""
+    lines = ["## " + ("Meanwhile: checks" if pending else "Other checks") + " on the judge that need no person", ""]
     summ = results_dir() / "judge" / "summary.json"
     if summ.exists():
         routes = read_json(summ).get(cfg["judge"]["model"], {}).get("routes", {}).get("ntrex", {})
