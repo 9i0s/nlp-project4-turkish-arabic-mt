@@ -39,6 +39,17 @@ Positive Δ means the direct route scores higher. Same bootstrap resamples for b
 | NLLB-200 distilled 600M | ntrex | Arabic → Turkish | -1.1 [-1.5, -0.6] | <0.001 | -1.0 [-1.4, -0.6] | <0.001 |
 | NLLB-200 distilled 600M | ntrex | Turkish → Arabic | -1.1 [-1.6, -0.6] | <0.001 | -1.3 [-1.7, -1.0] | <0.001 |
 
+### COMET (wmt22-comet-da, a learned metric trained on human judgments)
+
+Mean segment score with 95% bootstrap CI; Δ is the paired mean difference direct − pivot.
+
+| System | Test set | Direction | Direct | Pivot | Δ direct − pivot | p | Direct better on |
+|---|---|---|---|---|---|---|---|
+| NLLB-200 distilled 600M | challenge | Arabic → Turkish | 0.871 [0.828, 0.909] | 0.879 [0.827, 0.918] | -0.007 [-0.039, +0.023] | 0.694 | 54% of segments |
+| NLLB-200 distilled 600M | challenge | Turkish → Arabic | 0.836 [0.797, 0.871] | 0.850 [0.815, 0.880] | -0.014 [-0.042, +0.008] | 0.260 | 39% of segments |
+| NLLB-200 distilled 600M | ntrex | Arabic → Turkish | 0.778 [0.774, 0.783] | 0.785 [0.780, 0.790] | -0.007 [-0.010, -0.003] | 0.001 | 45% of segments |
+| NLLB-200 distilled 600M | ntrex | Turkish → Arabic | 0.787 [0.783, 0.792] | 0.790 [0.786, 0.795] | -0.003 [-0.006, +0.000] | 0.054 | 46% of segments |
+
 ### Which pivot step made the error
 
 The pivot saves its English string. Step 1 is source → English, step 2 is English → target.
