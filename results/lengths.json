@@ -19,7 +19,29 @@
     "p99": 103,
     "median": 38,
     "cap": 256,
-    "at_least_256": 4
+    "at_least_256": 4,
+    "at_cap": [
+     {
+      "id": "ntrex-0592",
+      "source_tokens": 48,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-0859",
+      "source_tokens": 49,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-1260",
+      "source_tokens": 36,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-1719",
+      "source_tokens": 4,
+      "repetition_loop": true
+     }
+    ]
    },
    "nllb600m/pivot_en": {
     "n": 1897,
@@ -27,7 +49,8 @@
     "p99": 71,
     "median": 30,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m/pivot": {
     "n": 1897,
@@ -35,7 +58,8 @@
     "p99": 94,
     "median": 38,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m_adapter/direct": {
     "n": 1897,
@@ -43,7 +67,14 @@
     "p99": 103,
     "median": 40,
     "cap": 256,
-    "at_least_256": 1
+    "at_least_256": 1,
+    "at_cap": [
+     {
+      "id": "ntrex-0412",
+      "source_tokens": 28,
+      "repetition_loop": true
+     }
+    ]
    }
   },
   "challenge:tur_Latn-arb_Arab": {
@@ -61,7 +92,8 @@
     "p99": 24,
     "median": 18,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m/pivot_en": {
     "n": 44,
@@ -69,7 +101,8 @@
     "p99": 23,
     "median": 15,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m/pivot": {
     "n": 44,
@@ -77,7 +110,8 @@
     "p99": 26,
     "median": 17,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m_adapter/direct": {
     "n": 44,
@@ -85,7 +119,8 @@
     "p99": 27,
     "median": 18,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    }
   },
   "ntrex:arb_Arab-tur_Latn": {
@@ -103,7 +138,24 @@
     "p99": 81,
     "median": 33,
     "cap": 256,
-    "at_least_256": 3
+    "at_least_256": 3,
+    "at_cap": [
+     {
+      "id": "ntrex-0570",
+      "source_tokens": 69,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-0858",
+      "source_tokens": 45,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-1910",
+      "source_tokens": 30,
+      "repetition_loop": true
+     }
+    ]
    },
    "nllb600m/pivot_en": {
     "n": 1897,
@@ -111,7 +163,14 @@
     "p99": 75,
     "median": 30,
     "cap": 256,
-    "at_least_256": 1
+    "at_least_256": 1,
+    "at_cap": [
+     {
+      "id": "ntrex-1810",
+      "source_tokens": 40,
+      "repetition_loop": true
+     }
+    ]
    },
    "nllb600m/pivot": {
     "n": 1897,
@@ -119,7 +178,29 @@
     "p99": 82,
     "median": 32,
     "cap": 256,
-    "at_least_256": 4
+    "at_least_256": 4,
+    "at_cap": [
+     {
+      "id": "ntrex-0570",
+      "source_tokens": 69,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-1025",
+      "source_tokens": 89,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-1800",
+      "source_tokens": 22,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-1810",
+      "source_tokens": 40,
+      "repetition_loop": true
+     }
+    ]
    },
    "nllb600m_adapter/direct": {
     "n": 1897,
@@ -127,7 +208,24 @@
     "p99": 79,
     "median": 33,
     "cap": 256,
-    "at_least_256": 3
+    "at_least_256": 3,
+    "at_cap": [
+     {
+      "id": "ntrex-0570",
+      "source_tokens": 69,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-0858",
+      "source_tokens": 45,
+      "repetition_loop": true
+     },
+     {
+      "id": "ntrex-1025",
+      "source_tokens": 89,
+      "repetition_loop": true
+     }
+    ]
    }
   },
   "challenge:arb_Arab-tur_Latn": {
@@ -145,7 +243,8 @@
     "p99": 19,
     "median": 13,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m/pivot_en": {
     "n": 24,
@@ -153,7 +252,8 @@
     "p99": 18,
     "median": 12,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m/pivot": {
     "n": 24,
@@ -161,7 +261,8 @@
     "p99": 19,
     "median": 14,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    },
    "nllb600m_adapter/direct": {
     "n": 24,
@@ -169,7 +270,8 @@
     "p99": 18,
     "median": 13,
     "cap": 256,
-    "at_least_256": 0
+    "at_least_256": 0,
+    "at_cap": []
    }
   }
  }
