@@ -378,8 +378,9 @@ def section_judge(cfg, lines):
                   "|---|---|---|---|---|---|"]
         for dkey, v in jev["directions"].items():
             c = v["final_counts"]
+            f2 = lambda x: "–" if x is None else f"{x:.2f}"  # noqa: E731
             lines.append(f"| {arrow(cfg, dkey)} | {v['n']} | {c.get('direct', 0)} / {c.get('pivot', 0)} / {c.get('tie', 0)} / "
-                         f"{c.get('review', 0)} | {v['kappa_vs_llm']:.2f} | {v['mean_confidence']:.2f} | {v.get('model')} |")
+                         f"{c.get('review', 0)} | {f2(v['kappa_vs_llm'])} | {f2(v['mean_confidence'])} | {v.get('model')} |")
         lines.append("")
     return figure
 
