@@ -4552,5 +4552,1051 @@
         ]
       }
     }
+  },
+  "nllb600m_adapter": {
+    "challenge": {
+      "arb_Arab-tur_Latn": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.0,
+            "too_long_rate": 0.0,
+            "number_preservation": 0.5,
+            "numbers_expected": 2,
+            "mean_latin_share": null,
+            "mean_len_ratio": 0.9792083333333333,
+            "n": 24
+          }
+        },
+        "examples": {
+          "direct": {
+            "numbers_lost": [
+              {
+                "id": "ar-tr-12",
+                "src": "بلغت قيمة الفاتورة ١٬٢٥٠٫٥٠ ليرة.",
+                "ref": "Faturanın tutarı 1.250,50 lira oldu.",
+                "hyp": "Faturanın değeri 1.250.50 lira."
+              }
+            ]
+          }
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.5217391304347826,
+            "passed": 12,
+            "checked": 23,
+            "by_category": {
+              "word_order": {
+                "passed": 0,
+                "checked": 1
+              },
+              "role": {
+                "passed": 2,
+                "checked": 3
+              },
+              "reason": {
+                "passed": 1,
+                "checked": 1
+              },
+              "name_as_word": {
+                "passed": 0,
+                "checked": 2
+              },
+              "weather": {
+                "passed": 1,
+                "checked": 1
+              },
+              "idiom": {
+                "passed": 2,
+                "checked": 4
+              },
+              "numbers": {
+                "passed": 1,
+                "checked": 3
+              },
+              "date": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 1,
+                "checked": 2
+              },
+              "modality": {
+                "passed": 1,
+                "checked": 1
+              },
+              "context_ambiguity": {
+                "passed": 1,
+                "checked": 2
+              },
+              "names_places": {
+                "passed": 0,
+                "checked": 1
+              },
+              "gender": {
+                "passed": 1,
+                "checked": 1
+              }
+            },
+            "items": [
+              {
+                "id": "ar-tr-01",
+                "category": "word_order",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: sami"
+                ],
+                "hyp": "Sadece yarın, Sammy."
+              },
+              {
+                "id": "ar-tr-02",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Belediye otobüsleri okula bir ay ödünç verdi."
+              },
+              {
+                "id": "ar-tr-03",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: iki öğrenci"
+                ],
+                "hyp": "Taliban kütüphaneden iki kitap ödünç aldı."
+              },
+              {
+                "id": "ar-tr-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Fabrikayı bir Türk yatırımcısına sattım."
+              },
+              {
+                "id": "ar-tr-05",
+                "category": "reason",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Doktor gecikti çünkü yol kapalıydı."
+              },
+              {
+                "id": "ar-tr-06",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: emel | amal",
+                  "contains forbidden: umut"
+                ],
+                "hyp": "Umut, yarın Göçmenlik Ofisini ziyaret edeceğini söyledi."
+              },
+              {
+                "id": "ar-tr-07",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: said | sait | saîd | saeed"
+                ],
+                "hyp": "Seyd ve Nur, misafirleri havaalanında karşıladılar."
+              },
+              {
+                "id": "ar-tr-08",
+                "category": "weather",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sabahdan beri çok yağmur yağıyor."
+              },
+              {
+                "id": "ar-tr-09",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "İki kuşu tek bir taşla vurdu."
+              },
+              {
+                "id": "ar-tr-10",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "contains forbidden: ayak",
+                  "contains forbidden: bacak"
+                ],
+                "hyp": "Seçim hazırlıkları ayak ve bacaklarla yapılıyor."
+              },
+              {
+                "id": "ar-tr-11",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bu benim işim değil."
+              },
+              {
+                "id": "ar-tr-12",
+                "category": "numbers",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "number missing: 1250.5"
+                ],
+                "hyp": "Faturanın değeri 1.250.50 lira."
+              },
+              {
+                "id": "ar-tr-13",
+                "category": "date",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kış dönemi 1 Kasım'da başlar."
+              },
+              {
+                "id": "ar-tr-14",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Lütfen eşyaları kontrolsüz bırakmayın."
+              },
+              {
+                "id": "ar-tr-15",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kar yüzünden tren gecikmiş olabilir."
+              },
+              {
+                "id": "ar-tr-16",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "Gözümü gördüm."
+              },
+              {
+                "id": "ar-tr-17",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: pınar | kaynak | çeşme | memba | kuyu",
+                  "contains forbidden: göz"
+                ],
+                "hyp": "Sıcak bir yazdan sonra gözler kurudu."
+              },
+              {
+                "id": "ar-tr-18",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sol gözünde enfeksiyon var."
+              },
+              {
+                "id": "ar-tr-19",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: umut verici | ümit verici | umut vaat | olumlu | sevindirici | müjdeli | umut vadeden"
+                ],
+                "hyp": "Sonuçlar iyidir, ama daha uzun bir yol var."
+              },
+              {
+                "id": "ar-tr-20",
+                "category": "negation",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: edilmez | edilmeyecek | edilmiyor | kabul görmez | alınmaz | alınmayacak | kabul edilmeyecektir"
+                ],
+                "hyp": "Ay sonuna kadar başvuruları kabul ediyorsunuz, gecikmiş başvuruları kabul etmiyorsunuz."
+              },
+              {
+                "id": "ar-tr-21",
+                "category": "names_places",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: mevkidaş | muadil | meslektaş | karşılığı"
+                ],
+                "hyp": "Bakan Perşembe günü Ankara'da Türk eşliğinde buluştu."
+              },
+              {
+                "id": "ar-tr-22",
+                "category": "numbers",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: suriyeli"
+                ],
+                "hyp": "Suriye'deki 120 öğrenci bu yıl burs aldı."
+              },
+              {
+                "id": "ar-tr-23",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Fırtına nedeniyle üç eyalette okullar kapatıldı."
+              },
+              {
+                "id": "ar-tr-24",
+                "category": "gender",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "O ve kardeşi İstanbul'a gittiler."
+              }
+            ]
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.0,
+            "too_long_rate": 0.0,
+            "number_preservation": 0.9166666666666666,
+            "numbers_expected": 12,
+            "mean_latin_share": 0.0,
+            "mean_len_ratio": 1.0901818181818184,
+            "n": 44
+          }
+        },
+        "examples": {
+          "direct": {
+            "numbers_lost": [
+              {
+                "id": "tr-ar-33",
+                "src": "Başvuruların en geç cuma günü saat 17.00'ye kadar yapılması gerekiyor.",
+                "ref": "يجب تقديم الطلبات في موعد أقصاه يوم الجمعة الساعة 17:00.",
+                "hyp": "يجب تقديم الطلبات في وقت أقصى من الساعة الخامسة صباح الجمعة."
+              }
+            ]
+          }
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.6046511627906976,
+            "passed": 26,
+            "checked": 43,
+            "by_category": {
+              "role": {
+                "passed": 4,
+                "checked": 6
+              },
+              "gender_pronoun": {
+                "passed": 3,
+                "checked": 3
+              },
+              "gender_profession": {
+                "passed": 2,
+                "checked": 2
+              },
+              "word_sense": {
+                "passed": 6,
+                "checked": 8
+              },
+              "name_as_word": {
+                "passed": 0,
+                "checked": 6
+              },
+              "idiom": {
+                "passed": 1,
+                "checked": 5
+              },
+              "modality": {
+                "passed": 2,
+                "checked": 3
+              },
+              "numbers": {
+                "passed": 5,
+                "checked": 5
+              },
+              "register": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 1,
+                "checked": 2
+              },
+              "context_ambiguity": {
+                "passed": 1,
+                "checked": 2
+              }
+            },
+            "items": [
+              {
+                "id": "tr-ar-01",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قام المتحف بقرض اللوحة إلى البلدية لمدة سنتين."
+              },
+              {
+                "id": "tr-ar-02",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "استعرت البلدية اثنين من اللوحات من المتحف."
+              },
+              {
+                "id": "tr-ar-03",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أعطت المكتبة 50 كتاباً للمدرسة."
+              },
+              {
+                "id": "tr-ar-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قام صاحب الشقة بتأجير الشقة لطالب جامعي."
+              },
+              {
+                "id": "tr-ar-05",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: الهلال | كيزيلاي | كزيلاي | قزل"
+                ],
+                "hyp": "اشترت المستشفى سيارات الإسعاف الجديدة من شركة \"ريدلايل\"."
+              },
+              {
+                "id": "tr-ar-06",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: زلزال"
+                ],
+                "hyp": "قام الحاكم بتوزيع الخيام على المصابين بالزلازل، والخيام تم توفيرها من قبل الأفاد."
+              },
+              {
+                "id": "tr-ar-07",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "إنه يشرب الشاي كل صباح."
+              },
+              {
+                "id": "tr-ar-08",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "جاءت السيدة عائشة وقعت على طلبها."
+              },
+              {
+                "id": "tr-ar-09",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قام السيد محمد بالاتصال، وألغى موعده."
+              },
+              {
+                "id": "tr-ar-10",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ذهبت الممرضة إلى المنزل بعد انتهاء دورها."
+              },
+              {
+                "id": "tr-ar-11",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "وقال المهندس إن الجسر آمن."
+              },
+              {
+                "id": "tr-ar-12",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "الأطفال يسبحون في البحيرة كل صيف."
+              },
+              {
+                "id": "tr-ar-13",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تكلفة هذه الوثيقة مائة ليرة."
+              },
+              {
+                "id": "tr-ar-14",
+                "category": "word_sense",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: برد"
+                ],
+                "hyp": "كان هناك الكثير من السيارات التي تعرضت للتدمير."
+              },
+              {
+                "id": "tr-ar-15",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "كانت الحافلة مليئة، لذا كنا ننتظر الحافلة التالية."
+              },
+              {
+                "id": "tr-ar-16",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "في يناير، ستزداد فاتورة المياه بنسبة 15 بالمئة."
+              },
+              {
+                "id": "tr-ar-17",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تنسى إغلاق الموقد قبل مغادرة المنزل."
+              },
+              {
+                "id": "tr-ar-18",
+                "category": "word_sense",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: جدول | نهر | مجرى | الوادي | سيل | مسيل",
+                  "contains forbidden: شاي"
+                ],
+                "hyp": "بعد هطول الأمطار الشديدة، سقط الشاي، وأغلق الجسر على المرور."
+              },
+              {
+                "id": "tr-ar-19",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تم تقديم الشاي والسميت للضيوف في الاجتماع."
+              },
+              {
+                "id": "tr-ar-20",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: ياغمور | ياغمر | يغمور | يامور",
+                  "contains forbidden: امطار",
+                  "contains forbidden: صخر"
+                ],
+                "hyp": "تمت الموافقة على طلب \"صخرة الأمطار\" اليوم."
+              },
+              {
+                "id": "tr-ar-21",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: باريش | بارش"
+                ],
+                "hyp": "أوضح \"بيس دوغان\" نتائج الاحتلال."
+              },
+              {
+                "id": "tr-ar-22",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: غونش | جونش | غونيش | كونش | جونيش",
+                  "contains forbidden: شمس"
+                ],
+                "hyp": "أصبح الشمس العظيم مديرًا جديدًا لمكتبة الأطفال."
+              },
+              {
+                "id": "tr-ar-23",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: ارماك | ايرماك | رماك",
+                  "missing one of: دنيز | دينيز",
+                  "contains forbidden: نهر",
+                  "contains forbidden: بحر"
+                ],
+                "hyp": "النهر والبحر قاموا بالتسجيل في المدرسة اليوم."
+              },
+              {
+                "id": "tr-ar-24",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: اوموت | اومت",
+                  "missing one of: مختار"
+                ],
+                "hyp": "تم اختيار السيد أوت كمحافظ الحي."
+              },
+              {
+                "id": "tr-ar-25",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: اتش | اطش | آتش"
+                ],
+                "hyp": "تم استرداد ملف \"سو فاير\" بسبب عدم وجود الوثائق."
+              },
+              {
+                "id": "tr-ar-26",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: غزير | بغزاره | بشده | كثيف | غزيره | بقوه | سيول"
+                ],
+                "hyp": "تمتطر المطر منذ الصباح، لذا يُطلب من المواطنين أن يكونوا حذرين."
+              },
+              {
+                "id": "tr-ar-27",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: بفارغ الصبر | بشوق | بلهفه | بترقب | متشوق | بشغف"
+                ],
+                "hyp": "سكان الحي يطلعون إلى افتتاح الحديقة الجديدة."
+              },
+              {
+                "id": "tr-ar-28",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لم تستمع السلطات إلى شكاوى الضوضاء."
+              },
+              {
+                "id": "tr-ar-29",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: غضت الطرف | تغاضت | تجاهلت | غض الطرف | تساهلت | سكتت | غضت | غض"
+                ],
+                "hyp": "لقد استمرت البلدية لفترة طويلة في تجاهل المباني المهربة."
+              },
+              {
+                "id": "tr-ar-30",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: ابتسم | فرح | ابتسام | سعاد | سعيد | الفرح"
+                ],
+                "hyp": "عندما سمع علي نتيجة الاختبار، كان يفتقد إلى أذنه."
+              },
+              {
+                "id": "tr-ar-31",
+                "category": "modality",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: يبدو | على ما يبدو | قيل | يقال | تبين | اتضح | علمنا | حسبما | بحسب | وفقا"
+                ],
+                "hyp": "تم إلغاء اجتماع الغد."
+              },
+              {
+                "id": "tr-ar-32",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ربما تعطل المدارس غداً بسبب الثلوج."
+              },
+              {
+                "id": "tr-ar-33",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يجب تقديم الطلبات في وقت أقصى من الساعة الخامسة صباح الجمعة."
+              },
+              {
+                "id": "tr-ar-34",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تم حساب فاتورة المياه بـ 1,250.50 دولار أمريكي."
+              },
+              {
+                "id": "tr-ar-35",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "موعد اللقاح يبدأ يوم الاثنين 16 مارس 2026 في الساعة 9:30 صباحاً."
+              },
+              {
+                "id": "tr-ar-36",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "سيستغرق هذا الانقطاع ثلاث ساعات، وسيتأثر على 12 حيًا."
+              },
+              {
+                "id": "tr-ar-37",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "انخفضت تكاليف الطلبات إلى 400 ليرة مع تخفيض بنسبة 20 في المائة."
+              },
+              {
+                "id": "tr-ar-38",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "حدث الزلزال في الساعة 04.17 صباحاً، وقد تم قياس حجم الزلزال عند 7.8."
+              },
+              {
+                "id": "tr-ar-39",
+                "category": "register",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يرجى إحضار بطاقة الهوية معك."
+              },
+              {
+                "id": "tr-ar-40",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تشارك رمز الحكومة الإلكترونية مع أي شخص."
+              },
+              {
+                "id": "tr-ar-41",
+                "category": "negation",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: تجمع"
+                ],
+                "hyp": "لا تستخدم المصعد أثناء الزلزال، اذهب إلى أقرب منطقة تجميع."
+              },
+              {
+                "id": "tr-ar-42",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "لقد قاموا بمراقبة الشاي."
+              },
+              {
+                "id": "tr-ar-43",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: جدول | نهر | مجرى | الوادي | سيل | مسيل",
+                  "contains forbidden: شاي"
+                ],
+                "hyp": "تم إعطاء تحذيرات من الفيضانات، وتفحص المجموعات الشاي طوال الليل."
+              },
+              {
+                "id": "tr-ar-44",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قبل وصول الضيوف، قام النادل بتفتيش الشاي."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ntrex": {
+      "arb_Arab-tur_Latn": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.002635740643120717,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.002635740643120717,
+            "too_short_rate": 0.008961518186610437,
+            "too_long_rate": 0.004744333157617291,
+            "number_preservation": 0.9686468646864687,
+            "numbers_expected": 606,
+            "mean_latin_share": null,
+            "mean_len_ratio": 0.9734528202424886,
+            "n": 1897
+          }
+        },
+        "examples": {
+          "direct": {
+            "wrong_language": [
+              {
+                "id": "ntrex-0140",
+                "src": "قام كوفاتشيتش بالتوجه نحو منتصف الملعب.",
+                "ref": "Kovacic orta sahada hızlı bir ver kaç yaptı.",
+                "hyp": "Kovács, arabanın ortasına doğru gitti."
+              },
+              {
+                "id": "ntrex-0791",
+                "src": "ليفينغستون- رينجرز 1 - 0: مينجا يفوز علىفريق جيرارد بهدف",
+                "ref": "Livingston 1 - 0 Rangers: Menga, Gerrard'ın adamlarını alt ediyor",
+                "hyp": "Livingston - Rangers 1-0: Minga, Gerard'ı bir golla yendi."
+              },
+              {
+                "id": "ntrex-0858",
+                "src": "هو ليس أول فنان يغيّر اسمه ويتبعخطى ديدي، المعروف أيضًا باسم \"بف دادي\"، و\"بافي\"، و\"بي ديدي\".",
+                "ref": "Adını değiştiren ve Puff Daddy, Puffy ve P Diddy olarak da bilinen Diddy'nin izinden giden ilk sanatçı West değil.",
+                "hyp": "Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop"
+              }
+            ],
+            "loop": [
+              {
+                "id": "ntrex-0570",
+                "src": "فكلما تحدثت على الملأ بغض النظر عما سأقوله - فيتبع ذلك سلسلة من الإساءات على وسائل التواصل الاجتماعي تدعو إلى إلغاء اختياري وتدين سياسات المركز وإعلامي بأنه لا يجب أن أنتمي إلى حزب العمال.",
+                "ref": "Halk önünde her konuştuğumda (ne dediğim gerçekten önemli değil), sosyal medyada ayıklanma çağrısı yapan, merkezin politikalarını kınayan ve İşçi Partisi'nde olmamam gerektiğini söyleyen bir hakaret silsilesiyle karşılaşıyorum.",
+                "hyp": "Ne dersem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem"
+              },
+              {
+                "id": "ntrex-0858",
+                "src": "هو ليس أول فنان يغيّر اسمه ويتبعخطى ديدي، المعروف أيضًا باسم \"بف دادي\"، و\"بافي\"، و\"بي ديدي\".",
+                "ref": "Adını değiştiren ve Puff Daddy, Puffy ve P Diddy olarak da bilinen Diddy'nin izinden giden ilk sanatçı West değil.",
+                "hyp": "Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop"
+              },
+              {
+                "id": "ntrex-1025",
+                "src": "وصفت بالين اعتقاله بأنه: \"فيل في الغرفة\" أي حدث متجاهَل وقالت عن ابنها وغيره من المحاربين القدامى: \"لقد عادوا مختلفين بعض الشيء، عادوا قاسيين، متساءلين ما الأمر الذيأعطاهزملاؤهم من الجنود والطيارين، وكل فرد آخر من أفراد الجيش، للبلاد.\"",
+                "ref": "Palin, oğlunun tutuklanmasının \"görmezden gelinen aşikar bir gerçeği\" yansıttığını ileri sürdü. Palin, oğlu ve diğer gazilerle ilgili olarak \"Savaştan biraz değişmiş ve duygusal açıdan sertleşmiş olarak dönüyorlar. Kara kuvvetlerindeki silah arkadaşlarının, pilotların ve ordunun diğer üyelerinin bu ülke için yaptıkları fedakarlıklar karşısında saygı görüp görmeyeceklerini merak ederek geliyorlar,\" yorumunda bulundu.",
+                "hyp": "Balen, onun tutuklanmasını, göz ardı edilmemiş bir olay olarak nitelendirdi ve oğlunu ve diğer askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri askeri ask"
+              }
+            ],
+            "too_short": [
+              {
+                "id": "ntrex-0163",
+                "src": "وكررت قول \"إنه أمر فظيع\".",
+                "ref": "Kadın sürekli olarak “olup bitenler o kadar berbat ki” diye tekrarlayıp durdu.",
+                "hyp": "Ve tekrarladım, \"Bu korkunç.\""
+              },
+              {
+                "id": "ntrex-0257",
+                "src": "إطلاق النار على وايد سيمز: ألقت الشرطة القبض على المشتبه به دايتون سيمبسون في وفاة لاعب ال إس يو",
+                "ref": "Wayde Sims'in vurulması: Polis, LSU'da (Louisiana Eyalet Üniversitesi) oynayan oyuncunun ölümünde şüpheli Dyteon Simpson'ı tutukladı",
+                "hyp": "Wade Sims'in vurulması: Polis, Dayton Simpson'ı tutukladı."
+              },
+              {
+                "id": "ntrex-0342",
+                "src": "وتوقف سائق السيارة وحضر المسعفون ولكنه قد لقى مصرعه في موقع الحادث.",
+                "ref": "Otomobil sürücüsü durdu ve sağlık görevlileri olaya müdahale etti, ancak şahıs olay yerinde hayatını kaybetti.",
+                "hyp": "Şoför durdu ve ambulansa gitti, ama kaza yerinde öldü."
+              }
+            ],
+            "too_long": [
+              {
+                "id": "ntrex-0557",
+                "src": "كلا، اوه انتظر لحظة – أجابت بلغة جسد سيئة حقًا، كانت أسوأ لغة جسد رأيتها.\"",
+                "ref": "Hayır, hayır, ben bir tane bekliyorum. Vücut dili çok kötüydü, gördüğüm en kötü vücut dili.\"",
+                "hyp": "Hayır, bir dakika bekle ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+              },
+              {
+                "id": "ntrex-0570",
+                "src": "فكلما تحدثت على الملأ بغض النظر عما سأقوله - فيتبع ذلك سلسلة من الإساءات على وسائل التواصل الاجتماعي تدعو إلى إلغاء اختياري وتدين سياسات المركز وإعلامي بأنه لا يجب أن أنتمي إلى حزب العمال.",
+                "ref": "Halk önünde her konuştuğumda (ne dediğim gerçekten önemli değil), sosyal medyada ayıklanma çağrısı yapan, merkezin politikalarını kınayan ve İşçi Partisi'nde olmamam gerektiğini söyleyen bir hakaret silsilesiyle karşılaşıyorum.",
+                "hyp": "Ne dersem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem söylesem"
+              },
+              {
+                "id": "ntrex-0858",
+                "src": "هو ليس أول فنان يغيّر اسمه ويتبعخطى ديدي، المعروف أيضًا باسم \"بف دادي\"، و\"بافي\"، و\"بي ديدي\".",
+                "ref": "Adını değiştiren ve Puff Daddy, Puffy ve P Diddy olarak da bilinen Diddy'nin izinden giden ilk sanatçı West değil.",
+                "hyp": "Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop pop"
+              }
+            ],
+            "numbers_lost": [
+              {
+                "id": "ntrex-0132",
+                "src": "تلقى ستوريدج تمريرة من شيردان شاكيري من على بُعد 30 ياردة من مرمى تشيلسي مع تعثر فريقه بنتيجة 1-0.",
+                "ref": "Sturridge, takımı 1-0 gerideyken Chelsea'nin golünden 30 yard uzaktayken Xherdan Shaqiri'den pas aldı.",
+                "hyp": "Sturridge, Şerdan Şakeri'den, Chelsea'nin atışından 30 metre uzaklıkta bir geçiş aldı."
+              },
+              {
+                "id": "ntrex-0164",
+                "src": "وبحلول الساعة 2 مساءً، وجدت سيارتا شرطة داخل الكوردون مع وجود سيارة شرطة أخرى خارج الكوردون.",
+                "ref": "Öğleden sonra saat 2'de iki adet polis minibüsü kordon içerisindeyken bir diğeri ise kordonun hemen dışındaydı.",
+                "hyp": "Saat 14:00'de, polis arabası Cordon'un içindeydi ve Cordon'un dışında başka bir polis arabası vardı."
+              },
+              {
+                "id": "ntrex-0202",
+                "src": "ويصاحب إعصار روزا رياح بسرعة 85 ميلاً في الساعة، وهو إعصار من الفئة 1، بداية من الساعة 5 صباحًا بالتوقيت الشرقي يوم الأحد، وتم تحديد موقعه على بعد 385 ميلًا جنوب غرب بونتا يوجينيا، المكسيك.",
+                "ref": "Saat 05:00 itibarıyla Rosa, 1. Kategori kasırga olup rüzgar hızı saatte 85 mil şiddetindeydi. Doğu saatine göre pazar günü kasırga, Meksika, Punta Eugenia'nın güneybatısından 385 mil uzakta bulunuyordu.",
+                "hyp": "Rosa fırtınası, birinci sınıf fırtına olan 85 mil saatlik rüzgârlarla birlikte, Pazar günü sabah 5'de doğu saatiyle başlıyor ve Meksika'nın güneybatısında 385 mil uzaklıkta konumlanmıştır."
+              }
+            ]
+          }
+        },
+        "challenge": {}
+      },
+      "tur_Latn-arb_Arab": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0005271481286241434,
+            "wrong_language_rate": 0.0005271481286241434,
+            "copied_source_rate": 0.0005271481286241434,
+            "loop_rate": 0.0031628887717448603,
+            "too_short_rate": 0.004744333157617291,
+            "too_long_rate": 0.005798629414865577,
+            "number_preservation": 0.8945686900958466,
+            "numbers_expected": 626,
+            "mean_latin_share": 0.002294675803900896,
+            "mean_len_ratio": 0.9944612546125469,
+            "n": 1897
+          }
+        },
+        "examples": {
+          "direct": {
+            "wrong_script": [
+              {
+                "id": "ntrex-0681",
+                "src": "Il faut bien le faire.",
+                "ref": "علينا أن نحقق ذلك.",
+                "hyp": "Il faut bien le faire."
+              }
+            ],
+            "wrong_language": [
+              {
+                "id": "ntrex-0681",
+                "src": "Il faut bien le faire.",
+                "ref": "علينا أن نحقق ذلك.",
+                "hyp": "Il faut bien le faire."
+              }
+            ],
+            "copied_source": [
+              {
+                "id": "ntrex-0681",
+                "src": "Il faut bien le faire.",
+                "ref": "علينا أن نحقق ذلك.",
+                "hyp": "Il faut bien le faire."
+              }
+            ],
+            "loop": [
+              {
+                "id": "ntrex-0283",
+                "src": "Birkaç saat boyunca, bağımsızlık yanlısı gruplar \"Unutmak yok, af yok” şeklinde “çok yaşa İspanya” diye bağıran birlikçi protestoculara karşı şarkılar okudu.",
+                "ref": "وعلى مدار ساعات عديدة، قامت المجموعات المؤيدة للاستقلالية بالهتاف \"ليس هناك عفو أو نسيان\" وواجهوا المتظاهرين من أفراد النقابات وهم يهتفون \"عاشت إسبانيا.\"",
+                "hyp": "لعدة ساعات، قامت مجموعات من أجل الاستقلال بقراءة أغنيات ضد المتظاهرين الموحدين الذين صرخوا: \"لا تنسى، لا تعاف، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس."
+              },
+              {
+                "id": "ntrex-0412",
+                "src": "Nugroho, Donggala'da iletişimin \"tamamen felç olduğunu ve hiç bilgi alınamadığını\" belirtti.",
+                "ref": "وقال أيضًا \"تم تعطيل الاتصالات كليًا عن Donggala بدون استقبال معلومات منها\".",
+                "hyp": "وأشار نوجروغو إلى أن الاتصالات في دونغالا كانت \"شديدة الإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة الإصابة الإصابة بالإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإص"
+              },
+              {
+                "id": "ntrex-1201",
+                "src": "1999'da kaptan olan Ben Crenshaw'ın son günde oyuncularını nasıl motive ettiği sorusunu yanıtlayan Furyk, \"Ne söylediğini kelimesi kelimesine hatırlıyorum,\" ifadelerini kullandı.",
+                "ref": "\"أتذكر كل كلمة لعينة نُطق بها\"، قالها ردًا على سؤال حول كيفية قيام بن كرينشو، كابتن الفريق عام 1999، بحشد لاعبيه متجهين إلى اليوم الأخير.",
+                "hyp": "في عام 1999، عندما أجاب على سؤال عن كيفية تحفيز بن كرينشو، الكابتن، لاعبيه في اليوم الأخير، استخدم فوريك عبارة، \"أنا أتذكر ما قلته كلمته كلمته كلمته\"."
+              }
+            ],
+            "too_short": [
+              {
+                "id": "ntrex-1261",
+                "src": "Bugün söyledikleri şey yalan haber,\" dedi.",
+                "ref": "ما قالوه اليوم، هي أخبار مزيفة\" قائلًاذلك أمام الكاميرا، وهو اللاعب الفائز بالكرة الذهبية خمس مرات.",
+                "hyp": "ما يقولونه اليوم هو أخبار كاذبة\"."
+              },
+              {
+                "id": "ntrex-1362",
+                "src": "Beyzbol şapkası aldım, o kadar,\" diye konuştu.",
+                "ref": "حصلت على ترخيص Bبصفتي كابتن وهكذا قُضي الأمر\" في تصريحات روس لبي بي سي أسكتلندا سبورتسوند.",
+                "hyp": "لقد حصلت على قبعة البيسبول، هذا كل شيء\"."
+              },
+              {
+                "id": "ntrex-1618",
+                "src": "Bu Palin'in ilk cezai suçlamaları değil.",
+                "ref": "علمًا بأن تلك ليست المرة الأولى التي يتم فيها توجيه تهم جنائية إلى بالين.",
+                "hyp": "هذه ليست أول اتهامات جنائية لمالين."
+              }
+            ],
+            "too_long": [
+              {
+                "id": "ntrex-0283",
+                "src": "Birkaç saat boyunca, bağımsızlık yanlısı gruplar \"Unutmak yok, af yok” şeklinde “çok yaşa İspanya” diye bağıran birlikçi protestoculara karşı şarkılar okudu.",
+                "ref": "وعلى مدار ساعات عديدة، قامت المجموعات المؤيدة للاستقلالية بالهتاف \"ليس هناك عفو أو نسيان\" وواجهوا المتظاهرين من أفراد النقابات وهم يهتفون \"عاشت إسبانيا.\"",
+                "hyp": "لعدة ساعات، قامت مجموعات من أجل الاستقلال بقراءة أغنيات ضد المتظاهرين الموحدين الذين صرخوا: \"لا تنسى، لا تعاف، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنسى، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس، لا تنس."
+              },
+              {
+                "id": "ntrex-0412",
+                "src": "Nugroho, Donggala'da iletişimin \"tamamen felç olduğunu ve hiç bilgi alınamadığını\" belirtti.",
+                "ref": "وقال أيضًا \"تم تعطيل الاتصالات كليًا عن Donggala بدون استقبال معلومات منها\".",
+                "hyp": "وأشار نوجروغو إلى أن الاتصالات في دونغالا كانت \"شديدة الإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة بالإصابة الإصابة الإصابة بالإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإصابة الإص"
+              },
+              {
+                "id": "ntrex-0608",
+                "src": "İyileşmek için, bu hakkı almak görevimizdir.\"",
+                "ref": "استعادته واجبة.\"",
+                "hyp": "من واجبنا أن نحصل على الحق في التعافي\"."
+              }
+            ],
+            "numbers_lost": [
+              {
+                "id": "ntrex-0131",
+                "src": "Daniel Sturridge cumartesi günü Londra'daki Stamford Bridge'de, 89. dakikada attığı golle takımını Premier Lig'de Chelsea'ye mağlup olmaktan kurtardı.",
+                "ref": "أنقذ دانييل ستوريدج ليفربول من خسارة الدوري الإنجليزي بإحرازه هدف في الدقيقة 89 يوم السبت في ستامفورد بريدج في لندن.",
+                "hyp": "في ستامفورد بريدج في لندن، يوم السبت، أنقذ دانييل ستورريدج فريقه من هزيمة تشيلسي في الدوري الأول."
+              },
+              {
+                "id": "ntrex-0143",
+                "src": "Liverpool, çarşamba günü 15:00'da İtalya'nın Napoli kentindeki San Paolo Stadyumunda Şampiyonlar Ligi grup karşılaşmasında Napoli'ye karşı oynayacak.",
+                "ref": "يتنافس ليفربول مع نابولي في مرحلة المجموعات في دوري أبطال أوروبا في الساعة 3 مساءً يوم الأربعاء في ملعب سان باولو في نابولي بإيطاليا.",
+                "hyp": "ستلعب ليفربول يوم الأربعاء في الساعة الثالثة على ملعب سان باولو في نابولي، إيطاليا في مباراة بطولة الأبطال ضد نابولي."
+              },
+              {
+                "id": "ntrex-0144",
+                "src": "Chelsea, perşembe günü 15:00'da UEFA Avrupa Ligi'nde Londra'da Videoton'la karşılaşacak.",
+                "ref": "يواجه تشيلسي فيديوتون في الدوري الأوروبي في الساعة 3 مساءً يوم الخميس في لندن.",
+                "hyp": "ستواجه تشيلسي فيديوتون يوم الخميس الساعة الثالثة في دوري أوروبا في لندن."
+              }
+            ]
+          }
+        },
+        "challenge": {}
+      }
+    }
   }
 }

@@ -1,0 +1,215 @@
+{
+  "system": "nllb600m_adapter",
+  "testset": "ntrex",
+  "direction": "tur_Latn-arb_Arab",
+  "segments": 1897,
+  "part": "merged from 8",
+  "first_item": "ntrex-0101",
+  "last_item": "ntrex-1997",
+  "routes": [
+    "direct"
+  ],
+  "seconds": {
+    "direct": 4718.65
+  },
+  "started_utc": "2026-12-10T04:35:20Z",
+  "finished_utc": "2026-12-10T04:50:32Z",
+  "git_commit": "0bb9c3dbe1f4de3e20a5c86cd9ef3a76994ecda3",
+  "github_run": "48472909749",
+  "runner": {
+    "os": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "python": "3.11.18"
+  },
+  "frozen_manifest_sha256": "77b059657ef4669f0bc08bd0d2c29d0ac0d0c84dc9764c66959807be60055a18",
+  "backend": "transformers",
+  "hf_name": "facebook/nllb-200-distilled-600M",
+  "revision_requested": "main",
+  "revision_commit": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "adapter": {
+    "name": "nllb600m-tr-ar-lora",
+    "base_model": "facebook/nllb-200-distilled-600M @ f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "method": "LoRA adapters on a frozen NLLB-200 (FARABI-style: frozen multilingual model + small adapter)",
+    "tags": "tokenizer.src_lang / tgt_lang = tur_Latn, arb_Arab; target tag is the first label token",
+    "directions": "Turkish -> Arabic and Arabic -> Turkish, alternating batches",
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "out_proj",
+        "fc1",
+        "fc2"
+      ]
+    },
+    "trainable_parameters": 8650752,
+    "total_parameters": 623724544,
+    "data": [
+      {
+        "name": "TED2020 v1",
+        "url": "https://object.pouta.csc.fi/OPUS-TED2020/v1/moses/ar-tr.txt.zip",
+        "raw_pairs": 370936,
+        "kept_after_filters": 335578
+      }
+    ],
+    "training_pairs": 60000,
+    "filters": "3-45 words per side, char ratio 0.5-2, script checks, deduplicated, no overlap with frozen test items",
+    "optimizer": "AdamW lr 0.0002 (warm-up 50 steps, linear decay), batch 16 pairs, grad-clip 1.0",
+    "steps": 2005,
+    "pairs_seen": 32080,
+    "epochs_started": 1,
+    "selected_step": 1950,
+    "selection": "best total chrF++ on 40 NTREX dev lines per direction (4 beams)",
+    "dev_chrf_baseline": {
+      "tur_Latn-arb_Arab": 33.49,
+      "arb_Arab-tur_Latn": 38.91
+    },
+    "dev_chrf_final": {
+      "tur_Latn-arb_Arab": 34.3,
+      "arb_Arab-tur_Latn": 40.44
+    },
+    "seed": 13,
+    "started_utc": "2026-12-09T23:36:51Z",
+    "finished_utc": "2026-12-10T04:30:46Z",
+    "hardware": "GitHub Actions ubuntu-latest, 4 CPU, float32",
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "transformers": "4.57.6"
+    }
+  },
+  "dtype": "float32",
+  "device": "cpu",
+  "threads": 4,
+  "seed": 13,
+  "transformers": "4.57.6",
+  "torch": "2.15.0+cpu",
+  "tokenizer": "tokenizer.src_lang = <source NLLB code>",
+  "generate_kwargs": {
+    "num_beams": 4,
+    "do_sample": false,
+    "num_return_sequences": 1,
+    "max_new_tokens": 256,
+    "forced_bos_token_id": "<target NLLB code>"
+  },
+  "model_generation_config_defaults": {
+    "num_beams": 1,
+    "length_penalty": 1.0,
+    "early_stopping": false,
+    "no_repeat_ngram_size": 0,
+    "repetition_penalty": 1.0,
+    "max_length": 200,
+    "do_sample": false,
+    "decoder_start_token_id": 2
+  },
+  "batch_size": 16,
+  "max_input_tokens": 400,
+  "shards": [
+    {
+      "part": ".part1of8",
+      "first_item": "ntrex-0101",
+      "last_item": "ntrex-0338",
+      "started_utc": "2026-12-10T04:35:24Z",
+      "finished_utc": "2026-12-10T04:43:31Z",
+      "seconds": {
+        "direct": 486.5
+      },
+      "output_sha256": {
+        "direct": "4578f6a0a439401e056216936892445206652199e397f3f8f7c56970fdacaa3e"
+      }
+    },
+    {
+      "part": ".part2of8",
+      "first_item": "ntrex-0339",
+      "last_item": "ntrex-0576",
+      "started_utc": "2026-12-10T04:35:31Z",
+      "finished_utc": "2026-12-10T04:50:32Z",
+      "seconds": {
+        "direct": 901.07
+      },
+      "output_sha256": {
+        "direct": "4ce55c089c25d52f01bf9c3120b4d8ca30c79ba220d025c3598cea49e7bac741"
+      }
+    },
+    {
+      "part": ".part3of8",
+      "first_item": "ntrex-0577",
+      "last_item": "ntrex-0814",
+      "started_utc": "2026-12-10T04:35:21Z",
+      "finished_utc": "2026-12-10T04:44:06Z",
+      "seconds": {
+        "direct": 524.97
+      },
+      "output_sha256": {
+        "direct": "fad9b8d8dceb51943f3ef8503ec9e1fddb7a25ff1302c2995f6831699123e4f4"
+      }
+    },
+    {
+      "part": ".part4of8",
+      "first_item": "ntrex-0815",
+      "last_item": "ntrex-1052",
+      "started_utc": "2026-12-10T04:35:33Z",
+      "finished_utc": "2026-12-10T04:46:56Z",
+      "seconds": {
+        "direct": 682.67
+      },
+      "output_sha256": {
+        "direct": "0b4815503e369c0f6499a17c4006184666386f669f570514d1a47f7b7b8553c8"
+      }
+    },
+    {
+      "part": ".part5of8",
+      "first_item": "ntrex-1053",
+      "last_item": "ntrex-1290",
+      "started_utc": "2026-12-10T04:35:32Z",
+      "finished_utc": "2026-12-10T04:44:40Z",
+      "seconds": {
+        "direct": 547.72
+      },
+      "output_sha256": {
+        "direct": "a1955d3b96ace4948a12a74d89e9056568def2debb1dd4f40d763ecc4c09883d"
+      }
+    },
+    {
+      "part": ".part6of8",
+      "first_item": "ntrex-1291",
+      "last_item": "ntrex-1528",
+      "started_utc": "2026-12-10T04:35:22Z",
+      "finished_utc": "2026-12-10T04:43:34Z",
+      "seconds": {
+        "direct": 491.91
+      },
+      "output_sha256": {
+        "direct": "0daa584627abf0e9a26589c06643a3e13455273117acce83ee25c0f7b3459b42"
+      }
+    },
+    {
+      "part": ".part7of8",
+      "first_item": "ntrex-1529",
+      "last_item": "ntrex-1766",
+      "started_utc": "2026-12-10T04:35:20Z",
+      "finished_utc": "2026-12-10T04:42:15Z",
+      "seconds": {
+        "direct": 414.54
+      },
+      "output_sha256": {
+        "direct": "0bc53b9c1d5415cb5b3c314524b3aec056d156c29d898134decc5ab64d09c3f1"
+      }
+    },
+    {
+      "part": ".part8of8",
+      "first_item": "ntrex-1767",
+      "last_item": "ntrex-1997",
+      "started_utc": "2026-12-10T04:35:30Z",
+      "finished_utc": "2026-12-10T04:46:39Z",
+      "seconds": {
+        "direct": 669.27
+      },
+      "output_sha256": {
+        "direct": "2c202ba3eccf6a69d822e22af776c911ebe03715fb087437684ed1fa0f8407cd"
+      }
+    }
+  ]
+}
