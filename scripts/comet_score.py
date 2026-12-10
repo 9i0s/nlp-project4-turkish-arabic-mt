@@ -64,6 +64,29 @@ def summarise(cfg):
                                              "p_value": float(min(1.0, 2 * min((reps <= 0).mean(), (reps >= 0).mean()))),
                                              "direct_better_share": float((diffs > 0).mean())}
                 summary.setdefault(system, {}).setdefault(testset, {})[dkey] = entry
+    # bonus systems (the adapter) against the baseline's routes, paired on the same segments
+    baseline = next((k for k, v in cfg["systems"].items() if v.get("role") == "baseline"), None)
+    for system, by_ts in out.items():
+        if system == baseline or baseline not in out:
+            continue
+        for testset, by_d in by_ts.items():
+            for dkey, routes in by_d.items():
+                base = out[baseline].get(testset, {}).get(dkey, {})
+                if "direct" not in routes:
+                    continue
+                for broute, bv in base.items():
+                    a = np.asarray(routes["direct"]["segments"])
+                    b = np.asarray(bv["segments"])
+                    if len(a) != len(b):
+                        continue
+                    diffs = a - b
+                    reps = np.array([diffs[rng.integers(0, len(diffs), len(diffs))].mean() for _ in range(2000)])
+                    summary.setdefault("_vs_baseline", {}).setdefault(system, {}).setdefault(testset, {}) \
+                        .setdefault(dkey, {})[f"baseline_{broute}"] = {
+                            "delta": float(diffs.mean()), "lo": float(np.quantile(reps, 0.025)),
+                            "hi": float(np.quantile(reps, 0.975)),
+                            "p_value": float(min(1.0, 2 * min((reps <= 0).mean(), (reps >= 0).mean()))),
+                            "better_share": float((diffs > 0).mean())}
     write_json(COMET_DIR / "summary.json", summary)
     print("wrote results/comet/summary.json")
 

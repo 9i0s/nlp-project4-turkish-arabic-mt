@@ -423,6 +423,20 @@ def main():
                                  f"{cell('pivot')} | {delta} | {pval(c['p_value']) if c else '–'} | "
                                  f"{pct(c['direct_better_share']) if c else '–'} of segments |")
         lines.append("")
+        vsb = comet.get("_vs_baseline", {})
+        if vsb:
+            lines += ["Bonus model against the baseline (COMET, paired on the same segments):", "",
+                      "| Model | Test set | Direction | Compared with | Δ COMET [95% CI] | p | Model better on |",
+                      "|---|---|---|---|---|---|---|"]
+            for s, by_ts in vsb.items():
+                for testset, by_d in by_ts.items():
+                    for dkey, comps in by_d.items():
+                        for name, c in comps.items():
+                            other = "baseline " + ROUTE_LABEL.get(name.split("_", 1)[-1], name).lower()
+                            lines.append(f"| {sys_label(cfg, s)} | {testset} | {arrow(cfg, dkey)} | {other} | "
+                                         f"{c['delta']:+.3f} [{c['lo']:+.3f}, {c['hi']:+.3f}] | {pval(c['p_value'])} | "
+                                         f"{pct(c['better_share'])} of segments |")
+            lines.append("")
     lines += ["### Which pivot step made the error", ""]
     section_steps(cfg, metrics, analysis, lines)
     lines += ["## 2. Automatic error analysis (NTREX)", ""]

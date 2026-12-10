@@ -5,6 +5,10 @@ name: comet
 
 on:
   workflow_dispatch:
+    inputs:
+      system:
+        description: "System to score (outputs already scored are skipped)"
+        default: "nllb600m"
 
 permissions:
   contents: write
@@ -20,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        system: [nllb600m]
+        system: ["${{ inputs.system || 'nllb600m' }}"]
         direction: [tur_Latn-arb_Arab, arb_Arab-tur_Latn]
     name: comet ${{ matrix.system }} ${{ matrix.direction }}
     steps:
