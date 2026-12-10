@@ -24,13 +24,12 @@ direction.
 
 Filled on 10 Dec 2026 in the professor's sheet "NLP Datasets and Tasks", tab P4, row 16 (team AEK). A group
 without its row gets a lower grade. The pair counts in both orders, and no other group had Turkish–Arabic
-in either order. The tab's columns and what we entered:
+in either order. The tab's columns and our row as it stands on the sheet:
 
 | Language (Source) | Language (Target) | dataset | Corpus Size (parallel sentences) |
 |---|---|---|---|
-| Turkish (Türkiye) | Arabic (Modern Standard Arabic); both directions | NTREX-128 (WMT19 news test, human-translated into both languages) + our Turkish-original and Arabic-original challenge sets (fact probes) + TED2020 v1 Arabic–Turkish from OPUS (adapter training only) | 1,997 NTREX pairs (100 dev / 1,897 frozen test); 44 Tr→Ar + 24 Ar→Tr challenge probes; TED2020: 370,936 raw pairs, 335,578 after cleaning, 60,000 sampled for the LoRA adapter |
+| Turkish | Arabic | NTREX-128 (WMT19 news test, human-translated into both languages) + our Turkish-original and Arabic-original challenge sets (fact probes) + TED2020 v1 Arabic–Turkish from OPUS (adapter training only)<br>Evaluation: corpus BLEU (floor) and chrF++ with 95% CIs, plus COMET-22; LLM judge (Claude Haiku 5.5), 3 rounds, Cohen's κ against a bilingual reviewer per direction; fact checks on the challenge probes | 1,997 NTREX pairs (100 dev / 1,897 frozen test); 44 Tr→Ar + 24 Ar→Tr challenge probes; TED2020: 370,936 raw pairs, 335,578 after cleaning, 60,000 sampled for the LoRA adapter |
 
-The lecture also asks for the evaluation criteria, which the tab has no column for: corpus BLEU (floor) +
-chrF++ with 95% CIs; LLM judge (Claude Haiku 5.5), 3 rounds, Cohen's κ vs a bilingual reviewer per
-direction; fact checks. Bonus: Arabic → Turkish, adapter on frozen NLLB, Jev, council, facts graph,
-subtitles.
+The lecture also asks for the evaluation criteria. The tab has no column for them, so they are on a second
+line of the data-set cell. Bonus work, not on the sheet: Arabic → Turkish, adapter on frozen NLLB, Jev,
+council, facts graph, subtitles.
