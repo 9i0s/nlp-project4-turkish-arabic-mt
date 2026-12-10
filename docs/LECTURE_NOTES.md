@@ -8,6 +8,11 @@ The professor's follow-up announcement on Blackboard ("Project 4: baselines and 
 9 Dec 2026) fixes the baseline methods; [`ANNOUNCEMENT_CHECKLIST.md`](ANNOUNCEMENT_CHECKLIST.md) maps
 each line of it to what this repository does.
 
+**Status on 10 Dec 2026:** every baseline and all eight bonuses have run; the results are in
+[`results/REPORT.md`](../results/REPORT.md). Still open: the bilingual reviewer's calibration labels
+(Cohen's κ against the judge), the professor's sheet row and the team names on the slides. The status
+columns below were brought up to date on 10 Dec; the lecture notes themselves are from 7–9 Dec.
+
 ## At a glance
 
 The last lecture finished machine translation and set Project 4: translate one rare non-English pair
@@ -115,32 +120,32 @@ announcement may come late (01:43).
 
 | # | Requirement | What he said | Time | Where in this repo |
 | --- | --- | --- | --- | --- |
-| 1 | Pair work | "Work with a partner" (slide 19) | 01:41 | — |
+| 1 | Pair work | "Work with a partner" (slide 19) | 01:41 | team names on the slides (team action) |
 | 2 | Rare direction, two non-English endpoints, written as an arrow | Name the variety (Netherlands vs Belgian Dutch) | 01:03, 01:05, 01:36 | `config.yaml` (Turkish (Türkiye) → MSA) |
 | 3 | Direct model | Source → target directly | 01:04 | route `direct` |
-| 4 | English pivot baseline | "You need to at least do Arabic → English → Indonesian too as a baseline" | 01:04, 01:09 | route `pivot` (+ `oracle`) |
+| 4 | English pivot baseline | "You need to at least do Arabic → English → Indonesian too as a baseline" | 01:04, 01:09 | route `pivot` (English saved) |
 | 5 | Same held-out messages | Two systems or routes translating the same held-out messages | 01:41 | NTREX test + challenge sets |
-| 6 | BLEU as the floor | "BLEU score is a baseline for your evaluations. You need to go above that." | 01:42 | `scripts/score.py` (BLEU, chrF++) |
+| 6 | BLEU as the floor | "BLEU score is a baseline for your evaluations. You need to go above that." | 01:42 | `scripts/score.py` (BLEU, chrF++), `scripts/comet_score.py` (COMET-22) |
 | 7 | LLM-as-judge | "You need to include LLM-as-judge. That's a baseline." | 01:06, 01:24 | `scripts/judge.py` |
-| 8 | Cohen's kappa | Whenever an LLM judge is used; calibrate on held-out items in each direction | 01:26 | `scripts/review_agreement.py`, swap κ in `judge.py` |
+| 8 | Cohen's kappa | Whenever an LLM judge is used; calibrate on held-out items in each direction | 01:26 | `scripts/review_agreement.py` (κ against the bilingual reviewer: waiting for the labels); swap κ in `judge.py` |
 | 9 | Error analysis in the repo | Example tables; why a model did worse; output language; drop nonsense systems | 01:40 | `scripts/analyze.py`, `results/REPORT.md` |
 | 10 | Metric depth and CIs | Explain metric details; report confidence intervals | 01:35, 01:41 | bootstrap CIs, paired tests, Wilson CIs |
 | 11 | Test design | Who needs it; what changes; what counts as success | slide 19 | README, `docs/TEST_DESIGN.md` |
-| 12 | Professor's sheet | Source, target, dataset, evaluation criteria before presenting; unordered pair unique | 01:44–01:46 | `docs/TEST_DESIGN.md` (row to paste) |
-| 13 | Final presentation | Next week; tell the story of your problem, not just scores | 01:35, 01:46 | slide deck |
+| 12 | Professor's sheet | Source, target, dataset, evaluation criteria before presenting; unordered pair unique | 01:44–01:46 | `docs/TEST_DESIGN.md` (row to paste; team action) |
+| 13 | Final presentation | Next week; tell the story of your problem, not just scores | 01:35, 01:46 | slide deck (27 slides) and a 5-slide version |
 
 **Bonus**
 
 | Bonus | What he said | Time | Status here |
 | --- | --- | --- | --- |
 | Reverse direction | "Another task, so I will give you bonus" (with its own pivot baseline) | 01:09, 01:46 | done: Arabic → Turkish |
-| Multilingual target-tag model | "Extra points, because it's much harder" | 01:04 | NLLB / M2M100 use target-language tags; training one is future work |
-| JEV as the judge | "If you do it with JEV, you will get extra grades" | 01:23 | adapter + cascade ready; needs `TYPESAFE_API_KEY` |
-| Council of judges | Several LLMs vote; kappa between them | 01:27 | `judge.py --council` (Fleiss' κ) |
-| Cross-group testing | Another group runs your test (optional) | 01:42 | challenge set is self-contained |
-| Hard language with a story | e.g. Chinese names; show the trouble | 01:34 | name-as-word probes (*Yağmur Kaya*) |
-| Subtitle translation | Verb-final reveals make it much harder | 01:15 | — |
-| Facts as a graph | Entities, relations, properties | 01:12 | judge extracts participants/actions/details |
+| Multilingual target-tag model | "Extra points, because it's much harder" | 01:04 | done: LoRA adapter on the frozen NLLB-200 with NLLB tags, both directions, compared with the baseline |
+| JEV as the judge | "If you do it with JEV, you will get extra grades" | 01:23 | done: jev-1.14.0 next to the Claude judge, same items and rounds |
+| Council of judges | Several LLMs vote; kappa between them | 01:27 | done: Claude, Qwen 2.5, Llama 3.1, Mistral; majority vote, Fleiss' and pairwise κ |
+| Cross-group testing | Another group runs your test (optional) | 01:42 | kit in `crossgroup/`; the exchange with another group is a team step |
+| Hard language with a story | e.g. Chinese names; show the trouble | 01:34 | done: names that are ordinary words (*Yağmur Kaya*), 0 of 8 kept, shown in the deck |
+| Subtitle translation | Verb-final reveals make it much harder | 01:15 | done: 22 scenes; reveal-aware beam choice |
+| Facts as a graph | Entities, relations, properties | 01:12 | done: graph first, names protected, with NLLB and Claude |
 
 On datasets: as in the ASR project you pick one dataset, now with two non-English languages, and you
 record it in the sheet (01:44).
@@ -153,8 +158,10 @@ record it in the sheet (01:44).
 - [ ] Bilingual reviewer labels the 50 + 50 calibration items (blind A/B/tie/review) on the review desk
   page, or in `review/calibration_*.csv`
 - [ ] Review the challenge-set references in `data/challenge/` (drafted by Claude)
-- [ ] Watch Blackboard for the Project 4 announcement and the uploaded slides
+- [x] Watch Blackboard for the Project 4 announcement (received 9 Dec)
+- [ ] Get the uploaded lecture slides and check their record tables against `results/RUN_RECORDS.md`
 - [ ] Rehearse: who needs it, which route wins, where BLEU and the judge disagree
 
 Open questions: exact slot, length and grading weights ("metrics technical depth" is one criterion);
-he said he would add the "third project" tab to the sheet (probably the Project 4 tab); no JEV key yet.
+he said he would add the "third project" tab to the sheet (the 9 Dec announcement confirms a Project 4 tab);
+the JEV key was added on 10 Dec.
