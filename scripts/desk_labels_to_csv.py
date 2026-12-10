@@ -4,8 +4,8 @@
 
 The input holds the desk's "labels" documents, one JSON object per line, either bare
 ({"direction": ..., "item_id": ..., "label": ..., "pass": 2, "ms": ...}) or wrapped as the database
-returns them ({"id": ..., "data": {...}}). Only labels of the chosen pass are kept (the careful pass is 2;
-pass-1 labels have no "pass" field). Rows follow the frozen calibration order, and the script says whether
+returns them ({"id": ..., "data": {...}}). Only labels of the chosen pass are kept (the careful pass is 3;
+pass-1 labels have no "pass" field, pass 2 was also set aside). Rows follow the frozen calibration order, and the script says whether
 the labelled items are the first N of that order with none skipped.
 """
 import argparse
@@ -20,7 +20,7 @@ from mt4.config import ROOT, load_config
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dump")
-    ap.add_argument("--pass", dest="pass_no", type=int, default=2)
+    ap.add_argument("--pass", dest="pass_no", type=int, default=3)
     args = ap.parse_args()
     cfg = load_config()
     recs = []

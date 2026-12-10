@@ -87,8 +87,8 @@ const DATA = {"tur_Latn-arb_Arab": {"title": "Turkish → Arabic (50 items)", "s
 const $ = id => document.getElementById(id);
 const local = {get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return {}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let dkey = Object.keys(DATA)[0], idx = 0, labels = {}, db = null, uid = null, unsub = null;
-// Pass 2 is the careful pass: its own document ids and browser key, so pass-1 labels never show or count.
-const PASS = 2, MIN_MS = 3000, LOCAL = () => "p4-labels-p" + PASS + "-" + dkey;
+// Each pass has its own document ids and browser key, so labels of earlier passes never show or count.
+const PASS = 3, MIN_MS = 3000, LOCAL = () => "p4-labels-p" + PASS + "-" + dkey;
 let shown = "", shownAt = Date.now(), hintTimer = null;
 function hint(t) { $("hint").textContent = t; clearTimeout(hintTimer); hintTimer = setTimeout(() => { $("hint").textContent = ""; }, 4000); }
 for (const k of Object.keys(DATA)) { const o = document.createElement("option"); o.value = k; o.textContent = DATA[k].title; $("dir").appendChild(o); }

@@ -18,8 +18,8 @@ in random A/B order; you do not know which one is the direct or the pivot output
 right to left, keys 1–4) is published as a Claude artifact owned by the repository owner. Labels typed
 there are saved per reviewer, and Claude can read them back to run `scripts/review_agreement.py`.
 
-**The careful pass (pass 2).** A first pass was clicked through in about one second per item, so it was
-set aside unused (`pass1_set_aside.json`). The desk now saves pass-2 labels under their own ids and opens
+**The careful pass.** A first pass was clicked through in about one second per item, so it was
+set aside unused (`pass1_set_aside.json`). The desk saves each pass under its own ids and opens
 empty, ignores a choice made in an item's first 3 seconds (a held key cannot skip ahead), and records the
 seconds each item took. Label in order without skipping, at least the first 25 per direction. Then:
 
