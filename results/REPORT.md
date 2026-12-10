@@ -88,6 +88,23 @@ Mean segment score with 95% bootstrap CI; Δ is the paired mean difference direc
 | NLLB-200 distilled 600M | challenge | Turkish → Arabic | 0.836 [0.797, 0.871] | 0.850 [0.815, 0.880] | -0.014 [-0.042, +0.008] | 0.260 | 39% of segments |
 | NLLB-200 distilled 600M | ntrex | Arabic → Turkish | 0.778 [0.774, 0.783] | 0.785 [0.780, 0.790] | -0.007 [-0.010, -0.003] | 0.001 | 45% of segments |
 | NLLB-200 distilled 600M | ntrex | Turkish → Arabic | 0.787 [0.783, 0.792] | 0.790 [0.786, 0.795] | -0.003 [-0.006, +0.000] | 0.054 | 46% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | challenge | Arabic → Turkish | 0.873 [0.834, 0.904] | – | – | – | – of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | challenge | Turkish → Arabic | 0.843 [0.808, 0.877] | – | – | – | – of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | ntrex | Arabic → Turkish | 0.777 [0.772, 0.782] | – | – | – | – of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | ntrex | Turkish → Arabic | 0.792 [0.788, 0.796] | – | – | – | – of segments |
+
+Bonus model against the baseline (COMET, paired on the same segments):
+
+| Model | Test set | Direction | Compared with | Δ COMET [95% CI] | p | Model better on |
+|---|---|---|---|---|---|---|
+| NLLB-200 600M + our Turkish-Arabic adapter | challenge | Arabic → Turkish | baseline direct | +0.002 [-0.014, +0.020] | 0.939 | 33% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | challenge | Arabic → Turkish | baseline english pivot | -0.006 [-0.044, +0.034] | 0.765 | 42% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | challenge | Turkish → Arabic | baseline direct | +0.007 [-0.009, +0.024] | 0.459 | 52% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | challenge | Turkish → Arabic | baseline english pivot | -0.007 [-0.039, +0.025] | 0.643 | 48% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | ntrex | Arabic → Turkish | baseline direct | -0.001 [-0.004, +0.001] | 0.214 | 49% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | ntrex | Arabic → Turkish | baseline english pivot | -0.008 [-0.012, -0.005] | <0.001 | 46% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | ntrex | Turkish → Arabic | baseline direct | +0.005 [+0.002, +0.007] | 0.001 | 52% of segments |
+| NLLB-200 600M + our Turkish-Arabic adapter | ntrex | Turkish → Arabic | baseline english pivot | +0.001 [-0.002, +0.004] | 0.355 | 49% of segments |
 
 ### Which pivot step made the error
 
