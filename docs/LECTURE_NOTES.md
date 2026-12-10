@@ -11,7 +11,7 @@ each line of it to what this repository does.
 **Status on 10 Dec 2026:** every baseline and all eight bonuses have run; the results are in
 [`results/REPORT.md`](../results/REPORT.md). The calibration κ against a team member is in, but
 reading the disagreements shows the labels cannot calibrate the judge (see `results/CALIBRATION.md`). Still
-open: a careful bilingual reviewer, the professor's sheet row and the team names on the slides.
+open: a careful bilingual reviewer and the team names on the slides (the professor's sheet row was filled on 10 Dec).
 The lecture decks themselves (Week 11 and 12, received 10 Dec) were checked line by line: see the
 last section of [`ANNOUNCEMENT_CHECKLIST.md`](ANNOUNCEMENT_CHECKLIST.md). The status
 columns below were brought up to date on 10 Dec; the lecture notes themselves are from 7–9 Dec.
@@ -134,7 +134,7 @@ announcement may come late (01:43).
 | 9 | Error analysis in the repo | Example tables; why a model did worse; output language; drop nonsense systems | 01:40 | `scripts/analyze.py`, `results/REPORT.md` |
 | 10 | Metric depth and CIs | Explain metric details; report confidence intervals | 01:35, 01:41 | bootstrap CIs, paired tests, Wilson CIs |
 | 11 | Test design | Who needs it; what changes; what counts as success | slide 19 | README, `docs/TEST_DESIGN.md` |
-| 12 | Professor's sheet | Source, target, dataset, evaluation criteria before presenting; unordered pair unique | 01:44–01:46 | `docs/TEST_DESIGN.md` (row to paste; team action) |
+| 12 | Professor's sheet | Source, target, dataset, evaluation criteria before presenting; unordered pair unique | 01:44–01:46 | filled 10 Dec: tab P4, row 16 (team AEK); what we entered is in `docs/TEST_DESIGN.md` |
 | 13 | Final presentation | Next week; tell the story of your problem, not just scores | 01:35, 01:46 | slide deck (28 slides, ending with our answer) and a 5-slide version |
 
 **Bonus**
@@ -155,7 +155,7 @@ record it in the sheet (01:44).
 
 ## Before the presentation (assumed Mon 14 Dec 2026)
 
-- [ ] Check the pair is still free in the professor's sheet and add our row
+- [x] Check the pair is still free in the professor's sheet and add our row (done 10 Dec: tab P4, row 16, team AEK)
 - [ ] Agree the pair with the partner and name the bilingual reviewer
 - [x] Add `ANTHROPIC_API_KEY` as a GitHub repository secret, then run the `judge` workflow (done 9 Dec)
 - [x] Calibration κ computed per direction and every decisive disagreement read (10 Dec)

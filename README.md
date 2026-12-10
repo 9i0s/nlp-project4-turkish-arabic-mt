@@ -142,7 +142,6 @@ python scripts/judge.py --dry-run            # the judge plumbing with an offlin
 
 ## Team actions
 
-* Fill the Project 4 tab of the professor's sheet ([row to paste](docs/TEST_DESIGN.md#sheet-row)); the pair counts in both orders.
 * A reviewer who reads both languages well labels the 50 + 50 calibration items on the review desk (or in `review/calibration_*.csv`), reading every item; the current labels could not calibrate the judge ([results/CALIBRATION.md](results/CALIBRATION.md)).
 * Check the challenge-set and subtitle references (drafted with Claude) and the team names on the slides.
 * Optional: exchange the cross-group test with another group.

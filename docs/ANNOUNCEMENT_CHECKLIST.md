@@ -8,8 +8,8 @@ else, the last column says what we changed and why.
 
 | Requirement | Where | Status |
 |---|---|---|
-| Project 4 tab: source language, target language, data set (+ evaluation criteria) | Row to paste: [`TEST_DESIGN.md`](TEST_DESIGN.md#sheet-row) | **Team action** (fill before presenting; a missing row lowers the grade) |
-| Each pair belongs to one group, in both orders | Turkish–Arabic (both directions) | **Team action**: check the pair is still free |
+| Project 4 tab: source language, target language, data set (+ evaluation criteria) | Professor's sheet "NLP Datasets and Tasks", tab P4, row 16 (team AEK); what we entered is in [`TEST_DESIGN.md`](TEST_DESIGN.md#sheet-row) | Done (10 Dec): source, target, data set and corpus size, the tab's four columns. The tab has no column for evaluation criteria; ours are in `TEST_DESIGN.md` |
+| Each pair belongs to one group, in both orders | Turkish–Arabic (both directions) | Done: no other group had Turkish–Arabic in either order when we filled our row (10 Dec) |
 
 ## Baselines: every group must do these
 

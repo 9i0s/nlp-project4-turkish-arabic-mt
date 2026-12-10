@@ -22,9 +22,15 @@ direction.
 <a id="sheet-row"></a>
 ## Row for the professor's sheet (Project 4 tab)
 
-Fill it before presenting (a group without its row gets a lower grade; last time a group forgot the data
-set). The pair counts in both orders, so check that nobody has Arabic–Turkish yet.
+Filled on 10 Dec 2026 in the professor's sheet "NLP Datasets and Tasks", tab P4, row 16 (team AEK). A group
+without its row gets a lower grade. The pair counts in both orders, and no other group had Turkish–Arabic
+in either order. The tab's columns and what we entered:
 
-| Source language | Target language | Data set | Evaluation criteria |
+| Language (Source) | Language (Target) | dataset | Corpus Size (parallel sentences) |
 |---|---|---|---|
-| Turkish (Türkiye) | Arabic (Modern Standard Arabic) | NTREX-128 (WMT19 news, 1,997 sentences; 1,897 frozen test items) + our Turkish-original challenge set (44 items) | Corpus BLEU (floor) + chrF++ with 95% CIs; LLM judge (Claude Haiku 5.5), 3 rounds, Cohen's κ vs a bilingual reviewer per direction; fact checks. Bonus: Arabic → Turkish, adapter on frozen NLLB, Jev, council, facts graph, subtitles |
+| Turkish (Türkiye) | Arabic (Modern Standard Arabic); both directions | NTREX-128 (WMT19 news test, human-translated into both languages) + our Turkish-original and Arabic-original challenge sets (fact probes) + TED2020 v1 Arabic–Turkish from OPUS (adapter training only) | 1,997 NTREX pairs (100 dev / 1,897 frozen test); 44 Tr→Ar + 24 Ar→Tr challenge probes; TED2020: 370,936 raw pairs, 335,578 after cleaning, 60,000 sampled for the LoRA adapter |
+
+The lecture also asks for the evaluation criteria, which the tab has no column for: corpus BLEU (floor) +
+chrF++ with 95% CIs; LLM judge (Claude Haiku 5.5), 3 rounds, Cohen's κ vs a bilingual reviewer per
+direction; fact checks. Bonus: Arabic → Turkish, adapter on frozen NLLB, Jev, council, facts graph,
+subtitles.
