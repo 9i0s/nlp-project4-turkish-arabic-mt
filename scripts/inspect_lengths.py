@@ -16,6 +16,7 @@ import _bootstrap  # noqa: F401
 from mt4.config import load_config, results_dir
 from mt4.data import load_testset
 from mt4.config import directions
+from mt4.analysis import has_loop
 
 REVISION = "f8d333a098d19b4fd9a8b18f94170487ad3f821d"     # the commit every baseline run resolved to
 
@@ -53,10 +54,15 @@ def main():
                     lines = path.read_text(encoding="utf-8").split("\n")[:len(ts.src)]
                     lens = [len(tok(x, add_special_tokens=False).input_ids) + 2 for x in lines]
                     entry[f"{system}/{f}"] = stats(lens, out_cap, out_cap)
+                    entry[f"{system}/{f}"]["at_cap"] = [
+                        {"id": ts.ids[i], "source_tokens": src_len[i], "repetition_loop": has_loop(lines[i])}
+                        for i, n in enumerate(lens) if n >= out_cap]
             out["sets"][key] = entry
             worst = max(v["max"] for k, v in entry.items() if k != "source")
+            at_cap = [x for k, v in entry.items() if k != "source" for x in v["at_cap"]]
             print(f"{key}: longest source {entry['source']['max']} tokens (cap {in_cap}); longest output {worst} "
-                  f"tokens (cap {out_cap})")
+                  f"tokens (cap {out_cap}); {len(at_cap)} outputs at the cap, "
+                  f"{sum(x['repetition_loop'] for x in at_cap)} of them repetition loops")
     (results_dir() / "lengths.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
