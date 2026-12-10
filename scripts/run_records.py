@@ -94,6 +94,8 @@ def main():
                 bonus.append((name, run))
     if bonus:
         lines += ["## Bonus runs", "",
+                  "Claude's outputs are cached on the first run (`results/bonus/*_cache.jsonl`); a later run reuses them "
+                  "and runs only NLLB again, so the numbers do not move. The row shows the latest run.", "",
                   "| Date (UTC) | Experiment | NLLB @ revision | Decoding | Seed | LLM | Claude calls (new / cached) |",
                   "|---|---|---|---|---|---|---|"]
         for name, run in bonus:

@@ -34,6 +34,8 @@ The A/B mapping is written and hashed before the first judgment and read again o
 
 ## Bonus runs
 
+Claude's outputs are cached on the first run (`results/bonus/*_cache.jsonl`); a later run reuses them and runs only NLLB again, so the numbers do not move. The row shows the latest run.
+
 | Date (UTC) | Experiment | NLLB @ revision | Decoding | Seed | LLM | Claude calls (new / cached) |
 |---|---|---|---|---|---|---|
 | 2026-12-10T03:21:26Z → 2026-12-10T03:26:34Z | Facts as a graph | facebook/nllb-200-distilled-600M @ f8d333a098 | num_beams=4, do_sample=False, num_return_sequences=1, max_new_tokens=256 | 13 | claude-haiku-5-5 | 0 / 564 |
