@@ -140,21 +140,7 @@ Items where the direct and pivot outputs differ on the fact checks:
 
 Judge: `claude-haiku-5-5`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:55:41Z).
 
-**Comparison `graph`**
-
-| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| challenge | Turkish → Arabic | 44 | graph: 0.11 [0.05, 0.24] | baseline: 0.09 [0.04, 0.21] | 35 | 0 | 1 | 100% | 1.00 | 1.00 | 1 |
-| challenge | Arabic → Turkish | 24 | graph: 0.12 [0.04, 0.31] | baseline: 0.00 [0.00, 0.14] | 21 | 0 | 0.25 | 100% | 1.00 | 1.00 | 0 |
-
-On challenge items that cannot be decided without context, a good judge answers "review" (lecture: the seal / mühür / fok example):
-
-| Direction | Ambiguous items flagged | Clear items flagged |
-|---|---|---|
-| Turkish → Arabic | 0% | 0% |
-| Arabic → Turkish | 0% | 0% |
-
-**Comparison `routes`**
+**Comparison `routes`**. direct = NLLB-200 distilled 600M, direct route; pivot = NLLB-200 distilled 600M, English pivot. Mapping for this comparison sealed (SHA-256 `28e6b2612d67621d…`) at 2026-12-10T02:21:57Z, unblinded at 2026-12-10T02:55:41Z; 1935 calls (identical outputs count as ties without a call).
 
 | Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -170,9 +156,16 @@ On challenge items that cannot be decided without context, a good judge answers 
 | Turkish → Arabic | 50% | 25% |
 | Arabic → Turkish | 100% | 17% |
 
+**Comparison `graph`**. graph = NLLB-200 600M + facts-as-graph (names protected), direct route; baseline = NLLB-200 distilled 600M, direct route. Mapping for this comparison sealed (SHA-256 `6e8fb5e2e73329cd…`) at 2026-12-10T03:04:03Z, unblinded at 2026-12-10T03:04:24Z; 36 calls (identical outputs count as ties without a call).
+
+| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| challenge | Turkish → Arabic | 44 | graph: 0.11 [0.05, 0.24] | baseline: 0.09 [0.04, 0.21] | 35 | 0 | 1 | 100% | 1.00 | 1.00 | 1 |
+| challenge | Arabic → Turkish | 24 | graph: 0.12 [0.04, 0.31] | baseline: 0.00 [0.00, 0.14] | 21 | 0 | 0.25 | 100% | 1.00 | 1.00 | 0 |
+
 Judge: `jev`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:16:38Z).
 
-**Comparison `routes`**
+**Comparison `routes`**. direct = NLLB-200 distilled 600M, direct route; pivot = NLLB-200 distilled 600M, English pivot. Mapping for this comparison sealed (SHA-256 `28e6b2612d67621d…`) at 2026-12-10T02:16:18Z, unblinded at 2026-12-10T02:16:38Z; 1935 calls (identical outputs count as ties without a call).
 
 | Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
 |---|---|---|---|---|---|---|---|---|---|---|---|

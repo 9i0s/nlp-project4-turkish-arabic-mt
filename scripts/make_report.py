@@ -308,8 +308,22 @@ def section_judge(cfg, lines):
                   "choice when round 2 keeps it, else review. The A/B mapping was written down and sealed "
                   f"(SHA-256 `{(run.get('mapping_sha256') or '')[:16]}…`) before the first judgment and unblinded only "
                   f"after all were recorded ({run.get('unblinded_utc', '–')}).", ""]
-        for comp, by_ts in by_comp.items():
-            lines += [f"**Comparison `{comp}`**", "",
+        comp_cfg = {c["name"]: c for c in cfg["judge"]["comparisons"]}
+        order = [c for c in comp_cfg if c in by_comp] + [c for c in by_comp if c not in comp_cfg]
+        for comp in order:
+            by_ts = by_comp[comp]
+            cc = comp_cfg.get(comp)
+            what = ""
+            if cc:
+                (sa, ra), (sb, rb) = cc["a"], cc["b"]
+                rname = {"direct": "direct route", "pivot": "English pivot"}
+                what = (f" {cc['labels'][0]} = {sys_label(cfg, sa)}, {rname.get(ra, ra)}; "
+                        f"{cc['labels'][1]} = {sys_label(cfg, sb)}, {rname.get(rb, rb)}.")
+            crun = runs.get(judge if comp == "routes" else f"{judge}-{comp}", {})
+            sealed = (f" Mapping for this comparison sealed (SHA-256 `{(crun.get('mapping_sha256') or '')[:16]}…`) at "
+                      f"{crun.get('sealed_utc', '–')}, unblinded at {crun.get('unblinded_utc', '–')}; {crun.get('calls', '–')} "
+                      "calls (identical outputs count as ties without a call).") if crun else ""
+            lines += [f"**Comparison `{comp}`**.{what}{sealed}", "",
                       "| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | "
                       "κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |",
                       "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -324,7 +338,8 @@ def section_judge(cfg, lines):
                         f"{v['position_consistency']:.0%} | {v['kappa_round1_vs_round2']:.2f} | {v['kappa_final_vs_round3']:.2f} | "
                         f"{v['bilingual_review_queue']} |")
             lines.append("")
-            amb = [(t, d, v) for t, bd in by_ts.items() for d, v in bd.items() if v.get("review_recall_on_ambiguous") is not None]
+            amb = [(t, d, v) for t, bd in by_ts.items() for d, v in bd.items()
+                   if v.get("review_recall_on_ambiguous") is not None and comp == "routes"]
             if amb:
                 lines += ["On challenge items that cannot be decided without context, a good judge answers \"review\" "
                           "(lecture: the seal / mühür / fok example):", "",
