@@ -2,6 +2,14 @@
 
 Sentence-level chrF++ against the NTREX reference. *English* is the pivot's machine-translated intermediate; when it is wrong or vague, the pivot cannot recover. Sentence scores are noisy: read these as illustrations, the corpus scores and the judge carry the conclusions.
 
+## Read first: one success and one failure, with glosses
+
+**Success: `tr-ar-01`, Turkish → Arabic, direct route.** Source: *Müze, tabloyu belediyeye iki yıllığına ödünç verdi.* ("The museum lent the painting to the municipality for two years.") Direct: قام المتحف بإعارة اللوحة إلى البلدية لمدة عامين. ("The museum lent the painting to the municipality for two years.") Lender, borrower and term are all kept.
+
+**Failure: the same item, pivot route.** The English step is right ("The museum loaned the painting to the municipality for two years."), but step 2 writes استعير المتحف اللوحة إلى البلدية لمدة عامين. Error span: استعير المتحف, a passive ("the museum was borrowed") that loses the lender. Every entity word is present, so BLEU and our word checks pass it; only an event frame (who lent what to whom) catches it.
+
+**Failure on both routes: `ar-tr-03`, Arabic → Turkish.** Source: استعار الطالبان كتابين من المكتبة ("The two students borrowed two books from the library.") Direct and pivot: *Taliban kütüphaneden iki kitap ödünç aldı.* ("The Taliban borrowed two books from the library.") Error span: *Taliban*, the Arabic dual الطالبان ("the two students") read as a name. The pivot's English already has it ("The Taliban borrowed two books from the library."), so a reviewer can see that step 1 made the error.
+
 ## NLLB-200 distilled 600M, Turkish → Arabic: pivot better
 
 | Item | Source | Reference | Direct (chrF++) | English intermediate | Pivot (chrF++) |

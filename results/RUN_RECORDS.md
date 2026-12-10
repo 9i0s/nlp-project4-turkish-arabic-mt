@@ -15,6 +15,8 @@ Frozen 2026-12-09T23:17:43Z at commit `c549201`, before any output of the announ
 
 ## Translation runs
 
+Corpus BLEU here is sacreBLEU with one reference (`nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp`, scale 0–100); the version and the chrF++ signature are in `results/REPORT.md` (Metric settings). Token caps: inputs over `max_input_tokens` are truncated and outputs stop at `max_new_tokens`; `results/lengths.json` counts how close every source and output came (`scripts/inspect_lengths.py`).
+
 | Date (UTC) | System | Test set | Direction | Routes | Items | Model @ revision | Language tags | Decoding | Seed | Runtime | Output SHA-256 | Corpus BLEU |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-09T23:38:44Z → 2026-12-09T23:39:38Z | nllb600m | challenge | Arabic → Turkish | direct, pivot | 24 | facebook/nllb-200-distilled-600M @ f8d333a098 | src_lang=arb_Arab on tokenizer; forced_bos_token_id=tur_Latn (pivot: via eng_Latn) | beam search, num_beams=4, do_sample=False, max_new_tokens=256, length_penalty=1.0, batch 16 | 13 | 0.9 min (4 CPU, torch 2.15.0+cpu, transformers 4.57.6) | direct `3b7c9ef230d1`, pivot_en `988dacfce701`, pivot `e3423907b581` | direct 22.96, pivot 27.39 |
@@ -29,6 +31,8 @@ Frozen 2026-12-09T23:17:43Z at commit `c549201`, before any output of the announ
 ## Judge runs
 
 The A/B mapping is written and hashed before the first judgment and read again only after the last (`unblinded`). A pair whose two outputs are identical counts as a tie without a call.
+
+Prompt version: `src/mt4/judge/prompts.py` at commit `243c3f5` (SHA-256 `ce71ab811a85d638…`), fixed before every judge run below. The rubric was written from the lecture before any judgment. For the Claude judge, the only change after its first, interrupted run asked for shorter replies; Jev's criteria and the council's short prompt were written before their first runs. No prompt was tuned on test or calibration items.
 
 | Date (UTC) | Judge | Comparisons | Rounds | Items | A/B mapping sealed (SHA-256) | Unblinded after | Calls | Tokens |
 |---|---|---|---|---|---|---|---|---|

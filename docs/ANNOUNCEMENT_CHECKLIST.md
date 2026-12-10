@@ -49,3 +49,32 @@ else, the last column says what we changed and why.
 | Subtitle translation without spoiling the reveal | `data/subtitles/tr-ar.jsonl` (22 scenes), `scripts/subtitles_bonus.py`: line by line vs sentence vs reveal-aware NLLB vs Claude | Done: spoiled scenes 10 (whole sentence) → 4 (reveal-aware); Claude 0 ([`SUBTITLES.md`](../results/SUBTITLES.md)) |
 | A hard language (names) | Turkish personal names are ordinary words (Barış "peace", Doğan "falcon", Yağmur "rain"); name probes in both directions, the trouble shown in the deck; graph-protected names as the fix | Done (deck) |
 | Cross-group test | [`../crossgroup/`](../crossgroup/): probe types, format and a runner for any NLLB pair | Kit ready; **team action**: exchange with another group |
+
+## The lecture decks (Week 12 lecture and study deck, Week 11 study deck)
+
+The announcement says the lecture slides hold the full instructions. These are the instructions in the
+slides and their speaker notes that the announcement does not spell out, and where the project meets them.
+
+| Instruction (deck, slide) | Where in this repository | Status |
+|---|---|---|
+| Write down the ordered pair, variety and script, domain, and evidence that parallel data are scarce (W12 lecture 19; study 24, 26, 43) | `docs/TEST_DESIGN.md`, `config.yaml` (Turkish (Türkiye), Latin script → Modern Standard Arabic, Arabic script), README "Who needs it" (OPUS: 58 M Arabic–Turkish pairs vs about 199 M with English); deck "need" slide | Done |
+| Same checkpoint, decoding settings and held-out messages for both routes; save the English (W12 lecture 11; study 28) | `results/RUN_RECORDS.md`; `pivot_en.txt` | Done |
+| Log the resolved model revision and library versions (study 31 notes) | `results/RUN_RECORDS.md`: revision `f8d333a098`, torch and transformers versions on every run | Done |
+| The token cap is a design choice: inspect truncation on long examples (study 31 notes) | `scripts/inspect_lengths.py` → `results/lengths.json`; report section 2 | Done: no source cut; 16 outputs at the cap, all repetition loops ([PROBLEMS](PROBLEMS.md) 17) |
+| Pin the corpus revision; keep split and original IDs (study 27, 43) | `data/frozen/MANIFEST.json`: SHA-256 of each raw NTREX file and of the frozen items, the split (100 development lines, then items `ntrex-0101` … `ntrex-1997`) and the calibration and judge item IDs | Done |
+| Record the BLEU settings: tokenizer, casing, references, scale, version (W11 study 34) | `results/REPORT.md` "Metric settings": sacreBLEU signatures for BLEU, chrF++ and spBLEU | Done |
+| Paired resampling by message ID, whole documents when they exist (study 33) | `src/mt4/stats.py`; document-level paired bootstrap, 1,000 resamples | Done |
+| Check the output language as well as the meaning (W12 lecture 18) | Report section 2: wrong language, copied source, loops | Done |
+| A blinded judge: cite the source, map swapped positions back to the same translation, flag reference conflicts, send unresolved items to review (study 38) | `src/mt4/judge/`: sealed A/B mapping, canonical routes, round 3 conflict flags (the reference contradicted the source on 40% of items) | Done |
+| Record the prompt version; do not tune the prompt on test items (study 41, 44; W11 study 37) | `results/RUN_RECORDS.md`: `prompts.py` at `243c3f5` with its SHA-256; no tuning on test or calibration items | Done |
+| Two bilingual readers settle their differences before seeing the judge; measure their disagreement (W12 lecture 15 notes; study 38, 41; W11 study 23) | `results/CALIBRATION.md` | One reviewer only, whose three rounds agree with each other at chance level; stated as a limit. **Team action**: careful bilingual reviewers |
+| Measure the judge per direction: agrees/decided, coverage, correct/all, with "review" as an abstention (study 41) | `results/CALIBRATION.md` "in the lecture's format" | Done (against labels that could not calibrate the judge) |
+| Read the disagreements before trusting the score (announcement 5; study 41) | `review/disagreement_reading.json`, `results/CALIBRATION.md` | Done: all 28 decisive disagreements read |
+| Keep related items in one split; development separate from the final test (W11 study 20, 37) | `data/frozen/MANIFEST.json`; the adapter selects on development lines only | Done, one article straddles the split without effect ([PROBLEMS](PROBLEMS.md) 16) |
+| Audit a parallel corpus before training (W11 study 13) | Adapter data: length, ratio and script filters, deduplicated, no overlap with frozen items (`adapters/nllb600m-tr-ar-lora/README.md`) | Done |
+| Show one success and one failure with the original, a short gloss and the error span (study 43) | `results/EXAMPLES.md` "Read first"; deck "roles" slide | Done |
+| State the choice, the uncertainty and what would change it ("For this direction and domain, we would choose … because …; our uncertainty is …", study 43, 50) | README "Our answer"; deck "answer" slide; 5-slide deck, last slide | Done |
+| Treat a small lead as a tie unless the evidence separates it (study 48) | Every comparison has a paired test; non-significant ones are called so (judge Arabic → Turkish, p = 0.20; COMET Turkish → Arabic, p = 0.05) | Done |
+| Context that the source leaves open goes to "review" (W12 lecture 16; study 37, 40) | Challenge set: 4 Turkish → Arabic probes marked `context_needed`; the judge's `needs_more_context` flag | Done |
+| Names that look like words (W12 lecture 17) | Name probes, deck "names" slide, graph-protected names | Done |
+

@@ -83,6 +83,25 @@ going through English is the standard baseline. Domain: news and public-service 
   picks the one that keeps the fact 10 times and sends 1 to review; in the one it "gets wrong", the check missed a
   currency change from lira to dollars.
 
+## Our answer
+
+**For Turkish → Arabic news and public-service notices, with this checkpoint, we would choose the English
+pivot**, because it wins on BLEU and chrF++ (+1.1 and +1.3, p < 0.001) and with the judge (124 vs 85,
+p = 0.008), and its saved English shows a reviewer where an error started (14 of 19 pivot errors are already
+in the English). We would add the facts-graph step that protects names (NLLB name probes 0/6 → 4/6) and send
+every name, number and role to a bilingual reader.
+
+**Our uncertainty:** the gain is small (COMET 0.787 vs 0.790, p = 0.05); NTREX's Turkish and Arabic were both
+translated from English, which favours the pivot, and on our Turkish-original probes COMET does not separate
+the routes (0.836 vs 0.850, p = 0.26); and the judge still lacks a careful bilingual check
+([results/CALIBRATION.md](results/CALIBRATION.md)). **For Arabic → Turkish** we would also take the pivot, with
+less confidence: BLEU, chrF++ and COMET favour it, but the judge does not separate the routes (107 vs 88,
+p = 0.20).
+
+**What would change our mind:** the direct route matching or beating the pivot on Turkish-original notices, or
+a careful bilingual reviewer preferring direct where the judge prefers the pivot. If one call per sentence
+matters, our adapter's direct route is level with the pivot on COMET for Turkish → Arabic.
+
 ## Bonus points
 
 | Bonus (announcement) | Here |

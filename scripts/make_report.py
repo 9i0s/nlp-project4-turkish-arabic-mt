@@ -178,6 +178,21 @@ def ordered(cfg, d):
     return [(k, d[k]) for k in keys if not k.startswith("_")]
 
 
+def metric_settings(cfg):
+    """How the scores were computed, so that a classmate can reproduce them (sacreBLEU signatures)."""
+    from sacrebleu.metrics import BLEU, CHRF
+    sig = {}
+    for name, m in (("BLEU", BLEU()), ("chrF++", CHRF(word_order=2))):
+        m.corpus_score(["x"], [["x"]])
+        sig[name] = str(m.get_signature())
+    conf = cfg["metrics"]["confidence"]
+    return [f"**Metric settings.** sacreBLEU with one reference per segment, scores on a 0–100 scale. "
+            f"BLEU signature `{sig['BLEU']}`; chrF++ `{sig['chrF++']}`; spBLEU is the same BLEU with "
+            f"`tok:flores200`. {conf:.0%} intervals and paired p-values come from "
+            f"{cfg['metrics']['bootstrap_samples']:,} bootstrap resamples of whole NTREX documents (seed 13); the "
+            "challenge set resamples items.", ""]
+
+
 def section_scores(cfg, metrics, lines):
     names = ["bleu", "chrf"] + (["spbleu"] if any("spbleu" in r for k, s in metrics.items() if not k.startswith("_")
                                                   for t in s.values() for d in t.values()
@@ -199,6 +214,7 @@ def section_scores(cfg, metrics, lines):
                       "reference-based scores on this set favour Claude-written outputs; for Claude rows use the "
                       "per-item fact checks in section 3 instead."]
         lines.append("")
+    lines += metric_settings(cfg)
     lines += ["### Paired tests: direct minus pivot", "",
               "Positive Δ means the direct route scores higher. Same bootstrap resamples for both routes; "
               "p is the two-sided bootstrap p-value.", "",
@@ -443,6 +459,25 @@ def section_judge(cfg, lines):
     return figure
 
 
+def truncation_line():
+    """Token caps (lecture: "the token cap is a design choice; inspect truncation on long examples")."""
+    path = results_dir() / "lengths.json"
+    if not path.exists():
+        return []
+    d = read_json(path)
+    src_max = max(e["source"]["max"] for e in d["sets"].values())
+    at_cap = {k.split(":")[1]: [x for kk, v in e.items() if kk != "source" for x in v.get("at_cap", [])]
+              for k, e in d["sets"].items() if k.startswith("ntrex:")}
+    n = sum(len(v) for v in at_cap.values())
+    loops = sum(x["repetition_loop"] for v in at_cap.values() for x in v)
+    cfg = load_config()
+    per = ", ".join(f"{len(v)} {arrow(cfg, k)}" for k, v in at_cap.items())
+    return [f"**Truncation check** (`scripts/inspect_lengths.py`, `results/lengths.json`): no source was cut (the longest "
+            f"has {src_max} tokens; the cap is {d['max_input_tokens']}). {n} outputs reached the {d['max_new_tokens']}-token "
+            f"output cap ({per}), and " + (f"all {n} are" if loops == n else f"{loops} of them are")
+            + " repetition loops, already counted under Loops below: a higher cap would only make a loop longer.", ""]
+
+
 def main():
     cfg = load_config()
     metrics, analysis = load("metrics.json") or {}, load("analysis.json") or {}
@@ -493,6 +528,7 @@ def main():
     lines += ["### Which pivot step made the error", ""]
     section_steps(cfg, metrics, analysis, lines)
     lines += ["## 2. Automatic error analysis (NTREX)", ""]
+    lines += truncation_line()
     section_errors(cfg, analysis, lines)
     lines += ["## 3. Challenge set: one fact to preserve per item", "",
               "Items where the direct and pivot outputs differ on the fact checks:", ""]

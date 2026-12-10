@@ -92,6 +92,14 @@ def main():
             kx = cohen_kappa_ci([human[i] for i in keep], [machine[i] for i in keep])
             out["directions"][dkey]["kappa_without_discussed"] = {
                 "n": len(keep), "excluded": sorted(seen & set(human_ids)), "value": kx[0], "lo": kx[1], "hi": kx[2]}
+        gold = [(h, m) for h, m in zip(human, machine) if h != "review"]   # the reviewer's own "review" has no gold
+        decided = [(h, m) for h, m in gold if m != "review"]               # the judge's "review" is an abstention
+        agrees = sum(h == m for h, m in decided)
+        out["directions"][dkey]["lecture_table"] = {
+            "gold_items": len(gold), "decided": len(decided), "agrees": agrees,
+            "agrees_of_decided": agrees / len(decided) if decided else None,
+            "coverage": len(decided) / len(gold) if gold else None,
+            "correct_of_all": agrees / len(gold) if gold else None}
         read = []
         for dis in disagreements:
             r = reading.get((dkey, dis["item_id"]))
@@ -193,6 +201,19 @@ def read_first(cfg, out):
                   "the reviewer's pick has an obvious meaning error"
                   + (f", for example `{chk['example']['item_id']}`: {chk['example']['note'].rstrip('.')}" if chk.get("example") else "")
                   + ".", ""]
+    rows = [(k, v["lecture_table"]) for k, v in dirs.items() if v.get("lecture_table")]
+    if rows:
+        lines += ["**The judge per direction, in the lecture's format** (a judge \"review\" is an abstention; gold is "
+                  "the reviewer's A, B or tie):", "",
+                  "| Direction | Agrees / decided | Coverage | Correct / all |", "|---|---|---|---|"]
+        for k, t in rows:
+            lines.append(f"| {arrow(k)} | {t['agrees']}/{t['decided']} = {t['agrees_of_decided']:.0%} | "
+                         f"{t['decided']}/{t['gold_items']} = {t['coverage']:.0%} | "
+                         f"{t['agrees']}/{t['gold_items']} = {t['correct_of_all']:.0%} |")
+        lines += ["", "Against these labels the table inherits their problems; it is here so that the format is in place "
+                  "for a careful reviewer. The lecture also asks for two bilingual readers who settle their differences "
+                  "before seeing the judge, and for their disagreement with each other. We had one reviewer; the "
+                  "nearest measure we have is the same reviewer across rounds (above).", ""]
     if chk.get("labels_unreliable"):
         deb = chk.get("judge_debatable") or []
         lines += ["**Conclusion.** These labels cannot calibrate the judge: the low κ reflects the labels, not the judge. "

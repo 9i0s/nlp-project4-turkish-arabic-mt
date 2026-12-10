@@ -26,6 +26,14 @@ def arrow(cfg, dkey):
     return f"{cfg['languages'][s]['name']} → {cfg['languages'][t]['name']}"
 
 
+PROMPT_COMMIT = "243c3f50f8919f7189fdc398376698ace4e6007e"     # last change to the judge prompts
+
+
+def prompt_sha():
+    import hashlib
+    return hashlib.sha256((ROOT / "src" / "mt4" / "judge" / "prompts.py").read_bytes()).hexdigest()
+
+
 def main():
     cfg = load_config()
     metrics = read_json(R / "metrics.json") if (R / "metrics.json").exists() else {}
@@ -46,6 +54,10 @@ def main():
         lines.append("")
 
     lines += ["## Translation runs", "",
+              "Corpus BLEU here is sacreBLEU with one reference (`nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp`, "
+              "scale 0–100); the version and the chrF++ signature are in `results/REPORT.md` (Metric settings). "
+              "Token caps: inputs over `max_input_tokens` are truncated and outputs stop at `max_new_tokens`; "
+              "`results/lengths.json` counts how close every source and output came (`scripts/inspect_lengths.py`).", "",
               "| Date (UTC) | System | Test set | Direction | Routes | Items | Model @ revision | Language tags | Decoding | Seed "
               "| Runtime | Output SHA-256 | Corpus BLEU |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for meta_path in sorted((R / "translations").glob("*/*/*/meta.json")):
@@ -76,6 +88,11 @@ def main():
         lines += ["## Judge runs", "",
                   "The A/B mapping is written and hashed before the first judgment and read again only after the last "
                   "(`unblinded`). A pair whose two outputs are identical counts as a tie without a call.", "",
+                  f"Prompt version: `src/mt4/judge/prompts.py` at commit `{PROMPT_COMMIT[:7]}` (SHA-256 "
+                  f"`{prompt_sha()[:16]}…`), fixed before every judge run below. The rubric was written from the "
+                  "lecture before any judgment. For the Claude judge, the only change after its first, interrupted run "
+                  "asked for shorter replies; Jev's criteria and the council's short prompt were written before their "
+                  "first runs. No prompt was tuned on test or calibration items.", "",
                   "| Date (UTC) | Judge | Comparisons | Rounds | Items | A/B mapping sealed (SHA-256) | Unblinded after | Calls | Tokens |",
                   "|---|---|---|---|---|---|---|---|---|"]
         for p in runs:

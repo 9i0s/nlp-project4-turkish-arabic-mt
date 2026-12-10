@@ -20,6 +20,15 @@ Between rounds: Turkish → Arabic rounds 1 vs 3: 38% same choice, κ 0.04; Turk
 
 **2. Who is right where they disagree?** We read all 28 disagreements in which the judge gave the same answer in every round and both sides picked a translation (`review/disagreement_reading.json`, and the tables below). The judge's pick is the better translation in 22, the two are close in 5, and the reviewer's pick holds up in 1. In 14 the reviewer's pick has an obvious meaning error, for example `ntrex-1742`: B turns 'ev sahibi takım' (home team) into الموظف المنزلي (the domestic employee).
 
+**The judge per direction, in the lecture's format** (a judge "review" is an abstention; gold is the reviewer's A, B or tie):
+
+| Direction | Agrees / decided | Coverage | Correct / all |
+|---|---|---|---|
+| Turkish → Arabic | 16/38 = 42% | 38/50 = 76% | 16/50 = 32% |
+| Arabic → Turkish | 19/37 = 51% | 37/50 = 74% | 19/50 = 38% |
+
+Against these labels the table inherits their problems; it is here so that the format is in place for a careful reviewer. The lecture also asks for two bilingual readers who settle their differences before seeing the judge, and for their disagreement with each other. We had one reviewer; the nearest measure we have is the same reviewer across rounds (above).
+
 **Conclusion.** These labels cannot calibrate the judge: the low κ reflects the labels, not the judge. The κ alone would have said the judge is no better than chance; reading the disagreements shows the opposite, and it also found where the judge is debatable (`ntrex-1892`, in the table below). A κ we can trust still needs a reviewer who reads both languages well and reads every item; until then the judge's reliability rests on the checks at the end of this file.
 
 ## Turkish → Arabic

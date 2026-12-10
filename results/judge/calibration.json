@@ -437,6 +437,14 @@
         "lo": -0.12388449379989606,
         "hi": 0.1930736250739207
       },
+      "lecture_table": {
+        "gold_items": 50,
+        "decided": 38,
+        "agrees": 16,
+        "agrees_of_decided": 0.42105263157894735,
+        "coverage": 0.76,
+        "correct_of_all": 0.32
+      },
       "reading": {
         "read": 14,
         "judge": 11,
@@ -856,6 +864,14 @@
         "value": 0.07488986784140965,
         "lo": -0.09244691141922702,
         "hi": 0.24428107761742907
+      },
+      "lecture_table": {
+        "gold_items": 50,
+        "decided": 37,
+        "agrees": 19,
+        "agrees_of_decided": 0.5135135135135135,
+        "coverage": 0.74,
+        "correct_of_all": 0.38
       },
       "reading": {
         "read": 14,
