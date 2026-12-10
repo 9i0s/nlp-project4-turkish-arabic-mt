@@ -47,3 +47,33 @@ Claude's outputs are cached on the first run (`results/bonus/*_cache.jsonl`); a 
 | 2026-12-10T03:21:26Z → 2026-12-10T03:26:34Z | Facts as a graph | facebook/nllb-200-distilled-600M @ f8d333a098 | num_beams=4, do_sample=False, num_return_sequences=1, max_new_tokens=256 | 13 | claude-haiku-5-5 | 0 / 564 |
 | 2026-12-10T03:26:39Z → 2026-12-10T03:27:39Z | Subtitles | facebook/nllb-200-distilled-600M @ f8d333a098 | num_beams=4, do_sample=False, num_return_sequences=1, max_new_tokens=256 | 13 | claude-haiku-5-5 | 0 / 44 |
 
+## Adapter training: nllb600m-tr-ar-lora
+
+| Field | Value |
+|---|---|
+| name | nllb600m-tr-ar-lora |
+| base_model | facebook/nllb-200-distilled-600M @ f8d333a098d19b4fd9a8b18f94170487ad3f821d |
+| method | LoRA adapters on a frozen NLLB-200 (FARABI-style: frozen multilingual model + small adapter) |
+| tags | tokenizer.src_lang / tgt_lang = tur_Latn, arb_Arab; target tag is the first label token |
+| directions | Turkish -> Arabic and Arabic -> Turkish, alternating batches |
+| lora | {"r": 16, "alpha": 32, "dropout": 0.05, "modules": ["q_proj", "k_proj", "v_proj", "out_proj", "fc1", "fc2"]} |
+| trainable_parameters | 8650752 |
+| total_parameters | 623724544 |
+| data | [{"name": "TED2020 v1", "url": "https://object.pouta.csc.fi/OPUS-TED2020/v1/moses/ar-tr.txt.zip", "raw_pairs": 370936, "kept_after_filters": 335578}] |
+| training_pairs | 60000 |
+| filters | 3-45 words per side, char ratio 0.5-2, script checks, deduplicated, no overlap with frozen test items |
+| optimizer | AdamW lr 0.0002 (warm-up 50 steps, linear decay), batch 16 pairs, grad-clip 1.0 |
+| steps | 2005 |
+| pairs_seen | 32080 |
+| epochs_started | 1 |
+| selected_step | 1950 |
+| selection | best total chrF++ on 40 NTREX dev lines per direction (4 beams) |
+| dev_chrf_baseline | {"tur_Latn-arb_Arab": 33.49, "arb_Arab-tur_Latn": 38.91} |
+| seed | 13 |
+| started_utc | 2026-12-09T23:36:51Z |
+| finished_utc | 2026-12-10T04:30:46Z |
+| hardware | GitHub Actions ubuntu-latest, 4 CPU, float32 |
+| versions | {"torch": "2.15.0+cpu", "transformers": "4.57.6"} |
+| dev_chrf_selected (from training_log.jsonl) | {"tur_Latn-arb_Arab": 34.49, "arb_Arab-tur_Latn": 40.63} |
+| dev_chrf_final_step (not the saved adapter) | {"tur_Latn-arb_Arab": 34.3, "arb_Arab-tur_Latn": 40.44} |
+

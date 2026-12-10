@@ -181,6 +181,7 @@ def main():
     record({"step": 0, "dev_chrf": baseline_dev, "note": "frozen NLLB baseline, no adapter"})
     best = sum(baseline_dev.values())
     best_step = 0
+    selected_dev = baseline_dev
 
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr, weight_decay=0.0)
     # length-bucketed batches, alternating directions (tagged many-to-many for the pair)
@@ -223,18 +224,18 @@ def main():
                     record({"step": step, "pairs_seen": seen, "loss": round(running, 4), "dev_chrf": scores,
                             "best": improved})
                     if improved:
-                        best, best_step = total_score, step
+                        best, best_step, selected_dev = total_score, step, scores
                         model.save_pretrained(str(OUT))
             if done:
                 break
     final = evaluate()
     record({"step": step, "pairs_seen": seen, "loss": round(running or 0, 4), "dev_chrf": final, "final": True})
     if sum(final.values()) > best:
-        best, best_step = sum(final.values()), step
+        best, best_step, selected_dev = sum(final.values()), step, final
         model.save_pretrained(str(OUT))
     if best_step == 0:
         model.save_pretrained(str(OUT))          # nothing beat the baseline on dev: keep the last adapter anyway
-        best_step = step
+        best_step, selected_dev = step, final
     record_json = {
         "name": "nllb600m-tr-ar-lora",
         "base_model": f"{spec['hf_name']} @ {commit}",
@@ -246,10 +247,11 @@ def main():
         "trainable_parameters": trainable, "total_parameters": total,
         "data": sources, "training_pairs": len(pairs),
         "filters": "3-45 words per side, char ratio 0.5-2, script checks, deduplicated, no overlap with frozen test items",
-        "optimizer": f"AdamW lr {args.lr} (warm-up {warmup} steps, linear decay), batch {args.batch} pairs, grad-clip 1.0",
+        "optimizer": f"AdamW lr {args.lr} (warm-up {warmup} steps, linear decay over {est_steps} steps with a floor "
+                     f"at 10%), batch {args.batch} pairs, grad-clip 1.0",
         "steps": step, "pairs_seen": seen, "epochs_started": epoch, "selected_step": best_step,
         "selection": f"best total chrF++ on {args.eval_items} NTREX dev lines per direction (4 beams)",
-        "dev_chrf_baseline": baseline_dev, "dev_chrf_final": final,
+        "dev_chrf_baseline": baseline_dev, "dev_chrf_final_step": final, "dev_chrf_selected": selected_dev,
         "seed": seed, "started_utc": started, "finished_utc": utc(),
         "hardware": f"GitHub Actions ubuntu-latest, {os.cpu_count()} CPU, float32",
         "versions": {"torch": torch.__version__, "transformers": transformers.__version__},

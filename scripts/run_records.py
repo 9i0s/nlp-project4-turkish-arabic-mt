@@ -110,6 +110,16 @@ def main():
 
     for rec in sorted(ROOT.glob("adapters/*/training_record.json")):
         t = read_json(rec)
+        log = rec.parent / "training_log.jsonl"
+        if "dev_chrf_selected" not in t and log.exists():
+            # older records keep only the last step's dev score; the saved adapter is the selected step's
+            steps = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()]
+            sel = next((e for e in steps if e.get("step") == t.get("selected_step") and not e.get("final")), None) \
+                or next((e for e in steps if e.get("step") == t.get("selected_step")), None)
+            if sel:
+                t["dev_chrf_selected (from training_log.jsonl)"] = sel["dev_chrf"]
+            if "dev_chrf_final" in t:
+                t["dev_chrf_final_step (not the saved adapter)"] = t.pop("dev_chrf_final")
         lines += [f"## Adapter training: {rec.parent.name}", "", "| Field | Value |", "|---|---|"]
         for k, v in t.items():
             lines.append(f"| {k} | {json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v} |")
