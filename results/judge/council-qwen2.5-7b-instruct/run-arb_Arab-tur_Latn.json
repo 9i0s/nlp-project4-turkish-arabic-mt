@@ -1,0 +1,21 @@
+{
+  "judge": "qwen2.5-7b-instruct",
+  "tag": "council-qwen2.5-7b-instruct",
+  "rounds": "1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown",
+  "comparisons": [
+    "routes"
+  ],
+  "items": 60,
+  "compact": true,
+  "started_utc": "2026-12-10T02:20:35Z",
+  "mapping_file": "results/judge/council-qwen2.5-7b-instruct/mapping-arb_Arab-tur_Latn.jsonl",
+  "mapping_sha256": "564611d3c15b7e5725b47efe6cfaff2c2b09b896b8678fe7639f4e4d63bd8f27",
+  "sealed_utc": "2026-12-10T02:20:35Z",
+  "judged_utc": "2026-12-10T03:26:26Z",
+  "unblinded_utc": "2026-12-10T03:26:26Z",
+  "status": "done",
+  "finished_utc": "2026-12-10T03:26:26Z",
+  "calls": 174,
+  "tokens": 77202,
+  "items_with_judge_errors": 3
+}

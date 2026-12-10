@@ -192,6 +192,37 @@ On challenge items that cannot be decided without context, a good judge answers 
 
 Calibration pending: the bilingual reviewer fills `review/calibration_*.csv`, then `python scripts/review_agreement.py` reports Cohen's κ against the judge.
 
+**Council of judges from different vendors** (bonus): claude-haiku-5-5 (Anthropic), local:qwen2.5-7b-instruct (Alibaba), local:llama-3.1-8b-instruct (Meta), local:mistral-7b-instruct-v0.3 (Mistral AI). Most common final choice wins; ties between choices go to review.
+
+| Direction | n | Fleiss' κ | Unanimous | Council majority | Redundant pairs (κ ≥ 0.80) |
+|---|---|---|---|---|---|
+| Turkish → Arabic | 60 | -0.02 | 10% | {'review': 52, 'pivot': 4, 'tie': 4} | none |
+| Arabic → Turkish | 60 | -0.02 | 13% | {'review': 57, 'tie': 2, 'direct': 1} | none |
+
+Pairwise Cohen's κ between the judges:
+
+*Turkish → Arabic*
+
+| Pair | κ |
+|---|---|
+| claude-haiku-5-5 vs local:qwen2.5-7b-instruct | 0.16 |
+| claude-haiku-5-5 vs local:llama-3.1-8b-instruct | 0.05 |
+| claude-haiku-5-5 vs local:mistral-7b-instruct-v0.3 | 0.03 |
+| local:qwen2.5-7b-instruct vs local:llama-3.1-8b-instruct | 0.13 |
+| local:qwen2.5-7b-instruct vs local:mistral-7b-instruct-v0.3 | -0.02 |
+| local:llama-3.1-8b-instruct vs local:mistral-7b-instruct-v0.3 | -0.00 |
+
+*Arabic → Turkish*
+
+| Pair | κ |
+|---|---|
+| claude-haiku-5-5 vs local:qwen2.5-7b-instruct | 0.07 |
+| claude-haiku-5-5 vs local:llama-3.1-8b-instruct | 0.07 |
+| claude-haiku-5-5 vs local:mistral-7b-instruct-v0.3 | 0.01 |
+| local:qwen2.5-7b-instruct vs local:llama-3.1-8b-instruct | 0.23 |
+| local:qwen2.5-7b-instruct vs local:mistral-7b-instruct-v0.3 | 0.02 |
+| local:llama-3.1-8b-instruct vs local:mistral-7b-instruct-v0.3 | 0.06 |
+
 **Jev (TypeSafe AI) next to the LLM judge** (bonus): same items and rounds; below the confidence threshold (0.9) Jev's answer counts as review.
 
 | Direction | n | Jev final: direct / pivot / tie / review | κ Jev vs LLM judge | Mean confidence | Model |

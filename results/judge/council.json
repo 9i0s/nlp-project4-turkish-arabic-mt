@@ -23,6 +23,240 @@
   ],
   "rule": "most common final choice; a tie between choices -> review",
   "redundant_kappa": 0.8,
-  "directions": {},
-  "finals": {}
+  "directions": {
+    "tur_Latn-arb_Arab": {
+      "n": 60,
+      "members": [
+        "claude-haiku-5-5",
+        "local:qwen2.5-7b-instruct",
+        "local:llama-3.1-8b-instruct",
+        "local:mistral-7b-instruct-v0.3"
+      ],
+      "fleiss_kappa": -0.023207361537126013,
+      "pairwise_cohen": {
+        "claude-haiku-5-5 vs local:qwen2.5-7b-instruct": 0.16226415094339625,
+        "claude-haiku-5-5 vs local:llama-3.1-8b-instruct": 0.05147058823529412,
+        "claude-haiku-5-5 vs local:mistral-7b-instruct-v0.3": 0.026490066225165535,
+        "local:qwen2.5-7b-instruct vs local:llama-3.1-8b-instruct": 0.1329479768786127,
+        "local:qwen2.5-7b-instruct vs local:mistral-7b-instruct-v0.3": -0.023890784982935225,
+        "local:llama-3.1-8b-instruct vs local:mistral-7b-instruct-v0.3": -0.004184100418410069
+      },
+      "redundant": [],
+      "kappa_member_vs_majority": {
+        "claude-haiku-5-5": 0.1777777777777778,
+        "local:qwen2.5-7b-instruct": 0.46015424164524427,
+        "local:llama-3.1-8b-instruct": 0.3750000000000003,
+        "local:mistral-7b-instruct-v0.3": 0.10714285714285712
+      },
+      "majority": {
+        "review": 52,
+        "pivot": 4,
+        "tie": 4
+      },
+      "unanimous_share": 0.1,
+      "member_counts": {
+        "claude-haiku-5-5": {
+          "review": 15,
+          "pivot": 25,
+          "direct": 15,
+          "tie": 5
+        },
+        "local:qwen2.5-7b-instruct": {
+          "tie": 6,
+          "review": 38,
+          "pivot": 11,
+          "direct": 5
+        },
+        "local:llama-3.1-8b-instruct": {
+          "review": 58,
+          "tie": 2
+        },
+        "local:mistral-7b-instruct-v0.3": {
+          "tie": 32,
+          "review": 28
+        }
+      }
+    },
+    "arb_Arab-tur_Latn": {
+      "n": 60,
+      "members": [
+        "claude-haiku-5-5",
+        "local:qwen2.5-7b-instruct",
+        "local:llama-3.1-8b-instruct",
+        "local:mistral-7b-instruct-v0.3"
+      ],
+      "fleiss_kappa": -0.01663339986693285,
+      "pairwise_cohen": {
+        "claude-haiku-5-5 vs local:qwen2.5-7b-instruct": 0.06562847608453834,
+        "claude-haiku-5-5 vs local:llama-3.1-8b-instruct": 0.06770255271920086,
+        "claude-haiku-5-5 vs local:mistral-7b-instruct-v0.3": 0.006211180124223608,
+        "local:qwen2.5-7b-instruct vs local:llama-3.1-8b-instruct": 0.22978177150192558,
+        "local:qwen2.5-7b-instruct vs local:mistral-7b-instruct-v0.3": 0.02255639097744363,
+        "local:llama-3.1-8b-instruct vs local:mistral-7b-instruct-v0.3": 0.05866302864938625
+      },
+      "redundant": [],
+      "kappa_member_vs_majority": {
+        "claude-haiku-5-5": 0.0718232044198895,
+        "local:qwen2.5-7b-instruct": 0.47445255474452563,
+        "local:llama-3.1-8b-instruct": 0.47826086956521746,
+        "local:mistral-7b-instruct-v0.3": 0.1366906474820142
+      },
+      "majority": {
+        "review": 57,
+        "tie": 2,
+        "direct": 1
+      },
+      "unanimous_share": 0.13333333333333333,
+      "member_counts": {
+        "claude-haiku-5-5": {
+          "review": 15,
+          "direct": 18,
+          "pivot": 21,
+          "tie": 6
+        },
+        "local:qwen2.5-7b-instruct": {
+          "review": 51,
+          "pivot": 4,
+          "direct": 2,
+          "tie": 3
+        },
+        "local:llama-3.1-8b-instruct": {
+          "review": 55,
+          "direct": 1,
+          "pivot": 2,
+          "tie": 2
+        },
+        "local:mistral-7b-instruct-v0.3": {
+          "review": 38,
+          "tie": 22
+        }
+      }
+    }
+  },
+  "finals": {
+    "tur_Latn-arb_Arab": {
+      "ntrex-1289": "review",
+      "ntrex-0261": "review",
+      "ntrex-1409": "review",
+      "ntrex-1269": "review",
+      "ntrex-0832": "review",
+      "ntrex-1772": "review",
+      "ntrex-1215": "review",
+      "ntrex-1831": "review",
+      "ntrex-0831": "review",
+      "ntrex-1742": "review",
+      "ntrex-1695": "pivot",
+      "ntrex-1302": "review",
+      "ntrex-0339": "review",
+      "ntrex-0436": "review",
+      "ntrex-1657": "review",
+      "ntrex-1199": "review",
+      "ntrex-0225": "review",
+      "ntrex-0756": "review",
+      "ntrex-0710": "review",
+      "ntrex-0332": "review",
+      "ntrex-1448": "review",
+      "ntrex-1664": "review",
+      "ntrex-0595": "review",
+      "ntrex-0333": "review",
+      "ntrex-1337": "review",
+      "ntrex-1937": "review",
+      "ntrex-1758": "review",
+      "ntrex-1989": "review",
+      "ntrex-0621": "review",
+      "ntrex-0785": "review",
+      "ntrex-0826": "review",
+      "ntrex-1792": "review",
+      "ntrex-0655": "review",
+      "ntrex-0707": "review",
+      "ntrex-1903": "review",
+      "ntrex-1743": "review",
+      "ntrex-0113": "review",
+      "ntrex-1037": "pivot",
+      "ntrex-0763": "review",
+      "ntrex-0404": "review",
+      "ntrex-0601": "review",
+      "ntrex-0701": "pivot",
+      "ntrex-1963": "review",
+      "ntrex-0108": "tie",
+      "ntrex-1388": "review",
+      "ntrex-1568": "tie",
+      "ntrex-0449": "review",
+      "ntrex-0796": "pivot",
+      "ntrex-1892": "review",
+      "ntrex-0716": "review",
+      "ntrex-0604": "review",
+      "ntrex-0718": "review",
+      "ntrex-0921": "review",
+      "ntrex-0219": "tie",
+      "ntrex-1985": "review",
+      "ntrex-1988": "tie",
+      "ntrex-0199": "review",
+      "ntrex-0487": "review",
+      "ntrex-1172": "review",
+      "ntrex-0965": "review"
+    },
+    "arb_Arab-tur_Latn": {
+      "ntrex-1952": "review",
+      "ntrex-1311": "review",
+      "ntrex-0911": "review",
+      "ntrex-1423": "review",
+      "ntrex-0625": "review",
+      "ntrex-0141": "review",
+      "ntrex-0981": "review",
+      "ntrex-1431": "review",
+      "ntrex-1510": "review",
+      "ntrex-1816": "review",
+      "ntrex-1872": "review",
+      "ntrex-0747": "review",
+      "ntrex-1178": "review",
+      "ntrex-0425": "review",
+      "ntrex-0841": "review",
+      "ntrex-0859": "review",
+      "ntrex-1679": "review",
+      "ntrex-0961": "review",
+      "ntrex-0216": "review",
+      "ntrex-1203": "review",
+      "ntrex-1604": "review",
+      "ntrex-1064": "review",
+      "ntrex-0210": "review",
+      "ntrex-1369": "review",
+      "ntrex-0397": "review",
+      "ntrex-0614": "review",
+      "ntrex-0199": "review",
+      "ntrex-1224": "review",
+      "ntrex-0707": "review",
+      "ntrex-1235": "review",
+      "ntrex-1476": "review",
+      "ntrex-1964": "review",
+      "ntrex-0552": "review",
+      "ntrex-0604": "review",
+      "ntrex-0878": "review",
+      "ntrex-0130": "review",
+      "ntrex-1371": "review",
+      "ntrex-0104": "review",
+      "ntrex-0299": "review",
+      "ntrex-1963": "review",
+      "ntrex-1761": "review",
+      "ntrex-1628": "review",
+      "ntrex-0974": "review",
+      "ntrex-1319": "review",
+      "ntrex-1054": "review",
+      "ntrex-1291": "review",
+      "ntrex-0640": "review",
+      "ntrex-0935": "review",
+      "ntrex-1107": "review",
+      "ntrex-1579": "review",
+      "ntrex-0761": "review",
+      "ntrex-0984": "review",
+      "ntrex-1091": "tie",
+      "ntrex-0193": "review",
+      "ntrex-1424": "review",
+      "ntrex-0708": "review",
+      "ntrex-0677": "direct",
+      "ntrex-1036": "review",
+      "ntrex-1257": "review",
+      "ntrex-1551": "tie"
+    }
+  }
 }

@@ -30,6 +30,12 @@ The A/B mapping is written and hashed before the first judgment and read again o
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-10T03:04:03Z → 2026-12-10T03:04:24Z | claude-haiku-5-5 | graph | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 68 | `6e8fb5e2e73329cd…` | 2026-12-10T03:04:24Z | 36 | 69054 |
 | 2026-12-10T02:21:57Z → 2026-12-10T02:55:41Z | claude-haiku-5-5 | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:55:41Z | 1935 | 5917392 |
+| 2026-12-10T02:22:01Z → 2026-12-10T03:41:52Z | llama-3.1-8b-instruct | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 60 | `564611d3c15b7e57…` | 2026-12-10T03:41:52Z | 174 | 74449 |
+| 2026-12-10T02:21:48Z → 2026-12-10T03:47:52Z | llama-3.1-8b-instruct | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 60 | `8995b62fe4231ebd…` | 2026-12-10T03:47:52Z | 177 | 79160 |
+| 2026-12-10T02:21:39Z → 2026-12-10T04:01:05Z | mistral-7b-instruct-v0.3 | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 60 | `564611d3c15b7e57…` | 2026-12-10T04:01:05Z | 174 | 99218 |
+| 2026-12-10T02:21:41Z → 2026-12-10T04:05:02Z | mistral-7b-instruct-v0.3 | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 60 | `8995b62fe4231ebd…` | 2026-12-10T04:05:02Z | 177 | 105956 |
+| 2026-12-10T02:20:35Z → 2026-12-10T03:26:26Z | qwen2.5-7b-instruct | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 60 | `564611d3c15b7e57…` | 2026-12-10T03:26:26Z | 174 | 77202 |
+| 2026-12-10T02:20:03Z → 2026-12-10T03:04:16Z | qwen2.5-7b-instruct | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 60 | `8995b62fe4231ebd…` | 2026-12-10T03:04:16Z | 177 | 72613 |
 | 2026-12-10T02:16:18Z → 2026-12-10T02:16:38Z | jev | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:16:38Z | 1935 | 1422081 |
 
 ## Bonus runs

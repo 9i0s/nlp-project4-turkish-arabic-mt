@@ -1,0 +1,47 @@
+{
+  "routes": {
+    "ntrex": {
+      "tur_Latn-arb_Arab": {
+        "n": 60,
+        "labels": [
+          "direct",
+          "pivot"
+        ],
+        "direct_wins": 0,
+        "pivot_wins": 0,
+        "ties": 32,
+        "review": 28,
+        "direct_win_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.06017185214208986
+        },
+        "pivot_win_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.06017185214208986
+        },
+        "tie_rate": {
+          "value": 0.5333333333333333,
+          "lo": 0.4089342702715789,
+          "hi": 0.6537209395856151
+        },
+        "review_rate": {
+          "value": 0.4666666666666667,
+          "lo": 0.34627906041438494,
+          "hi": 0.5910657297284211
+        },
+        "decisive_share_for_direct": null,
+        "sign_test_p": NaN,
+        "position_consistency": 0.5333333333333333,
+        "kappa_round1_vs_round2": 0.11811023622047244,
+        "kappa_final_vs_round3": 0.040000000000000056,
+        "conflict_rate": 0.0,
+        "reference_conflict_rate": 0.03333333333333333,
+        "bilingual_review_queue": 30,
+        "judge_errors": 0,
+        "tokens": 105956
+      }
+    }
+  }
+}

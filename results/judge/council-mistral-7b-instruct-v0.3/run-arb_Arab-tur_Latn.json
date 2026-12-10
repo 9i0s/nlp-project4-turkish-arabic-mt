@@ -1,0 +1,21 @@
+{
+  "judge": "mistral-7b-instruct-v0.3",
+  "tag": "council-mistral-7b-instruct-v0.3",
+  "rounds": "1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown",
+  "comparisons": [
+    "routes"
+  ],
+  "items": 60,
+  "compact": true,
+  "started_utc": "2026-12-10T02:21:39Z",
+  "mapping_file": "results/judge/council-mistral-7b-instruct-v0.3/mapping-arb_Arab-tur_Latn.jsonl",
+  "mapping_sha256": "564611d3c15b7e5725b47efe6cfaff2c2b09b896b8678fe7639f4e4d63bd8f27",
+  "sealed_utc": "2026-12-10T02:21:39Z",
+  "judged_utc": "2026-12-10T04:01:05Z",
+  "unblinded_utc": "2026-12-10T04:01:05Z",
+  "status": "done",
+  "finished_utc": "2026-12-10T04:01:05Z",
+  "calls": 174,
+  "tokens": 99218,
+  "items_with_judge_errors": 0
+}
