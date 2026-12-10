@@ -1,0 +1,29 @@
+name: inspect
+
+# Truncation check: token lengths of every frozen source and saved output against the decoding caps.
+# Loads only the NLLB tokenizer (no model), so it runs in a few minutes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lengths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt "transformers>=4.46,<5" sentencepiece protobuf
+      - run: python scripts/inspect_lengths.py
+      - name: Commit results/lengths.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add results/lengths.json
+          git commit -m "Truncation check: token lengths against the decoding caps [skip ci]" || exit 0
+          bash .github/scripts/push_results.sh
