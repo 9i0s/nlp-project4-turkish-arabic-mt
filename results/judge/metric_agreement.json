@@ -1,4 +1,100 @@
 {
+  "claude-haiku-5-5": {
+    "nllb600m": {
+      "arb_Arab-tur_Latn": {
+        "chrf": {
+          "n": 300,
+          "both_decisive": 169,
+          "agree": 108,
+          "agreement": {
+            "value": 0.6390532544378699,
+            "lo": 0.5642958849727131,
+            "hi": 0.7076296143877028
+          },
+          "kappa_3way": 0.239675166682466,
+          "metric_prefers": {
+            "direct": 100,
+            "pivot": 148,
+            "tie": 52
+          },
+          "judge_says": {
+            "direct": 88,
+            "pivot": 107,
+            "tie": 32,
+            "review": 73
+          }
+        },
+        "bleu": {
+          "n": 300,
+          "both_decisive": 115,
+          "agree": 67,
+          "agreement": {
+            "value": 0.5826086956521739,
+            "lo": 0.49123893331263274,
+            "hi": 0.6686379327957415
+          },
+          "kappa_3way": 0.08226177775282165,
+          "metric_prefers": {
+            "direct": 82,
+            "pivot": 93,
+            "tie": 125
+          },
+          "judge_says": {
+            "direct": 88,
+            "pivot": 107,
+            "tie": 32,
+            "review": 73
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "chrf": {
+          "n": 300,
+          "both_decisive": 179,
+          "agree": 117,
+          "agreement": {
+            "value": 0.6536312849162011,
+            "lo": 0.5813602159171586,
+            "hi": 0.7194468349275652
+          },
+          "kappa_3way": 0.24519802289933054,
+          "metric_prefers": {
+            "direct": 94,
+            "pivot": 149,
+            "tie": 57
+          },
+          "judge_says": {
+            "direct": 85,
+            "pivot": 124,
+            "tie": 23,
+            "review": 68
+          }
+        },
+        "bleu": {
+          "n": 300,
+          "both_decisive": 138,
+          "agree": 90,
+          "agreement": {
+            "value": 0.6521739130434783,
+            "lo": 0.5695636217454384,
+            "hi": 0.7265416238519958
+          },
+          "kappa_3way": 0.16927294598148102,
+          "metric_prefers": {
+            "direct": 74,
+            "pivot": 115,
+            "tie": 111
+          },
+          "judge_says": {
+            "direct": 85,
+            "pivot": 124,
+            "tie": 23,
+            "review": 68
+          }
+        }
+      }
+    }
+  },
   "jev": {
     "nllb600m": {
       "arb_Arab-tur_Latn": {

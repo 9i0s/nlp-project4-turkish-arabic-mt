@@ -26,5 +26,6 @@ Frozen 2026-12-09T23:17:43Z at commit `c549201`, before any output of the announ
 
 | Date (UTC) | Judge | Rounds | Items | A/B mapping sealed (SHA-256) | Unblinded after | Calls | Tokens |
 |---|---|---|---|---|---|---|---|
+| 2026-12-10T02:21:57Z → 2026-12-10T02:55:41Z | claude-haiku-5-5 | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:55:41Z | 1935 | 5917392 |
 | 2026-12-10T02:16:18Z → 2026-12-10T02:16:38Z | jev | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:16:38Z | 1935 | 1422081 |
 

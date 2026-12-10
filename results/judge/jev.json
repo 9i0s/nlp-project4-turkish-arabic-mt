@@ -10,11 +10,49 @@
         "pivot": 8,
         "tie": 10
       },
-      "kappa_vs_llm": null,
-      "agreement_vs_llm": null,
+      "kappa_vs_llm": 0.13162302741779072,
+      "agreement_vs_llm": 0.3433333333333333,
       "mean_confidence": 0.5341149425287366,
       "low_confidence_share": 0.9091954022988505,
-      "model": "jev-1.14.0"
+      "model": "jev-1.14.0",
+      "raw_final_counts": {
+        "direct": 86,
+        "tie": 28,
+        "pivot": 113,
+        "review": 73
+      },
+      "cascade": [
+        {
+          "threshold": 0.5,
+          "decided_share": 0.37,
+          "agreement_with_llm": 0.8738738738738738,
+          "n_decided": 111
+        },
+        {
+          "threshold": 0.6,
+          "decided_share": 0.29333333333333333,
+          "agreement_with_llm": 0.9318181818181818,
+          "n_decided": 88
+        },
+        {
+          "threshold": 0.7,
+          "decided_share": 0.21333333333333335,
+          "agreement_with_llm": 0.953125,
+          "n_decided": 64
+        },
+        {
+          "threshold": 0.8,
+          "decided_share": 0.15666666666666668,
+          "agreement_with_llm": 1.0,
+          "n_decided": 47
+        },
+        {
+          "threshold": 0.9,
+          "decided_share": 0.1,
+          "agreement_with_llm": 1.0,
+          "n_decided": 30
+        }
+      ]
     },
     "tur_Latn-arb_Arab": {
       "n": 300,
@@ -24,11 +62,49 @@
         "pivot": 16,
         "direct": 9
       },
-      "kappa_vs_llm": null,
-      "agreement_vs_llm": null,
+      "kappa_vs_llm": 0.12381395213670249,
+      "agreement_vs_llm": 0.33,
       "mean_confidence": 0.5296485260770976,
       "low_confidence_share": 0.8956916099773242,
-      "model": "jev-1.14.0"
+      "model": "jev-1.14.0",
+      "raw_final_counts": {
+        "tie": 32,
+        "direct": 88,
+        "pivot": 108,
+        "review": 72
+      },
+      "cascade": [
+        {
+          "threshold": 0.5,
+          "decided_share": 0.3433333333333333,
+          "agreement_with_llm": 0.8737864077669902,
+          "n_decided": 103
+        },
+        {
+          "threshold": 0.6,
+          "decided_share": 0.28,
+          "agreement_with_llm": 0.9047619047619048,
+          "n_decided": 84
+        },
+        {
+          "threshold": 0.7,
+          "decided_share": 0.18666666666666668,
+          "agreement_with_llm": 0.9642857142857143,
+          "n_decided": 56
+        },
+        {
+          "threshold": 0.8,
+          "decided_share": 0.14666666666666667,
+          "agreement_with_llm": 0.9772727272727273,
+          "n_decided": 44
+        },
+        {
+          "threshold": 0.9,
+          "decided_share": 0.10333333333333333,
+          "agreement_with_llm": 1.0,
+          "n_decided": 31
+        }
+      ]
     }
   },
   "finals": {

@@ -91,4 +91,58 @@ Items where the direct and pivot outputs differ on the fact checks:
 
 ## 4. LLM-as-judge
 
-The judge has not run yet. Add the `ANTHROPIC_API_KEY` repository secret and run the **judge** workflow, or run `python scripts/judge.py` locally.
+![judge outcomes](figures/judge_outcomes.png)
+
+Judge: `jev`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:16:38Z).
+
+**Comparison `routes`**
+
+| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ntrex | Turkish → Arabic | 300 | direct: 0.03 [0.02, 0.06] | pivot: 0.05 [0.03, 0.08] | 6 | 269 | 0.23 | 96% | 0.84 | 0.84 | 271 |
+| ntrex | Arabic → Turkish | 300 | direct: 0.04 [0.02, 0.07] | pivot: 0.03 [0.01, 0.05] | 10 | 270 | 0.503 | 96% | 0.82 | 0.79 | 273 |
+| challenge | Turkish → Arabic | 44 | direct: 0.05 [0.01, 0.15] | pivot: 0.02 [0.00, 0.12] | 2 | 39 | 1 | 98% | 0.90 | 0.78 | 40 |
+| challenge | Arabic → Turkish | 24 | direct: 0.12 [0.04, 0.31] | pivot: 0.04 [0.01, 0.20] | 5 | 15 | 0.625 | 100% | 1.00 | 1.00 | 15 |
+
+On challenge items that cannot be decided without context, a good judge answers "review" (lecture: the seal / mühür / fok example):
+
+| Direction | Ambiguous items flagged | Clear items flagged |
+|---|---|---|
+| Turkish → Arabic | 75% | 90% |
+| Arabic → Turkish | 100% | 61% |
+
+Judge: `claude-haiku-5-5`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:55:41Z).
+
+**Comparison `routes`**
+
+| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ntrex | Turkish → Arabic | 300 | direct: 0.28 [0.24, 0.34] | pivot: 0.41 [0.36, 0.47] | 23 | 68 | 0.00842 | 78% | 0.64 | 0.55 | 163 |
+| ntrex | Arabic → Turkish | 300 | direct: 0.29 [0.24, 0.35] | pivot: 0.36 [0.30, 0.41] | 32 | 73 | 0.197 | 76% | 0.61 | 0.57 | 163 |
+| challenge | Turkish → Arabic | 44 | direct: 0.23 [0.13, 0.37] | pivot: 0.30 [0.18, 0.44] | 9 | 12 | 0.678 | 75% | 0.63 | 0.55 | 13 |
+| challenge | Arabic → Turkish | 24 | direct: 0.33 [0.18, 0.53] | pivot: 0.21 [0.09, 0.40] | 7 | 4 | 0.581 | 83% | 0.75 | 0.65 | 6 |
+
+On challenge items that cannot be decided without context, a good judge answers "review" (lecture: the seal / mühür / fok example):
+
+| Direction | Ambiguous items flagged | Clear items flagged |
+|---|---|---|
+| Turkish → Arabic | 50% | 25% |
+| Arabic → Turkish | 100% | 17% |
+
+**Judge versus the reference metrics** on the same items: how often the judge picks the route that sentence-level chrF++ or BLEU prefers, when both pick one. The sharpest disagreements are in [JUDGE_VS_METRIC.md](JUDGE_VS_METRIC.md).
+
+| Judge | System | Direction | Agrees with chrF++ | Agrees with BLEU |
+|---|---|---|---|---|
+| claude-haiku-5-5 | NLLB-200 distilled 600M | Arabic → Turkish | 64% [56%, 71%] of 169 | 58% [49%, 67%] of 115 |
+| claude-haiku-5-5 | NLLB-200 distilled 600M | Turkish → Arabic | 65% [58%, 72%] of 179 | 65% [57%, 73%] of 138 |
+| jev | NLLB-200 distilled 600M | Arabic → Turkish | 72% [49%, 88%] of 18 | 77% [50%, 92%] of 13 |
+| jev | NLLB-200 distilled 600M | Turkish → Arabic | 70% [49%, 84%] of 23 | 62% [36%, 82%] of 13 |
+
+Calibration pending: the bilingual reviewer fills `review/calibration_*.csv`, then `python scripts/review_agreement.py` reports Cohen's κ against the judge.
+
+**Jev (TypeSafe AI) next to the LLM judge** (bonus): same items and rounds; below the confidence threshold (0.9) Jev's answer counts as review.
+
+| Direction | n | Jev final: direct / pivot / tie / review | κ Jev vs LLM judge | Mean confidence | Model |
+|---|---|---|---|---|---|
+| Arabic → Turkish | 300 | 12 / 8 / 10 / 270 | 0.13 | 0.53 | jev-1.14.0 |
+| Turkish → Arabic | 300 | 9 / 16 / 6 / 269 | 0.12 | 0.53 | jev-1.14.0 |
