@@ -32,3 +32,10 @@ The A/B mapping is written and hashed before the first judgment and read again o
 | 2026-12-10T02:21:57Z → 2026-12-10T02:55:41Z | claude-haiku-5-5 | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:55:41Z | 1935 | 5917392 |
 | 2026-12-10T02:16:18Z → 2026-12-10T02:16:38Z | jev | routes | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:16:38Z | 1935 | 1422081 |
 
+## Bonus runs
+
+| Date (UTC) | Experiment | NLLB @ revision | Decoding | Seed | LLM | Claude calls (new / cached) |
+|---|---|---|---|---|---|---|
+| 2026-12-10T03:21:26Z → 2026-12-10T03:26:34Z | Facts as a graph | facebook/nllb-200-distilled-600M @ f8d333a098 | num_beams=4, do_sample=False, num_return_sequences=1, max_new_tokens=256 | 13 | claude-haiku-5-5 | 0 / 564 |
+| 2026-12-10T03:26:39Z → 2026-12-10T03:27:39Z | Subtitles | facebook/nllb-200-distilled-600M @ f8d333a098 | num_beams=4, do_sample=False, num_return_sequences=1, max_new_tokens=256 | 13 | claude-haiku-5-5 | 0 / 44 |
+

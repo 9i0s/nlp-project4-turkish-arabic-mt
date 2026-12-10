@@ -1849,6 +1849,63 @@
       }
     }
   },
+  "run": {
+    "started_utc": "2026-12-10T03:21:26Z",
+    "finished_utc": "2026-12-10T03:26:34Z",
+    "seed": 13,
+    "git_commit": "5948bc3c64dedd9a0583896a3d41e0cdd6076579",
+    "github_run": "48463534063",
+    "frozen_manifest_sha256": "77b059657ef4669f0bc08bd0d2c29d0ac0d0c84dc9764c66959807be60055a18",
+    "graph_extractor_and_llm_translator": {
+      "model": "claude-haiku-5-5",
+      "temperature": "API default",
+      "claude_calls_new": 0,
+      "claude_calls_cached": 564
+    },
+    "nllb": {
+      "backend": "transformers",
+      "hf_name": "facebook/nllb-200-distilled-600M",
+      "revision_requested": "main",
+      "revision_commit": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "adapter": null,
+      "dtype": "float32",
+      "device": "cpu",
+      "threads": 4,
+      "seed": 13,
+      "transformers": "4.57.6",
+      "torch": "2.15.0+cpu",
+      "tokenizer": "tokenizer.src_lang = <source NLLB code>",
+      "generate_kwargs": {
+        "num_beams": 4,
+        "do_sample": false,
+        "num_return_sequences": 1,
+        "max_new_tokens": 256,
+        "forced_bos_token_id": "<target NLLB code>"
+      },
+      "model_generation_config_defaults": {
+        "num_beams": 1,
+        "length_penalty": 1.0,
+        "early_stopping": false,
+        "no_repeat_ngram_size": 0,
+        "repetition_penalty": 1.0,
+        "max_length": 200,
+        "do_sample": false,
+        "decoder_start_token_id": 2
+      },
+      "batch_size": 16,
+      "max_input_tokens": 400
+    },
+    "items": {
+      "tur_Latn-arb_Arab": {
+        "challenge": 44,
+        "ntrex": 60
+      },
+      "arb_Arab-tur_Latn": {
+        "challenge": 24,
+        "ntrex": 60
+      }
+    }
+  },
   "examples": [
     {
       "direction": "tur_Latn-arb_Arab",
