@@ -1,0 +1,21 @@
+{
+  "judge": "jev",
+  "tag": "jev",
+  "rounds": "1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown",
+  "comparisons": [
+    "routes"
+  ],
+  "items": 668,
+  "compact": false,
+  "started_utc": "2026-12-10T02:16:18Z",
+  "mapping_file": "results/judge/jev/mapping.jsonl",
+  "mapping_sha256": "28e6b2612d67621d60599d00d9e1320b1c0a8a1c90c9d898e2763eca36faee90",
+  "sealed_utc": "2026-12-10T02:16:18Z",
+  "judged_utc": "2026-12-10T02:16:38Z",
+  "unblinded_utc": "2026-12-10T02:16:38Z",
+  "status": "done",
+  "finished_utc": "2026-12-10T02:16:38Z",
+  "calls": 1935,
+  "tokens": 1422081,
+  "items_with_judge_errors": 0
+}

@@ -1,0 +1,28 @@
+{
+  "members": [
+    {
+      "spec": "claude-haiku-5-5",
+      "vendor": "Anthropic",
+      "tag": "claude-haiku-5-5"
+    },
+    {
+      "spec": "local:qwen2.5-7b-instruct",
+      "vendor": "Alibaba",
+      "tag": "council-qwen2.5-7b-instruct"
+    },
+    {
+      "spec": "local:llama-3.1-8b-instruct",
+      "vendor": "Meta",
+      "tag": "council-llama-3.1-8b-instruct"
+    },
+    {
+      "spec": "local:mistral-7b-instruct-v0.3",
+      "vendor": "Mistral AI",
+      "tag": "council-mistral-7b-instruct-v0.3"
+    }
+  ],
+  "rule": "most common final choice; a tie between choices -> review",
+  "redundant_kappa": 0.8,
+  "directions": {},
+  "finals": {}
+}

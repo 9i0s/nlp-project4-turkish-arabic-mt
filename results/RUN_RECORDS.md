@@ -22,3 +22,9 @@ Frozen 2026-12-09T23:17:43Z at commit `c549201`, before any output of the announ
 | 2026-12-09T23:20:12Z → 2026-12-10T00:09:48Z | nllb600m | ntrex | Arabic → Turkish | direct, pivot | 1897 | facebook/nllb-200-distilled-600M @ f8d333a098 | src_lang=arb_Arab on tokenizer; forced_bos_token_id=tur_Latn (pivot: via eng_Latn) | beam search, num_beams=4, do_sample=False, max_new_tokens=256, length_penalty=1.0, batch 16 | 13 | 213.9 min (4 CPU, torch 2.15.0+cpu, transformers 4.57.6) | direct `cea9e3c444e3`, pivot_en `a4b767960a36`, pivot `54a7e43a9dcc` | direct 9.81, pivot 10.88 |
 | 2026-12-09T23:20:12Z → 2026-12-10T00:20:50Z | nllb600m | ntrex | Turkish → Arabic | direct, pivot | 1897 | facebook/nllb-200-distilled-600M @ f8d333a098 | src_lang=tur_Latn on tokenizer; forced_bos_token_id=arb_Arab (pivot: via eng_Latn) | beam search, num_beams=4, do_sample=False, max_new_tokens=256, length_penalty=1.0, batch 16 | 13 | 223.9 min (4 CPU, torch 2.15.0+cpu, transformers 4.57.6) | direct `5c85dd02effc`, pivot_en `c32a7a9c1ef7`, pivot `03675b126cdc` | direct 10.54, pivot 11.63 |
 
+## Judge runs
+
+| Date (UTC) | Judge | Rounds | Items | A/B mapping sealed (SHA-256) | Unblinded after | Calls | Tokens |
+|---|---|---|---|---|---|---|---|
+| 2026-12-10T02:16:18Z → 2026-12-10T02:16:38Z | jev | 1 blind (A/B), 2 A/B swapped in a fresh request, 3 reference shown | 668 | `28e6b2612d67621d…` | 2026-12-10T02:16:38Z | 1935 | 1422081 |
+
