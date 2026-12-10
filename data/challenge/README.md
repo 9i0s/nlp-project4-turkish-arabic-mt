@@ -17,3 +17,11 @@ added: المدينة for *belediye* (the lecture itself glossed it as "city"), 
 transliteration آيشي, feminine verb forms (لم تستمع), بطاقة شخصية for the ID card, and *yürüyerek* as a
 literal rendering of على قدم وساق. Every change accepts a correct variant or rejects a literal one; none
 was made to favour a route. `tests/test_core.py` checks that every reference passes its own checks.
+
+## Which pivot step made the error (`step_keys.json`)
+
+Written after the baseline run, as an evaluation aid only (not part of the frozen items): for every
+probe, the English stems the pivot's saved English must contain for the fact to survive step 1
+(source → English). `scripts/analyze.py` attributes each pivot failure to step 1 when the English
+already lost the fact (a name read as a word, "Taliban" for the Arabic dual "two students", "tea" for
+the stream), and to step 2 (English → target) otherwise.

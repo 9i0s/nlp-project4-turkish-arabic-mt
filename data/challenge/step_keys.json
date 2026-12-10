@@ -1,0 +1,753 @@
+{
+ "note": "Evaluation aid written after the baseline run, to attribute each pivot error to step 1 (source -> English) or step 2 (English -> target). Not part of the frozen items. For every probe: English stems the pivot's English must contain (one per group), and stems it must not contain.",
+ "items": {
+  "tr-ar-01": {
+   "keys": [
+    [
+     "museum"
+    ],
+    [
+     "municipal",
+     "city",
+     "town"
+    ],
+    [
+     "lent",
+     "loan",
+     "lend"
+    ]
+   ],
+   "not": [
+    "borrow"
+   ]
+  },
+  "tr-ar-02": {
+   "keys": [
+    [
+     "museum"
+    ],
+    [
+     "municipal",
+     "city",
+     "town"
+    ],
+    [
+     "borrow"
+    ]
+   ]
+  },
+  "tr-ar-03": {
+   "keys": [
+    [
+     "library"
+    ],
+    [
+     "school"
+    ],
+    [
+     "donat",
+     "gave",
+     "give"
+    ],
+    [
+     "50",
+     "fifty"
+    ]
+   ]
+  },
+  "tr-ar-04": {
+   "keys": [
+    [
+     "landlord",
+     "owner",
+     "landlady"
+    ],
+    [
+     "student"
+    ],
+    [
+     "rent",
+     "let ",
+     "lease"
+    ]
+   ]
+  },
+  "tr-ar-05": {
+   "keys": [
+    [
+     "hospital"
+    ],
+    [
+     "bought",
+     "purchas"
+    ],
+    [
+     "red crescent",
+     "kizilay"
+    ]
+   ]
+  },
+  "tr-ar-06": {
+   "keys": [
+    [
+     "governor"
+    ],
+    [
+     "tent"
+    ],
+    [
+     "afad"
+    ],
+    [
+     "earthquake"
+    ]
+   ]
+  },
+  "tr-ar-08": {
+   "keys": [
+    [
+     "ayse"
+    ],
+    [
+     "she",
+     "her"
+    ]
+   ]
+  },
+  "tr-ar-09": {
+   "keys": [
+    [
+     "mehmet"
+    ],
+    [
+     "he ",
+     "his"
+    ]
+   ]
+  },
+  "tr-ar-10": {
+   "keys": [
+    [
+     "nurse"
+    ]
+   ]
+  },
+  "tr-ar-11": {
+   "keys": [
+    [
+     "engineer"
+    ],
+    [
+     "bridge"
+    ],
+    [
+     "safe"
+    ]
+   ]
+  },
+  "tr-ar-12": {
+   "keys": [
+    [
+     "swim"
+    ],
+    [
+     "lake"
+    ]
+   ]
+  },
+  "tr-ar-13": {
+   "keys": [
+    [
+     "hundred",
+     "100"
+    ],
+    [
+     "lira",
+     "tl"
+    ]
+   ]
+  },
+  "tr-ar-14": {
+   "keys": [
+    [
+     "hail"
+    ]
+   ]
+  },
+  "tr-ar-15": {
+   "keys": [
+    [
+     "full",
+     "crowded",
+     "packed"
+    ],
+    [
+     "bus"
+    ]
+   ]
+  },
+  "tr-ar-16": {
+   "keys": [
+    [
+     "january"
+    ],
+    [
+     "15"
+    ]
+   ]
+  },
+  "tr-ar-17": {
+   "keys": [
+    [
+     "stove",
+     "oven",
+     "cooker",
+     "hob"
+    ]
+   ]
+  },
+  "tr-ar-18": {
+   "keys": [
+    [
+     "stream",
+     "creek",
+     "river",
+     "brook"
+    ]
+   ]
+  },
+  "tr-ar-19": {
+   "keys": [
+    [
+     "tea"
+    ],
+    [
+     "simit",
+     "bagel"
+    ]
+   ]
+  },
+  "tr-ar-26": {
+   "keys": [
+    [
+     "pour",
+     "heavi",
+     "heavy",
+     "downpour",
+     "cats and dogs",
+     "bucket"
+    ]
+   ]
+  },
+  "tr-ar-27": {
+   "keys": [
+    [
+     "eager",
+     "look forward",
+     "looking forward",
+     "await",
+     "can't wait",
+     "impatient"
+    ]
+   ]
+  },
+  "tr-ar-28": {
+   "keys": [
+    [
+     "ignor",
+     "disregard",
+     "deaf"
+    ]
+   ]
+  },
+  "tr-ar-29": {
+   "keys": [
+    [
+     "blind eye",
+     "ignor",
+     "tolerat",
+     "overlook"
+    ],
+    [
+     "build",
+     "construction",
+     "structure"
+    ]
+   ]
+  },
+  "tr-ar-30": {
+   "keys": [
+    [
+     "grin",
+     "beam",
+     "smil",
+     "overjoy",
+     "delight",
+     "thrill",
+     "ear to ear"
+    ]
+   ]
+  },
+  "tr-ar-31": {
+   "keys": [
+    [
+     "apparently",
+     "reported",
+     "seem",
+     "said to",
+     "allegedly"
+    ]
+   ]
+  },
+  "tr-ar-32": {
+   "keys": [
+    [
+     "may ",
+     "might",
+     "could",
+     "possib"
+    ]
+   ]
+  },
+  "tr-ar-33": {
+   "keys": [
+    [
+     "must",
+     "have to",
+     "has to",
+     "required",
+     "should"
+    ],
+    [
+     "friday"
+    ],
+    [
+     "17",
+     "5 pm",
+     "5:00",
+     "5pm"
+    ]
+   ]
+  },
+  "tr-ar-34": {
+   "keys": [
+    [
+     "1,250.50",
+     "1250.50",
+     "1.250,50",
+     "1250,50"
+    ]
+   ]
+  },
+  "tr-ar-35": {
+   "keys": [
+    [
+     "16"
+    ],
+    [
+     "march"
+    ],
+    [
+     "09:30",
+     "9:30",
+     "9.30"
+    ]
+   ]
+  },
+  "tr-ar-36": {
+   "keys": [
+    [
+     "3 ",
+     "three"
+    ],
+    [
+     "12",
+     "twelve"
+    ]
+   ]
+  },
+  "tr-ar-37": {
+   "keys": [
+    [
+     "20"
+    ],
+    [
+     "400"
+    ]
+   ]
+  },
+  "tr-ar-38": {
+   "keys": [
+    [
+     "04:17",
+     "4:17",
+     "4.17"
+    ],
+    [
+     "7.8",
+     "7,8"
+    ]
+   ]
+  },
+  "tr-ar-39": {
+   "keys": [
+    [
+     "id",
+     "identity"
+    ],
+    [
+     "bring"
+    ]
+   ]
+  },
+  "tr-ar-40": {
+   "keys": [
+    [
+     "not",
+     "never",
+     "n't"
+    ],
+    [
+     "password"
+    ]
+   ]
+  },
+  "tr-ar-41": {
+   "keys": [
+    [
+     "not",
+     "n't"
+    ],
+    [
+     "elevator",
+     "lift"
+    ],
+    [
+     "assembly",
+     "gathering",
+     "meeting point"
+    ]
+   ]
+  },
+  "tr-ar-43": {
+   "keys": [
+    [
+     "stream",
+     "creek",
+     "river",
+     "brook"
+    ]
+   ]
+  },
+  "tr-ar-44": {
+   "keys": [
+    [
+     "tea"
+    ]
+   ]
+  },
+  "ar-tr-01": {
+   "keys": [
+    [
+     "only"
+    ],
+    [
+     "tomorrow"
+    ],
+    [
+     "sam"
+    ]
+   ]
+  },
+  "ar-tr-02": {
+   "keys": [
+    [
+     "municipal",
+     "city"
+    ],
+    [
+     "bus"
+    ],
+    [
+     "school"
+    ],
+    [
+     "lent",
+     "loan",
+     "lend"
+    ],
+    [
+     "month"
+    ]
+   ]
+  },
+  "ar-tr-03": {
+   "keys": [
+    [
+     "two students",
+     "2 students",
+     "both students",
+     "the students"
+    ],
+    [
+     "borrow"
+    ],
+    [
+     "two books",
+     "2 books"
+    ],
+    [
+     "library"
+    ]
+   ]
+  },
+  "ar-tr-04": {
+   "keys": [
+    [
+     "company"
+    ],
+    [
+     "factory"
+    ],
+    [
+     "sold",
+     "sell"
+    ],
+    [
+     "turkish"
+    ],
+    [
+     "investor"
+    ]
+   ]
+  },
+  "ar-tr-05": {
+   "keys": [
+    [
+     "doctor"
+    ],
+    [
+     "late"
+    ],
+    [
+     "road"
+    ],
+    [
+     "closed"
+    ]
+   ]
+  },
+  "ar-tr-08": {
+   "keys": [
+    [
+     "rain"
+    ],
+    [
+     "heav",
+     "pour"
+    ],
+    [
+     "morning"
+    ]
+   ]
+  },
+  "ar-tr-09": {
+   "keys": [
+    [
+     "two birds",
+     "stone"
+    ]
+   ]
+  },
+  "ar-tr-10": {
+   "keys": [
+    [
+     "full swing",
+     "in full",
+     "underway",
+     "under way",
+     "intens",
+     "stepped up"
+    ]
+   ]
+  },
+  "ar-tr-11": {
+   "keys": [
+    [
+     "none of my business",
+     "not my business",
+     "not my concern",
+     "nothing to do with me",
+     "doesn't concern me"
+    ]
+   ]
+  },
+  "ar-tr-12": {
+   "keys": [
+    [
+     "1,250.50",
+     "1250.50"
+    ],
+    [
+     "lira"
+    ]
+   ]
+  },
+  "ar-tr-13": {
+   "keys": [
+    [
+     "november"
+    ]
+   ]
+  },
+  "ar-tr-14": {
+   "keys": [
+    [
+     "not",
+     "n't",
+     "never"
+    ],
+    [
+     "luggage",
+     "baggage",
+     "bag"
+    ]
+   ]
+  },
+  "ar-tr-15": {
+   "keys": [
+    [
+     "may ",
+     "might",
+     "could",
+     "possib"
+    ],
+    [
+     "train"
+    ],
+    [
+     "delay"
+    ],
+    [
+     "snow"
+    ]
+   ]
+  },
+  "ar-tr-17": {
+   "keys": [
+    [
+     "spring",
+     "well",
+     "source",
+     "fountain"
+    ]
+   ]
+  },
+  "ar-tr-18": {
+   "keys": [
+    [
+     "eye"
+    ],
+    [
+     "inflam",
+     "infect",
+     "swoll",
+     "red"
+    ]
+   ]
+  },
+  "ar-tr-19": {
+   "keys": [
+    [
+     "promising",
+     "good",
+     "encouraging"
+    ],
+    [
+     "long way",
+     "much to do",
+     "far from",
+     "road"
+    ]
+   ]
+  },
+  "ar-tr-20": {
+   "keys": [
+    [
+     "not",
+     "n't",
+     "no "
+    ],
+    [
+     "late"
+    ],
+    [
+     "accept"
+    ]
+   ]
+  },
+  "ar-tr-21": {
+   "keys": [
+    [
+     "minister"
+    ],
+    [
+     "turkish"
+    ],
+    [
+     "counterpart"
+    ],
+    [
+     "ankara"
+    ],
+    [
+     "thursday"
+    ]
+   ]
+  },
+  "ar-tr-22": {
+   "keys": [
+    [
+     "120"
+    ],
+    [
+     "syrian"
+    ],
+    [
+     "student"
+    ],
+    [
+     "scholarship"
+    ]
+   ]
+  },
+  "ar-tr-23": {
+   "keys": [
+    [
+     "three",
+     "3 "
+    ],
+    [
+     "province"
+    ],
+    [
+     "storm"
+    ]
+   ]
+  },
+  "ar-tr-24": {
+   "keys": [
+    [
+     "she",
+     "her"
+    ],
+    [
+     "brother"
+    ],
+    [
+     "istanbul"
+    ]
+   ]
+  }
+ }
+}

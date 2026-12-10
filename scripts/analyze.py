@@ -27,8 +27,26 @@ def _fold(text: str) -> str:
     return text.translate(table).lower()
 
 
+import json as _json
+from pathlib import Path as _Path
+
+_KEYS_PATH = _Path(__file__).resolve().parents[1] / "data" / "challenge" / "step_keys.json"
+STEP_KEYS = _json.loads(_KEYS_PATH.read_text(encoding="utf-8"))["items"] if _KEYS_PATH.exists() else {}
+
+
 def leg1_error(item: dict, english: str, src_lang: str) -> tuple[bool, str]:
     """Is the fact already wrong in the pivot's English (step 1)?"""
+    folded = " " + _fold(english) + " "
+    groups = item.get("names_en") or []
+    if groups and not all(any(_fold(v) in folded for v in g) for g in groups):
+        return True, "name read as a word in the English"
+    spec = STEP_KEYS.get(item.get("id", ""))
+    if spec:
+        missing = [g[0] for g in spec.get("keys", []) if not any(_fold(v) in folded for v in g)]
+        wrong = [w for w in spec.get("not", []) if _fold(w) in folded]
+        if missing or wrong:
+            return True, "English lost: " + ", ".join(missing + [f"has '{w}'" for w in wrong])
+        return False, "English keeps the fact; step 2 made the error"
     gloss = item.get("en") or ""
     if gloss:
         want = extract_numbers(gloss)
