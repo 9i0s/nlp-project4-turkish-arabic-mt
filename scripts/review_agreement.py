@@ -18,21 +18,24 @@ from mt4.io_utils import read_json, read_jsonl, write_json
 from mt4.judge.agreement import cohen_kappa_ci, confusion, interpret, percent_agreement
 
 LABELS = ["direct", "pivot", "tie", "review"]
+ROUNDS = ROOT / "review" / "labelling_rounds.json"          # every labelling round, its timing and consistency
+READING = ROOT / "review" / "disagreement_reading.json"     # our reading of the clearest disagreements
 
 
 def main():
     cfg = load_config()
     ap = argparse.ArgumentParser()
     ap.add_argument("--judge", default=cfg["judge"]["model"])
-    ap.add_argument("--reviewer", default="a team member who reads both Turkish and Arabic",
+    ap.add_argument("--reviewer", default="a team member",
                     help="who labelled, as it should appear in results/CALIBRATION.md")
     args = ap.parse_args()
     key = read_json(ROOT / "review" / "calibration_key.json")
     system = key["system"]
-    aside_path = ROOT / "review" / "pass1_set_aside.json"
-    aside = read_json(aside_path) if aside_path.exists() else {}
-    discussed = aside.get("discussed_before_pass2", {})
-    out = {"judge": args.judge, "system": system, "reviewer": args.reviewer, "directions": {}}
+    rounds = read_json(ROUNDS) if ROUNDS.exists() else {}
+    discussed = rounds.get("discussed_before_pass2", {})
+    reading = ({(r["direction"], r["item_id"]): r for r in read_json(READING)["items"]} if READING.exists() else {})
+    out = {"judge": args.judge, "system": system, "reviewer": args.reviewer, "directions": {},
+           "rounds": rounds.get("rounds", []), "round_to_round": rounds.get("round_to_round", {})}
     for d in cfg["directions"]:
         dkey = f"{d['src']}-{d['tgt']}"
         sheet = ROOT / "review" / f"calibration_{dkey}.csv"
@@ -89,8 +92,21 @@ def main():
             kx = cohen_kappa_ci([human[i] for i in keep], [machine[i] for i in keep])
             out["directions"][dkey]["kappa_without_discussed"] = {
                 "n": len(keep), "excluded": sorted(seen & set(human_ids)), "value": kx[0], "lo": kx[1], "hi": kx[2]}
+        read = []
+        for dis in disagreements:
+            r = reading.get((dkey, dis["item_id"]))
+            if r:
+                dis["reading"] = {"better": r["better"], "clear_error": r["clear_error"], "note": r["note"]}
+                read.append(r)
+        if read:
+            out["directions"][dkey]["reading"] = {
+                "read": len(read), "judge": sum(r["better"] == "judge" for r in read),
+                "close": sum(r["better"] == "close" for r in read),
+                "reviewer": sum(r["better"] == "reviewer" for r in read),
+                "clear_errors_in_reviewer_pick": sum(bool(r["clear_error"]) for r in read)}
         print(f"{dkey}: n={len(human)} agreement {percent_agreement(human, machine):.0%} "
               f"kappa {k:.2f} [{lo:.2f}, {hi:.2f}] ({interpret(k)}); {len(disagreements)} disagreements to inspect")
+    out["label_check"] = label_check(cfg, out)
     write_json(results_dir() / "judge" / "calibration.json", out)
     write_markdown(cfg, out)
 
@@ -118,24 +134,89 @@ def other_judges(dkey, human_by_id):
     return out
 
 
+def k2(x):
+    """Two decimals, with no minus sign on a value that rounds to zero."""
+    return f"{(x if abs(x) >= 0.005 else 0.0):.2f}"
+
+
+def arrow_of(cfg):
+    return lambda k: " → ".join(cfg["languages"][x]["name"] for x in k.split("-"))
+
+
+def label_check(cfg, out):
+    """Can these labels calibrate the judge? Consistency across rounds plus our reading of the disagreements."""
+    dirs = out["directions"]
+    reads = [v["reading"] for v in dirs.values() if v.get("reading")]
+    rr = [x["kappa"] for v in out.get("round_to_round", {}).values() for x in v.values()]
+    if not dirs or not reads:
+        return {}
+    tot = {f: sum(r[f] for r in reads) for f in ("read", "judge", "close", "reviewer", "clear_errors_in_reviewer_pick")}
+    flagged = [(k, d) for k, v in dirs.items() for d in v["disagreements"] if d.get("reading")]
+    example = next(({"item_id": d["item_id"], "direction": k, "note": d["reading"]["note"]} for k, d in flagged
+                    if d["reading"]["clear_error"]), None)
+    judge_debatable = [{"item_id": d["item_id"], "direction": k, "note": d["reading"]["note"]} for k, d in flagged
+                       if d["reading"]["better"] == "reviewer"]
+    unreliable = bool(rr) and max(rr) < 0.2 and tot["judge"] >= 0.6 * tot["read"]
+    return {"reading": tot, "round_to_round_max_kappa": max(rr) if rr else None, "labels_unreliable": unreliable,
+            "example": example, "judge_debatable": judge_debatable}
+
+
+def read_first(cfg, out):
+    """The verdict on the labels themselves, before anyone reads the kappa as a verdict on the judge."""
+    arrow = arrow_of(cfg)
+    dirs, chk = out["directions"], out.get("label_check") or {}
+    lines = ["## Read this before the kappa", "",
+             "Against this reviewer the judge reaches " + "; ".join(
+                 f"{arrow(k)} κ = {k2(v['kappa']['value'])}" for k, v in dirs.items()) + ". Two checks say whether that "
+             "measures the judge or the labels.", ""]
+    if out.get("rounds"):
+        lines += ["**1. Are the labels consistent with themselves?** The same reviewer labelled the same items in "
+                  f"{len(out['rounds'])} rounds, with A and B in the same places each time:", "",
+                  "| Round | Time | Median seconds per item | κ vs judge |", "|---|---|---|---|"]
+        for r in out["rounds"]:
+            med = r.get("median_seconds")
+            lines.append(f"| {r['round']}{' (reported here)' if r.get('reported') else ''} | about {r['minutes_total']} min "
+                         f"for {sum(r['labels'].values())} items | "
+                         + (", ".join(f"{arrow(k)} {x:.1f}" for k, x in med.items()) if med else "not recorded") + " | "
+                         + ", ".join(f"{arrow(k)} {k2(x)}" for k, x in r["kappa_vs_judge"].items()) + " |")
+        cells = [f"{arrow(k)} rounds {p}: {x['same_choice']:.0%} same choice, κ {k2(x['kappa'])}"
+                 for k, v in out.get("round_to_round", {}).items() for p, x in v.items()]
+        if cells:
+            lines += ["", "Between rounds: " + "; ".join(cells) + ". Someone who reads each item mostly repeats their "
+                      "own choices; agreement at chance level means the choices were not made from the text.", ""]
+    if chk.get("reading"):
+        t = chk["reading"]
+        lines += [f"**2. Who is right where they disagree?** We read all {t['read']} disagreements in which the judge "
+                  "gave the same answer in every round and both sides picked a translation (`review/disagreement_reading.json`, "
+                  f"and the tables below). The judge's pick is the better translation in {t['judge']}, the two are close "
+                  f"in {t['close']}, and the reviewer's pick holds up in {t['reviewer']}. In {t['clear_errors_in_reviewer_pick']} "
+                  "the reviewer's pick has an obvious meaning error"
+                  + (f", for example `{chk['example']['item_id']}`: {chk['example']['note'].rstrip('.')}" if chk.get("example") else "")
+                  + ".", ""]
+    if chk.get("labels_unreliable"):
+        deb = chk.get("judge_debatable") or []
+        lines += ["**Conclusion.** These labels cannot calibrate the judge: the low κ reflects the labels, not the judge. "
+                  "The κ alone would have said the judge is no better than chance; reading the disagreements shows the "
+                  "opposite"
+                  + (", and it also found where the judge is debatable (" + ", ".join(f"`{d['item_id']}`" for d in deb)
+                     + ", in the table below)" if deb else "")
+                  + ". A κ we can trust still needs a reviewer who reads both languages well and reads every item; "
+                  "until then the judge's reliability rests on the checks at the end of this file.", ""]
+    return lines
+
+
 def write_markdown(cfg, out):
-    lines = ["# Calibration: the judge against the bilingual reviewer", "",
+    lines = ["# Calibration: the judge against a human reviewer", "",
              f"Judge `{out['judge']}`, baseline `{out['system']}`, direct vs pivot on the held-out calibration items "
              "(50 frozen items per direction, listed in `data/frozen/MANIFEST.json`). The reviewer labels them blind, "
              "without the judge's answers, on the review desk or in `review/calibration_*.csv`.", ""]
-    aside_path = ROOT / "review" / "pass1_set_aside.json"
-    aside = read_json(aside_path) if aside_path.exists() else {}
     if out["directions"]:
         from_desk = any(v.get("seconds") for v in out["directions"].values())
-        lines += [f"**Reviewer:** {out.get('reviewer', 'a bilingual team member')}. "
-                  + ("Labels from the careful pass on the blind review desk (one item at a time, source first, "
-                     "candidates A and B in the sealed random order of `review/calibration_key.json`), exported with "
-                     "`scripts/desk_labels_to_csv.py`." if from_desk else "Labels from `review/`."), ""]
-        if aside.get("note"):
-            p1 = aside.get("pass1", {}).get("kappa", {})
-            arrow = lambda k: " → ".join(cfg["languages"][x]["name"] for x in k.split("-"))  # noqa: E731
-            lines += ["**Set aside:** " + aside["note"] + (" Its κ: " + "; ".join(
-                f"{arrow(k)} {x:.2f}" for k, x in p1.items()) + "." if p1 else ""), ""]
+        lines += [f"**Reviewer:** {out.get('reviewer', 'a team member')}. "
+                  + ("Labels from the blind review desk (one item at a time, candidates A and B in the sealed random "
+                     "order of `review/calibration_key.json`), exported with `scripts/desk_labels_to_csv.py`."
+                     if from_desk else "Labels from `review/`."), ""]
+        lines += read_first(cfg, out)
     missing = [d for d in cfg["directions"] if f"{d['src']}-{d['tgt']}" not in out["directions"]]
     if missing:
         names = ("both directions" if len(missing) == len(cfg["directions"]) else
@@ -143,6 +224,8 @@ def write_markdown(cfg, out):
         lines += [f"**Status: pending for {names}.** There are no usable labels from a bilingual reviewer yet, so "
                   "this file reports no reviewer kappa there. We use labels only from a reviewer who reads both "
                   "languages well and has read each item.", ""]
+    better = {"judge": "Judge's pick better", "close": "Close", "reviewer": "Reviewer's pick better"}
+    key = read_json(ROOT / "review" / "calibration_key.json")["items"]
     for dkey, v in out["directions"].items():
         s, t = dkey.split("-")
         k = v["kappa"]
@@ -151,21 +234,30 @@ def write_markdown(cfg, out):
                   f"[{k['lo']:.2f}, {k['hi']:.2f}] ({k['reading']}).", ""]
         if v.get("seconds"):
             sec = v["seconds"]
-            lines += [f"Time: median {sec['median']:.0f} s per item; {sec['under_8']} of {sec['n']} items under 8 s.", ""]
+            lines += [f"Time: median {sec['median']:.1f} s per item; {sec['under_8']} of {sec['n']} items under 8 s.", ""]
         if v.get("kappa_without_discussed"):
             kx = v["kappa_without_discussed"]
-            lines += [f"Without the {len(kx['excluded'])} items whose earlier labels we discussed in chat before this "
-                      f"pass ({', '.join('`' + i + '`' for i in kx['excluded'])}): n = {kx['n']}, κ = {kx['value']:.2f} "
+            lines += [f"Without the {len(kx['excluded'])} items whose earlier labels we discussed in chat before rounds "
+                      f"2 and 3 ({', '.join('`' + i + '`' for i in kx['excluded'])}): n = {kx['n']}, κ = {kx['value']:.2f} "
                       f"[{kx['lo']:.2f}, {kx['hi']:.2f}].", ""]
         if v.get("others"):
             lines += ["| Judge | n | Cohen's κ vs reviewer [95% CI] |", "|---|---|---|"]
             for name, o in v["others"].items():
                 lines.append(f"| {name} | {o['n']} | {o['kappa']['value']:.2f} [{o['kappa']['lo']:.2f}, {o['kappa']['hi']:.2f}] |")
             lines.append("")
-        lines += ["Disagreements (read before trusting the judge's win rates):", "",
-                  "| Item | Reviewer | Judge | Judge's reasoning (round 1) | Reviewer's note |", "|---|---|---|---|---|"]
+        lines += ["Disagreements (read before trusting the judge's win rates). Our reading covers every one where both "
+                  "sides picked a translation; in the others one side said tie or review. Its letters are the desk's A "
+                  "and B, with the route of each in brackets; the letters in the judge's reasoning follow its own "
+                  "round-1 order, which may differ.", "",
+                  "| Item | Reviewer | Judge | Our reading | Judge's reasoning (round 1) | Reviewer's note |",
+                  "|---|---|---|---|---|---|"]
         for d in v["disagreements"]:
-            lines.append(f"| {d['item_id']} | {d['human']} | {d['judge']} | {d['judge_rationale']} | {d.get('notes', '')} |")
+            rd = d.get("reading")
+            ab = key[f"{dkey}|{d['item_id']}"]
+            ours = (better[rd["better"]] + (" (obvious error in the reviewer's pick)" if rd["clear_error"] else "")
+                    + f" [A = {ab['A']}, B = {ab['B']}]: " + rd["note"]) if rd else "—"
+            lines.append(f"| {d['item_id']} | {d['human']} | {d['judge']} | {ours} | {d['judge_rationale']} | "
+                         f"{d.get('notes', '')} |")
         lines.append("")
     lines += interim_evidence(cfg, pending=bool(missing))
     (results_dir() / "CALIBRATION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

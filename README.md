@@ -3,7 +3,7 @@
 **NLP (COE025), İstinye Üniversitesi — final project.** A rare direction with two non-English endpoints,
 translated directly and through English on the same frozen held-out messages, with the baseline methods
 from the announcement "Project 4: baselines and bonus points" (9 Dec 2026), BLEU as the floor, a
-three-round LLM judge calibrated with Cohen's κ, and the bonus points.
+three-round LLM judge checked against a human reviewer with Cohen's κ and case by case, and the bonus points.
 
 ```
 Turkish (Türkiye)  →  Modern Standard Arabic          main task
@@ -15,7 +15,7 @@ Arabic (MSA)       →  Turkish (Türkiye)               bonus: the reverse dire
 | [docs/ANNOUNCEMENT_CHECKLIST.md](docs/ANNOUNCEMENT_CHECKLIST.md) | every line of the announcement and where this repository meets it |
 | [results/REPORT.md](results/REPORT.md) | all results: BLEU, chrF++, COMET, error analysis, judge, council, Jev |
 | [results/RUN_RECORDS.md](results/RUN_RECORDS.md) | record table of every run: settings, seed, date, model revision, output hashes |
-| [results/CALIBRATION.md](results/CALIBRATION.md) | the judge against the bilingual reviewer, κ per direction, every disagreement |
+| [results/CALIBRATION.md](results/CALIBRATION.md) | the judge against a human reviewer: κ per direction, how reliable the labels are, every disagreement with our reading |
 | [results/JUDGE_VS_METRIC.md](results/JUDGE_VS_METRIC.md) | where the judge and BLEU / chrF++ disagree |
 | [results/EXAMPLES.md](results/EXAMPLES.md) | where the routes disagree, with the pivot's English |
 | [results/GRAPH.md](results/GRAPH.md), [results/SUBTITLES.md](results/SUBTITLES.md) | bonus experiments |
@@ -42,7 +42,7 @@ going through English is the standard baseline. Domain: news and public-service 
 | Test set | frozen before any output: [data/frozen/MANIFEST.json](data/frozen/MANIFEST.json) (SHA-256 per test set, the calibration and judge subsets); every run verifies it |
 | Metric | corpus BLEU on the same items for both routes (sacrebleu, paired document-level bootstrap) |
 | Judge | Claude Haiku 5.5, three rounds; A/B mapping written down and sealed (SHA-256) before the first judgment, unblinded after the last |
-| Calibration | a bilingual reviewer labels 50 frozen items per direction without the judge's answers; Cohen's κ per direction |
+| Calibration | a reviewer labels 50 frozen items per direction blind, without the judge's answers; Cohen's κ per direction, then every disagreement read |
 
 ## Results (1,897 frozen NTREX-128 sentences per direction)
 
@@ -72,11 +72,16 @@ going through English is the standard baseline. Domain: news and public-service 
   round 3 the judge found the NTREX reference contradicting the source on 40% of items (both were translated
   from English). Judge and chrF++ pick the same winner on 65% and 64% of the items both decide (κ 0.25 and
   0.24): [results/JUDGE_VS_METRIC.md](results/JUDGE_VS_METRIC.md).
-* **Calibration** against the bilingual reviewer (κ per direction, every disagreement): **pending**, no
-  usable labels from a reviewer who reads both languages yet ([results/CALIBRATION.md](results/CALIBRATION.md)).
-  Meanwhile a check that needs no person: on the 12 challenge probes where our rule-based fact check separates
-  the two judged translations, the judge picks the one that keeps the fact 10 times and sends 1 to review; in the
-  one it "gets wrong", the check missed a currency change from lira to dollars.
+* **Calibration** against a human reviewer ([results/CALIBRATION.md](results/CALIBRATION.md)): κ = 0.01 for
+  Turkish → Arabic and 0.07 for Arabic → Turkish, chance level, but read before trusting it. The same reviewer's
+  three rounds on the same items agree with each other only at chance level (median 3.3 and 6.2 s per item in the
+  reported round), and in the 28 disagreements where both sides picked a translation the judge's pick is the
+  better one in 22 (close in 5, the reviewer's in 1); in 14 the reviewer's pick has an obvious meaning error, such
+  as "home team" rendered as "the domestic employee". So this κ measures the labels, not the judge: calibration
+  against a reviewer who reads both languages well is still open. A check that needs no person points the same
+  way: on the 12 challenge probes where our rule-based fact check separates the two judged translations, the judge
+  picks the one that keeps the fact 10 times and sends 1 to review; in the one it "gets wrong", the check missed a
+  currency change from lira to dollars.
 
 ## Bonus points
 
@@ -119,7 +124,7 @@ python scripts/judge.py --dry-run            # the judge plumbing with an offlin
 ## Team actions
 
 * Fill the Project 4 tab of the professor's sheet ([row to paste](docs/TEST_DESIGN.md#sheet-row)); the pair counts in both orders.
-* The bilingual reviewer labels the 50 + 50 calibration items on the review desk (or in `review/calibration_*.csv`).
+* A reviewer who reads both languages well labels the 50 + 50 calibration items on the review desk (or in `review/calibration_*.csv`), reading every item; the current labels could not calibrate the judge ([results/CALIBRATION.md](results/CALIBRATION.md)).
 * Check the challenge-set and subtitle references (drafted with Claude) and the team names on the slides.
 * Optional: exchange the cross-group test with another group.
 

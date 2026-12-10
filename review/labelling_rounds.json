@@ -1,0 +1,24 @@
+{
+  "note": "All labels come from one team member on the blind review desk on 10 Dec 2026, in three rounds over the same 50 frozen items per direction, with A and B in the same sealed order each time. Round 3 (labels_*.csv) is the one reported; rounds 1 and 2 are listed so that nothing is left out. The desk ignores a choice in an item's first 3 seconds from round 2 on and records seconds per item from round 2 on.",
+  "rounds": [
+    {"round": 1, "utc": "10:33-10:42", "labels": {"tur_Latn-arb_Arab": 50, "arb_Arab-tur_Latn": 50},
+     "minutes_total": 4, "kappa_vs_judge": {"tur_Latn-arb_Arab": 0.05, "arb_Arab-tur_Latn": 0.00}},
+    {"round": 2, "utc": "10:57-11:04", "labels": {"tur_Latn-arb_Arab": 49, "arb_Arab-tur_Latn": 50},
+     "minutes_total": 6, "median_seconds": {"tur_Latn-arb_Arab": 3.3, "arb_Arab-tur_Latn": 3.2},
+     "kappa_vs_judge": {"tur_Latn-arb_Arab": -0.09, "arb_Arab-tur_Latn": -0.13}},
+    {"round": 3, "utc": "11:28-11:40", "labels": {"tur_Latn-arb_Arab": 50, "arb_Arab-tur_Latn": 50},
+     "minutes_total": 11, "median_seconds": {"tur_Latn-arb_Arab": 3.3, "arb_Arab-tur_Latn": 6.2},
+     "kappa_vs_judge": {"tur_Latn-arb_Arab": 0.01, "arb_Arab-tur_Latn": 0.07}, "reported": true}
+  ],
+  "round_to_round": {
+    "tur_Latn-arb_Arab": {"1 vs 3": {"n": 50, "same_choice": 0.38, "kappa": 0.04},
+                          "2 vs 3": {"n": 49, "same_choice": 0.37, "kappa": -0.06}},
+    "arb_Arab-tur_Latn": {"1 vs 3": {"n": 50, "same_choice": 0.42, "kappa": -0.01},
+                          "2 vs 3": {"n": 50, "same_choice": 0.42, "kappa": -0.00}}
+  },
+  "discussed_before_pass2": {
+    "note": "While checking round 1 we discussed some of its disagreements in chat, which showed which candidate had a clear error. Kappa is also reported without these items.",
+    "tur_Latn-arb_Arab": ["ntrex-1742", "ntrex-0707", "ntrex-0763", "ntrex-0332", "ntrex-0655", "ntrex-1963"],
+    "arb_Arab-tur_Latn": ["ntrex-0911", "ntrex-0961", "ntrex-1311", "ntrex-0625", "ntrex-0981"]
+  }
+}

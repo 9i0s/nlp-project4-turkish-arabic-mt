@@ -242,7 +242,14 @@ On challenge items that cannot be decided without context, a good judge answers 
 | jev | NLLB-200 distilled 600M | Arabic → Turkish | 72% [49%, 88%] of 18 | 77% [50%, 92%] of 13 |
 | jev | NLLB-200 distilled 600M | Turkish → Arabic | 70% [49%, 84%] of 23 | 62% [36%, 82%] of 13 |
 
-**Calibration against the bilingual reviewer: pending.** There are no usable labels from a reviewer who reads both languages yet. The 50 frozen calibration items per direction are on the blind review desk (or `review/calibration_*.csv`); `python scripts/review_agreement.py` then reports Cohen's κ against the judge and lists every disagreement in `results/CALIBRATION.md`.
+**Calibration against a human reviewer** (held-out items, blind labels; details and every disagreement in `results/CALIBRATION.md`):
+
+| Direction | n | Agreement | Cohen's κ [95% CI] | Median seconds per item |
+|---|---|---|---|---|
+| Turkish → Arabic | 50 | 32% | 0.01 [-0.15, 0.18] | 3.3 |
+| Arabic → Turkish | 50 | 38% | 0.07 [-0.10, 0.24] | 6.2 |
+
+Read before trusting it. The same reviewer's 3 rounds on the same items agree with each other only at chance level (κ between rounds at most 0.04). In the 28 disagreements where both sides picked a translation, the judge's pick is the better one in 22, the two are close in 5 and the reviewer's pick holds up in 1; in 14 the reviewer's pick has an obvious meaning error (such as 'home team' rendered as 'the domestic employee'). So this κ measures the labels, not the judge, and calibration against a reviewer who reads both languages well is still open.
 
 **Judge against rule-based fact checks** (needs no person): on the 12 challenge probes where exactly one of the two judged translations keeps the checked fact, the judge picks it 10 times, sends 1 to review and disagrees 1 time(s). We read every item where they differ; our notes are in `results/CALIBRATION.md`.
 

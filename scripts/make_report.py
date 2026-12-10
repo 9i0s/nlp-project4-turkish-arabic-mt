@@ -365,13 +365,27 @@ def section_judge(cfg, lines):
         lines.append("")
     cal = load("judge/calibration.json")
     if cal and cal.get("directions"):
-        lines += ["**Calibration against the bilingual reviewer** (held-out items, blind labels):", "",
-                  "| Direction | n | Agreement | Cohen's κ [95% CI] | Reading |", "|---|---|---|---|---|"]
+        lines += ["**Calibration against a human reviewer** (held-out items, blind labels; details and every "
+                  "disagreement in `results/CALIBRATION.md`):", "",
+                  "| Direction | n | Agreement | Cohen's κ [95% CI] | Median seconds per item |", "|---|---|---|---|---|"]
         for dkey, v in cal["directions"].items():
             k = v["kappa"]
+            sec = (v.get("seconds") or {}).get("median")
             lines.append(f"| {arrow(cfg, dkey)} | {v['n']} | {v['percent_agreement']:.0%} | {k['value']:.2f} "
-                         f"[{k['lo']:.2f}, {k['hi']:.2f}] | {k['reading']} |")
+                         f"[{k['lo']:.2f}, {k['hi']:.2f}] | {f'{sec:.1f}' if sec is not None else '—'} |")
         lines.append("")
+        chk = cal.get("label_check") or {}
+        if chk.get("reading"):
+            t = chk["reading"]
+            lines += [f"Read before trusting it. The same reviewer's {len(cal.get('rounds') or [])} rounds on the same "
+                      f"items agree with each other only at chance level (κ between rounds at most "
+                      f"{chk['round_to_round_max_kappa']:.2f}). In the {t['read']} disagreements where both sides picked a "
+                      f"translation, the judge's pick is the better one in {t['judge']}, the two are close in {t['close']} "
+                      f"and the reviewer's pick holds up in {t['reviewer']}; in {t['clear_errors_in_reviewer_pick']} the "
+                      "reviewer's pick has an obvious meaning error (such as 'home team' rendered as 'the domestic "
+                      "employee'). "
+                      + ("So this κ measures the labels, not the judge, and calibration against a reviewer who reads "
+                         "both languages well is still open." if chk.get("labels_unreliable") else ""), ""]
     else:
         lines += ["**Calibration against the bilingual reviewer: pending.** There are no usable labels from a "
                   "reviewer who reads both languages yet. The 50 frozen calibration items per direction are on the "
