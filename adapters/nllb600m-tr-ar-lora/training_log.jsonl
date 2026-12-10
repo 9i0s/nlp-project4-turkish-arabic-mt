@@ -1,0 +1,15 @@
+{"step": 0, "dev_chrf": {"tur_Latn-arb_Arab": 33.49, "arb_Arab-tur_Latn": 38.91}, "note": "frozen NLLB baseline, no adapter", "elapsed_min": 4.1}
+{"step": 150, "pairs_seen": 2400, "loss": 2.2239, "dev_chrf": {"tur_Latn-arb_Arab": 33.4, "arb_Arab-tur_Latn": 39.53}, "best": true, "elapsed_min": 26.3}
+{"step": 300, "pairs_seen": 4800, "loss": 2.2155, "dev_chrf": {"tur_Latn-arb_Arab": 33.95, "arb_Arab-tur_Latn": 39.37}, "best": true, "elapsed_min": 49.5}
+{"step": 450, "pairs_seen": 7200, "loss": 2.1271, "dev_chrf": {"tur_Latn-arb_Arab": 34.71, "arb_Arab-tur_Latn": 39.97}, "best": true, "elapsed_min": 71.6}
+{"step": 600, "pairs_seen": 9600, "loss": 2.2196, "dev_chrf": {"tur_Latn-arb_Arab": 34.35, "arb_Arab-tur_Latn": 40.06}, "best": false, "elapsed_min": 93.6}
+{"step": 750, "pairs_seen": 12000, "loss": 2.2143, "dev_chrf": {"tur_Latn-arb_Arab": 33.9, "arb_Arab-tur_Latn": 39.73}, "best": false, "elapsed_min": 116.8}
+{"step": 900, "pairs_seen": 14400, "loss": 2.26, "dev_chrf": {"tur_Latn-arb_Arab": 34.45, "arb_Arab-tur_Latn": 40.35}, "best": true, "elapsed_min": 139.0}
+{"step": 1050, "pairs_seen": 16800, "loss": 2.1403, "dev_chrf": {"tur_Latn-arb_Arab": 34.17, "arb_Arab-tur_Latn": 40.22}, "best": false, "elapsed_min": 160.6}
+{"step": 1200, "pairs_seen": 19200, "loss": 2.1678, "dev_chrf": {"tur_Latn-arb_Arab": 34.0, "arb_Arab-tur_Latn": 40.12}, "best": false, "elapsed_min": 180.9}
+{"step": 1350, "pairs_seen": 21600, "loss": 2.199, "dev_chrf": {"tur_Latn-arb_Arab": 34.14, "arb_Arab-tur_Latn": 39.74}, "best": false, "elapsed_min": 201.6}
+{"step": 1500, "pairs_seen": 24000, "loss": 2.1395, "dev_chrf": {"tur_Latn-arb_Arab": 34.54, "arb_Arab-tur_Latn": 40.37}, "best": true, "elapsed_min": 221.5}
+{"step": 1650, "pairs_seen": 26400, "loss": 2.1501, "dev_chrf": {"tur_Latn-arb_Arab": 34.47, "arb_Arab-tur_Latn": 40.14}, "best": false, "elapsed_min": 242.8}
+{"step": 1800, "pairs_seen": 28800, "loss": 2.2045, "dev_chrf": {"tur_Latn-arb_Arab": 34.98, "arb_Arab-tur_Latn": 40.1}, "best": true, "elapsed_min": 263.7}
+{"step": 1950, "pairs_seen": 31200, "loss": 2.1821, "dev_chrf": {"tur_Latn-arb_Arab": 34.49, "arb_Arab-tur_Latn": 40.63}, "best": true, "elapsed_min": 283.8}
+{"step": 2005, "pairs_seen": 32080, "loss": 2.193, "dev_chrf": {"tur_Latn-arb_Arab": 34.3, "arb_Arab-tur_Latn": 40.44}, "final": true, "elapsed_min": 293.9}
