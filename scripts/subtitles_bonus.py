@@ -27,6 +27,7 @@ from sacrebleu.metrics import CHRF
 from mt4.analysis import contains
 from mt4.config import ROOT, load_config, results_dir
 from mt4.io_utils import append_jsonl, read_jsonl, write_json
+from mt4.translate import utc_now
 
 DATA = ROOT / "data" / "subtitles" / "tr-ar.jsonl"
 OUT = results_dir() / "bonus"
@@ -106,6 +107,7 @@ def main():
     from mt4.translate import ClaudeTranslator, make_translator
 
     nllb = make_translator(cfg, "nllb600m")
+    started = utc_now()
     results = {s["id"]: {"scene": s, "outputs": {}} for s in scenes}
 
     flat = [c for s in scenes for c in s["cues"]]
@@ -131,11 +133,15 @@ def main():
         results[s["id"]]["nbest"] = cands
 
     cache = {(r["strategy"], r["id"]): r["cues"] for r in read_jsonl(CACHE)} if CACHE.exists() else {}
+    calls = {"new": 0, "cached": 0}
     have_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
     llm = ClaudeTranslator(cfg["judge"]["model"]) if have_key else None
     for s in scenes:
         for strategy, rule in (("llm_plain", False), ("llm_reveal", True)):
-            if (strategy, s["id"]) not in cache and have_key:
+            if (strategy, s["id"]) in cache:
+                calls["cached"] += 1
+            elif have_key:
+                calls["new"] += 1
                 cache[(strategy, s["id"])] = claude_cues(llm, s, rule, cfg["judge"]["model"])
                 append_jsonl(CACHE, {"strategy": strategy, "id": s["id"], "cues": cache[(strategy, s["id"])]})
             if (strategy, s["id"]) in cache:
@@ -158,7 +164,12 @@ def main():
         for (s, c), x in zip(rows, scores):
             results[s["id"]].setdefault("scores", {})[st] = x
     OUT.mkdir(parents=True, exist_ok=True)
-    write_json(OUT / "subtitles.json", {"summary": summary, "scenes": results})
+    run = {"started_utc": started, "finished_utc": utc_now(), "seed": cfg["project"]["seed"],
+           "git_commit": os.environ.get("GITHUB_SHA"), "github_run": os.environ.get("GITHUB_RUN_ID"),
+           "scenes": len(scenes), "reveal_aware_beams": 4,
+           "llm": {"model": cfg["judge"]["model"], "claude_calls_new": calls["new"], "claude_calls_cached": calls["cached"]},
+           "nllb": nllb.describe()}
+    write_json(OUT / "subtitles.json", {"summary": summary, "scenes": results, "run": run})
 
     labels = {"cue_by_cue": "NLLB, line by line", "sentence": "NLLB, whole sentence cut by length",
               "reveal_aware": "NLLB, reveal-aware (latest reveal among 4 beams, cut before it)",

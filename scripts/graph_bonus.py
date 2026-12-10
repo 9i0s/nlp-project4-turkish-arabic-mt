@@ -28,8 +28,9 @@ from sacrebleu.metrics import BLEU, CHRF
 
 from mt4.analysis import check_item, contains, numbers_preserved
 from mt4.config import Direction, load_config, results_dir, translation_path
-from mt4.data import load_testset, verify_frozen
+from mt4.data import load_testset, manifest_digest, verify_frozen
 from mt4.io_utils import append_jsonl, read_json, read_jsonl, write_json, write_lines
+from mt4.translate import utc_now
 
 OUT = results_dir() / "bonus"
 GRAPH_SCHEMA = {
@@ -191,14 +192,20 @@ def main():
     cache_path = OUT / "graph_cache.jsonl"
     cache = {(r["kind"], r["key"]): r["value"] for r in read_jsonl(cache_path)} if cache_path.exists() else {}
 
+    calls = {"new": 0, "cached": 0}
+
     def cached(kind, key, fn):
         if (kind, key) not in cache:
             cache[(kind, key)] = fn()
+            calls["new"] += 1
             append_jsonl(cache_path, {"kind": kind, "key": key, "value": cache[(kind, key)]})
+        else:
+            calls["cached"] += 1
         return cache[(kind, key)]
 
     chrf, bleu = CHRF(word_order=2), BLEU()
     report = {"directions": {}}
+    started = utc_now()
     examples = []
     for d in cfg["directions"]:
         direction = Direction(d["src"], d["tgt"])
@@ -277,6 +284,15 @@ def main():
         report["directions"][direction.key] = entry
         print(direction.key, json.dumps({t: {k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk != 'by_category'})
                                              for k, v in e.items()} for t, e in entry.items()}, ensure_ascii=False)[:1500])
+    report["run"] = {
+        "started_utc": started, "finished_utc": utc_now(), "seed": cfg["project"]["seed"],
+        "git_commit": os.environ.get("GITHUB_SHA"), "github_run": os.environ.get("GITHUB_RUN_ID"),
+        "frozen_manifest_sha256": manifest_digest(cfg),
+        "graph_extractor_and_llm_translator": {"model": cfg["judge"]["model"], "temperature": "API default",
+                                               "claude_calls_new": calls["new"], "claude_calls_cached": calls["cached"]},
+        "nllb": nllb.describe(),
+        "items": {dk: {t: e[t]["n"] for t in e} for dk, e in report["directions"].items()},
+    }
     write_json(OUT / "graph.json", report | {"examples": examples})
 
     write_md(cfg, report, examples)

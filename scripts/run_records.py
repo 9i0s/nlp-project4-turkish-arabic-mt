@@ -74,13 +74,36 @@ def main():
     runs = sorted((R / "judge" / "runs").glob("*.json")) if (R / "judge" / "runs").exists() else []
     if runs:
         lines += ["## Judge runs", "",
-                  "| Date (UTC) | Judge | Rounds | Items | A/B mapping sealed (SHA-256) | Unblinded after | Calls | Tokens |",
-                  "|---|---|---|---|---|---|---|---|"]
+                  "The A/B mapping is written and hashed before the first judgment and read again only after the last "
+                  "(`unblinded`). A pair whose two outputs are identical counts as a tie without a call.", "",
+                  "| Date (UTC) | Judge | Comparisons | Rounds | Items | A/B mapping sealed (SHA-256) | Unblinded after | Calls | Tokens |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for p in runs:
             j = read_json(p)
-            lines.append(f"| {j.get('started_utc')} → {j.get('finished_utc')} | {j.get('judge')} | {j.get('rounds')} | "
+            lines.append(f"| {j.get('started_utc')} → {j.get('finished_utc')} | {j.get('judge')} | "
+                         f"{', '.join(j.get('comparisons') or []) or '–'} | {j.get('rounds')} | "
                          f"{j.get('items')} | `{(j.get('mapping_sha256') or '')[:16]}…` | {j.get('unblinded_utc')} | "
                          f"{j.get('calls')} | {j.get('tokens')} |")
+        lines.append("")
+
+    bonus = []
+    for name, path in (("Facts as a graph", R / "bonus" / "graph.json"), ("Subtitles", R / "bonus" / "subtitles.json")):
+        if path.exists():
+            run = read_json(path).get("run")
+            if run:
+                bonus.append((name, run))
+    if bonus:
+        lines += ["## Bonus runs", "",
+                  "| Date (UTC) | Experiment | NLLB @ revision | Decoding | Seed | LLM | Claude calls (new / cached) |",
+                  "|---|---|---|---|---|---|---|"]
+        for name, run in bonus:
+            n = run.get("nllb", {})
+            gk = n.get("generate_kwargs", {})
+            dec = ", ".join(f"{k}={v}" for k, v in gk.items() if k != "forced_bos_token_id")
+            llm = run.get("graph_extractor_and_llm_translator") or run.get("llm") or {}
+            lines.append(f"| {run.get('started_utc')} → {run.get('finished_utc')} | {name} | "
+                         f"{n.get('hf_name')} @ {(n.get('revision_commit') or '')[:10]} | {dec} | {run.get('seed')} | "
+                         f"{llm.get('model')} | {llm.get('claude_calls_new')} / {llm.get('claude_calls_cached')} |")
         lines.append("")
 
     for rec in sorted(ROOT.glob("adapters/*/training_record.json")):
