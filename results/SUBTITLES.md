@@ -1,6 +1,6 @@
 # Subtitles without spoiling the reveal (bonus)
 
-22 original Turkish scenes, reveal in the last cue; Arabic references keep it last (drafted by Claude; for bilingual review). Spoiled = a reveal form appears before the last cue.
+22 original Turkish scenes, reveal in the last cue; Arabic references keep it last (drafted by Claude; for bilingual review). Spoiled = a reveal form appears before the last cue. Because the references were drafted with Claude, chrF++ favours the two Claude strategies; compare the NLLB strategies with each other, and all strategies on the spoiler counts.
 
 | Strategy | Scenes | Spoiled | Reveal kept for the last cue | Reveal lost | chrF++ | Scenes with a cue > 42 chars |
 |---|---|---|---|---|---|---|

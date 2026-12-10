@@ -12,9 +12,13 @@ on:
       sample:
         description: "Frozen judge items per direction (the 50 calibration items come first)"
         default: "60"
+      from_run:
+        description: "Recovery: collect the members' results from this earlier council run (its run id) instead of judging again"
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: council
@@ -27,6 +31,7 @@ env:
 
 jobs:
   plan:
+    if: ${{ inputs.from_run == '' }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
@@ -54,6 +59,7 @@ jobs:
 
   member:
     needs: plan
+    if: ${{ inputs.from_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -120,9 +126,18 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.from_run == '' }}
         with:
           pattern: council-*
           path: artifacts
+      - name: Download the members' results from the earlier run
+        if: ${{ inputs.from_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: council-*
+          path: artifacts
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Merge the members' results (one artifact per member and direction)
         run: |
           python - <<'EOF'
@@ -149,5 +164,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results
           git commit -m "Council of judges (different vendors)" || echo "nothing to commit"
-          git pull --rebase --autostash
-          git push
+          bash .github/scripts/push_results.sh

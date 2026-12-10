@@ -193,6 +193,10 @@ def section_scores(cfg, metrics, lines):
                         cells = " | ".join(fmt_ci(v[m]) if m in v else "–" for m in names)
                         lines.append(f"| {sys_label(cfg, s)} | {arrow(cfg, dkey)} | {ROUTE_LABEL[route]} | {e['n']}"
                                      f"{' (partial)' if e['partial'] else ''} | {cells} |")
+        if testset == "challenge":
+            lines += ["", "The challenge references were drafted with Claude's help and await bilingual review, so "
+                      "reference-based scores on this set favour Claude-written outputs; for Claude rows use the "
+                      "per-item fact checks in section 3 instead."]
         lines.append("")
     lines += ["### Paired tests: direct minus pivot", "",
               "Positive Δ means the direct route scores higher. Same bootstrap resamples for both routes; "
@@ -211,7 +215,8 @@ def section_scores(cfg, metrics, lines):
     vs = metrics.get("_vs_baseline", {})
     if vs:
         lines += ["### Bonus model against the baseline (same items)", "",
-                  "Δ = bonus model's direct route minus the baseline route; paired document-level bootstrap.", "",
+                  "Δ = bonus model's direct route minus the baseline route; paired document-level bootstrap. "
+                  "On the challenge set, Claude rows are inflated by references drafted with Claude's help.", "",
                   "| Model | Test set | Direction | Compared with | Δ BLEU [95% CI] | p | Δ chrF++ [95% CI] | p |",
                   "|---|---|---|---|---|---|---|---|"]
         for s, by_ts in vs.items():

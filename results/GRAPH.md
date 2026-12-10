@@ -2,25 +2,36 @@
 
 Before translating, Claude Haiku 5.5 turns each source sentence into a small graph: entities (with a target-script spelling for personal names), relations (who does what to whom) and properties (numbers, dates, negation). The graph then guides two translators: NLLB (names swapped for placeholders, then put back as names) and Claude (told to keep every fact in the graph).
 
+How to read the columns:
+
+* **Challenge checks** and **name probes** are the independent test: each frozen challenge item names the fact to keep, and the check does not use the graph.
+* **Graph spelling kept** counts how often the graph's own target-script spelling of a name appears in the output. It favours the graph routes by construction (they are told to use that spelling), so read it as a check that name protection worked, not as a fair comparison.
+* **Numbers kept** counts the digit-written numbers of the source that reappear in the output (the same rule as the main analysis).
+* chrF++ and BLEU use 60 NTREX sentences with professional references. The challenge-set references were drafted with Claude's help, so reference-based scores on the challenge set (in REPORT.md) favour Claude outputs; we do not use them here.
+
 ## Turkish → Arabic
 
-| Route | Challenge checks passed | Names kept (challenge) | Names kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |
-|---|---|---|---|---|---|---|
-| NLLB direct (baseline) | 24/43 | 11% | 74% | 37% | 37.1 | 8.5 |
-| NLLB pivot (baseline) | 24/43 | 11% | 73% | 37% | 38.3 | 10.3 |
-| NLLB direct + graph (names protected) | 27/43 | 89% | 87% | 37% | 36.6 | 8.0 |
-| Claude, no graph | 39/43 | 22% | 77% | 39% | 40.4 | 9.6 |
-| Claude + graph | 42/43 | 100% | 97% | 39% | 39.6 | 8.7 |
+| Route | Challenge checks passed | Name probes passed | Graph spelling kept (challenge) | Graph spelling kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |
+|---|---|---|---|---|---|---|---|
+| NLLB direct (baseline) | 24/43 | 0/6 | 11% | 74% | – | 37.1 | 8.5 |
+| NLLB pivot (baseline) | 24/43 | 0/6 | 11% | 73% | – | 38.3 | 10.3 |
+| NLLB direct + graph (names protected) | 27/43 | 4/6 | 89% | 87% | – | 36.6 | 8.0 |
+| Claude, no graph | 39/43 | 4/6 | 22% | 77% | – | 40.4 | 9.6 |
+| Claude + graph | 42/43 | 5/6 | 100% | 97% | – | 39.6 | 8.7 |
+
+Name protection: 10 names swapped for placeholders, 1 placeholder(s) lost by NLLB on the challenge set.
 
 ## Arabic → Turkish
 
-| Route | Challenge checks passed | Names kept (challenge) | Names kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |
-|---|---|---|---|---|---|---|
-| NLLB direct (baseline) | 13/23 | 0% | 35% | 88% | 39.3 | 10.0 |
-| NLLB pivot (baseline) | 14/23 | 0% | 42% | 92% | 40.7 | 11.0 |
-| NLLB direct + graph (names protected) | 16/23 | 100% | 81% | 88% | 39.0 | 9.2 |
-| Claude, no graph | 21/23 | 67% | 48% | 96% | 44.8 | 14.8 |
-| Claude + graph | 22/23 | 100% | 88% | 92% | 42.5 | 9.8 |
+| Route | Challenge checks passed | Name probes passed | Graph spelling kept (challenge) | Graph spelling kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |
+|---|---|---|---|---|---|---|---|
+| NLLB direct (baseline) | 13/23 | 0/2 | 0% | 35% | – | 39.3 | 10.0 |
+| NLLB pivot (baseline) | 14/23 | 0/2 | 0% | 42% | – | 40.7 | 11.0 |
+| NLLB direct + graph (names protected) | 16/23 | 2/2 | 100% | 81% | – | 39.0 | 9.2 |
+| Claude, no graph | 21/23 | 1/2 | 67% | 48% | – | 44.8 | 14.8 |
+| Claude + graph | 22/23 | 2/2 | 100% | 88% | – | 42.5 | 9.8 |
+
+Name protection: 4 names swapped for placeholders, 0 placeholder(s) lost by NLLB on the challenge set.
 
 ## Examples
 

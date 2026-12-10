@@ -97,5 +97,4 @@ jobs:
             git add results/judge/*/cache*.jsonl results/judge/runs 2>/dev/null || true
           fi
           git commit -m "Judge results (${{ inputs.judges }}: ${{ inputs.comparisons || 'all comparisons' }}; llm ${{ steps.llm.outcome }}, jev ${{ steps.jev.outcome }})" || echo "nothing to commit"
-          git pull --rebase --autostash
-          git push
+          bash .github/scripts/push_results.sh

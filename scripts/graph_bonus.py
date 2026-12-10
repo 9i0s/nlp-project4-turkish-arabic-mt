@@ -21,14 +21,15 @@ results/translations/<graph_nllb|llm_graph|llm_plain>/challenge/ so the judge ca
 import json
 import os
 import re
+import sys
 
 import _bootstrap  # noqa: F401
 from sacrebleu.metrics import BLEU, CHRF
 
-from mt4.analysis import check_item, contains, extract_numbers
+from mt4.analysis import check_item, contains, numbers_preserved
 from mt4.config import Direction, load_config, results_dir, translation_path
 from mt4.data import load_testset, verify_frozen
-from mt4.io_utils import append_jsonl, read_jsonl, write_json, write_lines
+from mt4.io_utils import append_jsonl, read_json, read_jsonl, write_json, write_lines
 
 OUT = results_dir() / "bonus"
 GRAPH_SCHEMA = {
@@ -116,8 +117,69 @@ def names_kept(graph, hyp, tgt):
     return sum(all(contains(hyp, w, tgt) for w in f.split()) for f in forms) / len(forms)
 
 
+
+LABELS = {"baseline_direct": "NLLB direct (baseline)", "baseline_pivot": "NLLB pivot (baseline)",
+          "graph_nllb": "NLLB direct + graph (names protected)", "llm_plain": "Claude, no graph",
+          "llm_graph": "Claude + graph"}
+
+
+def write_md(cfg, report, examples):
+    """GRAPH.md from the numbers in graph.json (also run alone with --md-only, no API calls)."""
+    pctf = lambda x: "–" if x is None else f"{x:.0%}"  # noqa: E731
+    md = ["# Facts as a graph before translation (bonus)", "",
+          "Before translating, Claude Haiku 5.5 turns each source sentence into a small graph: entities (with a "
+          "target-script spelling for personal names), relations (who does what to whom) and properties (numbers, "
+          "dates, negation). The graph then guides two translators: NLLB (names swapped for placeholders, then put "
+          "back as names) and Claude (told to keep every fact in the graph).", "",
+          "How to read the columns:", "",
+          "* **Challenge checks** and **name probes** are the independent test: each frozen challenge item names the "
+          "fact to keep, and the check does not use the graph.",
+          "* **Graph spelling kept** counts how often the graph's own target-script spelling of a name appears in the "
+          "output. It favours the graph routes by construction (they are told to use that spelling), so read it as a "
+          "check that name protection worked, not as a fair comparison.",
+          "* **Numbers kept** counts the digit-written numbers of the source that reappear in the output (the "
+          "same rule as the main analysis).",
+          "* chrF++ and BLEU use 60 NTREX sentences with professional references. The challenge-set references were "
+          "drafted with Claude's help, so reference-based scores on the challenge set (in REPORT.md) favour Claude "
+          "outputs; we do not use them here.", ""]
+    for dkey, e in report["directions"].items():
+        s, t = dkey.split("-")
+        md += [f"## {cfg['languages'][s]['name']} → {cfg['languages'][t]['name']}", "",
+               "| Route | Challenge checks passed | Name probes passed | Graph spelling kept (challenge) | "
+               "Graph spelling kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |",
+               "|---|---|---|---|---|---|---|---|"]
+        for name, label in LABELS.items():
+            c, n = e.get("challenge", {}).get(name), e.get("ntrex", {}).get(name)
+            if not c and not n:
+                continue
+            probes = (c or {}).get("by_category", {}).get("name_as_word")
+            md.append(f"| {label} | {c['checks_passed']}/{c['checks']} | "
+                      f"{f'{probes[0]}/{probes[1]}' if probes else '–'} | {pctf(c.get('names_kept'))} | "
+                      f"{pctf(n.get('names_kept')) if n else '–'} | "
+                      f"{pctf(n.get('numbers_kept')) if n and 'numbers_in_source' in n else '–'} | "
+                      f"{n.get('chrf', '–') if n else '–'} | {n.get('bleu', '–') if n else '–'} |")
+        ch = e.get("challenge", {})
+        if "placeholders_lost" in ch:
+            md += ["", f"Name protection: {ch.get('names_protected', 0)} names swapped for placeholders, "
+                       f"{ch['placeholders_lost']} placeholder(s) lost by NLLB on the challenge set."]
+        md.append("")
+    md += ["## Examples", ""]
+    for ex in examples:
+        md += [f"### {ex['id']} ({ex['direction']})", "", f"Source: {ex['src']}", "",
+               "Graph: `" + json.dumps({k: ex['graph'][k] for k in ('entities', 'relations')}, ensure_ascii=False) + "`", "",
+               "| Route | Output |", "|---|---|"]
+        for name, label in LABELS.items():
+            if name in ex:
+                md.append(f"| {label} | {ex[name]} |")
+        md.append("")
+    (results_dir() / "GRAPH.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
 def main():
     cfg = load_config()
+    if "--md-only" in sys.argv:
+        g = read_json(OUT / "graph.json")
+        write_md(cfg, {"directions": g["directions"]}, g.get("examples", []))
+        return
     manifest = verify_frozen(cfg)
     from mt4.translate import ClaudeTranslator, make_translator
 
@@ -192,11 +254,15 @@ def main():
                 nk = [names_kept(g, h, direction.tgt) for g, h in zip(graphs, hyps)]
                 nk = [x for x in nk if x is not None]
                 r["names_kept"] = (sum(nk) / len(nk)) if nk else None
-                want = [extract_numbers(s) for s in srcs]
-                got = [extract_numbers(h) for h in hyps]
-                tot = sum(len(w) for w in want)
-                r["numbers_kept"] = (sum(len(w & g2) for w, g2 in zip(want, got)) / tot) if tot else None
+                # digit-written source numbers that reappear (as in the main analysis); number words such
+                # as Turkish "bir" (also "a") are not counted
+                found = [numbers_preserved(s, h) for s, h in zip(srcs, hyps)]
+                tot = sum(e for _, e in found)
+                r["numbers_kept"] = (sum(f for f, _ in found) / tot) if tot else None
+                r["numbers_in_source"] = tot
                 res[name] = r
+            res["ids"] = [ts.ids[i] for i in idx]
+            res["outputs"] = allout                     # every route's output, so the table can be checked
             entry[testset] = res
             if testset == "challenge":
                 for name, hyps in outs.items():
@@ -213,38 +279,7 @@ def main():
                                              for k, v in e.items()} for t, e in entry.items()}, ensure_ascii=False)[:1500])
     write_json(OUT / "graph.json", report | {"examples": examples})
 
-    labels = {"baseline_direct": "NLLB direct (baseline)", "baseline_pivot": "NLLB pivot (baseline)",
-              "graph_nllb": "NLLB direct + graph (names protected)", "llm_plain": "Claude, no graph",
-              "llm_graph": "Claude + graph"}
-    md = ["# Facts as a graph before translation (bonus)", "",
-          "Before translating, Claude Haiku 5.5 turns each source sentence into a small graph: entities (with a "
-          "target-script spelling for personal names), relations (who does what to whom) and properties (numbers, "
-          "dates, negation). The graph then guides two translators: NLLB (names swapped for placeholders, then put "
-          "back as names) and Claude (told to keep every fact in the graph).", ""]
-    for dkey, e in report["directions"].items():
-        s, t = dkey.split("-")
-        md += [f"## {cfg['languages'][s]['name']} → {cfg['languages'][t]['name']}", "",
-               "| Route | Challenge checks passed | Names kept (challenge) | Names kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |",
-               "|---|---|---|---|---|---|---|"]
-        for name in labels:
-            c, n = e.get("challenge", {}).get(name), e.get("ntrex", {}).get(name)
-            if not c and not n:
-                continue
-            pctf = lambda x: "–" if x is None else f"{x:.0%}"  # noqa: E731
-            md.append(f"| {labels[name]} | {c['checks_passed']}/{c['checks']} | {pctf(c.get('names_kept'))} | "
-                      f"{pctf(n.get('names_kept')) if n else '–'} | {pctf(n.get('numbers_kept')) if n else '–'} | "
-                      f"{n.get('chrf', '–') if n else '–'} | {n.get('bleu', '–') if n else '–'} |")
-        md.append("")
-    md += ["## Examples", ""]
-    for ex in examples:
-        md += [f"### {ex['id']} ({ex['direction']})", "", f"Source: {ex['src']}", "",
-               "Graph: `" + json.dumps({k: ex['graph'][k] for k in ('entities', 'relations')}, ensure_ascii=False) + "`", "",
-               "| Route | Output |", "|---|---|"]
-        for name in labels:
-            if name in ex:
-                md.append(f"| {labels[name]} | {ex[name]} |")
-        md.append("")
-    (results_dir() / "GRAPH.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    write_md(cfg, report, examples)
 
 
 if __name__ == "__main__":

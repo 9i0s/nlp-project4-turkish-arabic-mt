@@ -26,10 +26,11 @@ from sacrebleu.metrics import CHRF
 
 from mt4.analysis import contains
 from mt4.config import ROOT, load_config, results_dir
-from mt4.io_utils import read_jsonl, write_json
+from mt4.io_utils import append_jsonl, read_jsonl, write_json
 
 DATA = ROOT / "data" / "subtitles" / "tr-ar.jsonl"
 OUT = results_dir() / "bonus"
+CACHE = OUT / "subtitles_cache.jsonl"     # Claude's cues per (strategy, scene): a rerun reuses them
 SRC, TGT = "tur_Latn", "arb_Arab"
 
 
@@ -129,11 +130,16 @@ def main():
         results[s["id"]]["outputs"]["reveal_aware"] = cut_before_reveal(choice, s["reveal_ar"], n)
         results[s["id"]]["nbest"] = cands
 
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        llm = ClaudeTranslator(cfg["judge"]["model"])
-        for s in scenes:
-            results[s["id"]]["outputs"]["llm_plain"] = claude_cues(llm, s, False, cfg["judge"]["model"])
-            results[s["id"]]["outputs"]["llm_reveal"] = claude_cues(llm, s, True, cfg["judge"]["model"])
+    cache = {(r["strategy"], r["id"]): r["cues"] for r in read_jsonl(CACHE)} if CACHE.exists() else {}
+    have_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    llm = ClaudeTranslator(cfg["judge"]["model"]) if have_key else None
+    for s in scenes:
+        for strategy, rule in (("llm_plain", False), ("llm_reveal", True)):
+            if (strategy, s["id"]) not in cache and have_key:
+                cache[(strategy, s["id"])] = claude_cues(llm, s, rule, cfg["judge"]["model"])
+                append_jsonl(CACHE, {"strategy": strategy, "id": s["id"], "cues": cache[(strategy, s["id"])]})
+            if (strategy, s["id"]) in cache:
+                results[s["id"]]["outputs"][strategy] = cache[(strategy, s["id"])]
 
     chrf = CHRF(word_order=2)
     strategies = ["cue_by_cue", "sentence", "reveal_aware", "llm_plain", "llm_reveal"]
@@ -159,7 +165,9 @@ def main():
               "llm_plain": "Claude Haiku 5.5, plain", "llm_reveal": "Claude Haiku 5.5, told to keep the reveal last"}
     md = ["# Subtitles without spoiling the reveal (bonus)", "",
           f"{len(scenes)} original Turkish scenes, reveal in the last cue; Arabic references keep it last "
-          "(drafted by Claude; for bilingual review). Spoiled = a reveal form appears before the last cue.", "",
+          "(drafted by Claude; for bilingual review). Spoiled = a reveal form appears before the last cue. "
+          "Because the references were drafted with Claude, chrF++ favours the two Claude strategies; compare "
+          "the NLLB strategies with each other, and all strategies on the spoiler counts.", "",
           "| Strategy | Scenes | Spoiled | Reveal kept for the last cue | Reveal lost | chrF++ | Scenes with a cue > 42 chars |",
           "|---|---|---|---|---|---|---|"]
     for st, v in summary.items():
