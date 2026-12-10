@@ -196,8 +196,21 @@ Calibration pending: the bilingual reviewer fills `review/calibration_*.csv`, th
 
 | Direction | n | Fleiss' κ | Unanimous | Council majority | Redundant pairs (κ ≥ 0.80) |
 |---|---|---|---|---|---|
-| Turkish → Arabic | 60 | -0.02 | 10% | {'review': 52, 'pivot': 4, 'tie': 4} | none |
-| Arabic → Turkish | 60 | -0.02 | 13% | {'review': 57, 'tie': 2, 'direct': 1} | none |
+| Turkish → Arabic | 60 | -0.02 | 10% | pivot 4, tie 4, review 52 | none |
+| Arabic → Turkish | 60 | -0.02 | 13% | direct 1, tie 2, review 57 | none |
+
+The swap test for each member: how often it keeps its choice when A and B are swapped, and how often it simply picks the translation shown first when it picks one (50% = no position bias). A member that always picks the first one fails round 2 on every item, so its verdicts go to review.
+
+| Judge | Direction | Same choice after swap | Picks the first-shown translation | Decided (of n) | Unusable replies | κ with the main judge |
+|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | Turkish → Arabic | 75% | 52% of 101 | 45 of 60 | 0 | – |
+| local:qwen2.5-7b-instruct | Turkish → Arabic | 43% | 81% of 94 | 22 of 60 | 0 | 0.16 |
+| local:llama-3.1-8b-instruct | Turkish → Arabic | 3% | 100% of 113 | 2 of 60 | 0 | 0.05 |
+| local:mistral-7b-instruct-v0.3 | Turkish → Arabic | 53% | 100% of 42 | 32 of 60 | 0 | 0.03 |
+| claude-haiku-5-5 | Arabic → Turkish | 75% | 55% of 99 | 45 of 60 | 0 | – |
+| local:qwen2.5-7b-instruct | Arabic → Turkish | 23% | 93% of 100 | 9 of 60 | 3 | 0.07 |
+| local:llama-3.1-8b-instruct | Arabic → Turkish | 8% | 97% of 116 | 5 of 60 | 7 | 0.07 |
+| local:mistral-7b-instruct-v0.3 | Arabic → Turkish | 37% | 100% of 55 | 22 of 60 | 0 | 0.01 |
 
 Pairwise Cohen's κ between the judges:
 

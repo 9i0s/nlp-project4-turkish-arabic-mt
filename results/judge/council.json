@@ -75,6 +75,41 @@
           "tie": 32,
           "review": 28
         }
+      },
+      "swap_test": {
+        "claude-haiku-5-5": {
+          "same_choice_after_swap": 0.75,
+          "picks_first_shown": 0.5247524752475248,
+          "ab_answers": 101,
+          "decided": 45,
+          "unusable_replies": 0
+        },
+        "local:qwen2.5-7b-instruct": {
+          "same_choice_after_swap": 0.43333333333333335,
+          "picks_first_shown": 0.8085106382978723,
+          "ab_answers": 94,
+          "decided": 22,
+          "unusable_replies": 0
+        },
+        "local:llama-3.1-8b-instruct": {
+          "same_choice_after_swap": 0.03333333333333333,
+          "picks_first_shown": 1.0,
+          "ab_answers": 113,
+          "decided": 2,
+          "unusable_replies": 0
+        },
+        "local:mistral-7b-instruct-v0.3": {
+          "same_choice_after_swap": 0.5333333333333333,
+          "picks_first_shown": 1.0,
+          "ab_answers": 42,
+          "decided": 32,
+          "unusable_replies": 0
+        }
+      },
+      "kappa_vs_main_judge": {
+        "local:qwen2.5-7b-instruct": 0.16226415094339625,
+        "local:llama-3.1-8b-instruct": 0.05147058823529412,
+        "local:mistral-7b-instruct-v0.3": 0.026490066225165535
       }
     },
     "arb_Arab-tur_Latn": {
@@ -130,6 +165,41 @@
           "review": 38,
           "tie": 22
         }
+      },
+      "swap_test": {
+        "claude-haiku-5-5": {
+          "same_choice_after_swap": 0.75,
+          "picks_first_shown": 0.5454545454545454,
+          "ab_answers": 99,
+          "decided": 45,
+          "unusable_replies": 0
+        },
+        "local:qwen2.5-7b-instruct": {
+          "same_choice_after_swap": 0.23333333333333334,
+          "picks_first_shown": 0.93,
+          "ab_answers": 100,
+          "decided": 9,
+          "unusable_replies": 3
+        },
+        "local:llama-3.1-8b-instruct": {
+          "same_choice_after_swap": 0.08333333333333333,
+          "picks_first_shown": 0.9741379310344828,
+          "ab_answers": 116,
+          "decided": 5,
+          "unusable_replies": 7
+        },
+        "local:mistral-7b-instruct-v0.3": {
+          "same_choice_after_swap": 0.36666666666666664,
+          "picks_first_shown": 1.0,
+          "ab_answers": 55,
+          "decided": 22,
+          "unusable_replies": 0
+        }
+      },
+      "kappa_vs_main_judge": {
+        "local:qwen2.5-7b-instruct": 0.06562847608453834,
+        "local:llama-3.1-8b-instruct": 0.06770255271920086,
+        "local:mistral-7b-instruct-v0.3": 0.006211180124223608
       }
     }
   },

@@ -381,9 +381,23 @@ def section_judge(cfg, lines):
                   "ties between choices go to review.", "",
                   "| Direction | n | Fleiss' κ | Unanimous | Council majority | Redundant pairs (κ ≥ "
                   f"{council.get('redundant_kappa', 0.8):.2f}) |", "|---|---|---|---|---|---|"]
+        order = ("direct", "pivot", "tie", "review")
         for dkey, v in council["directions"].items():
+            maj = ", ".join(f"{k} {v['majority'][k]}" for k in order if v["majority"].get(k))
             lines.append(f"| {arrow(cfg, dkey)} | {v['n']} | {v['fleiss_kappa']:.2f} | {v['unanimous_share']:.0%} | "
-                         f"{v['majority']} | {', '.join(v.get('redundant', [])) or 'none'} |")
+                         f"{maj} | {', '.join(v.get('redundant', [])) or 'none'} |")
+        if any(v.get("swap_test") for v in council["directions"].values()):
+            lines += ["", "The swap test for each member: how often it keeps its choice when A and B are swapped, and how "
+                      "often it simply picks the translation shown first when it picks one (50% = no position bias). A "
+                      "member that always picks the first one fails round 2 on every item, so its verdicts go to review.", "",
+                      "| Judge | Direction | Same choice after swap | Picks the first-shown translation | Decided (of n) | "
+                      "Unusable replies | κ with the main judge |", "|---|---|---|---|---|---|---|"]
+            for dkey, v in council["directions"].items():
+                for m, x in v.get("swap_test", {}).items():
+                    kk = v.get("kappa_vs_main_judge", {}).get(m)
+                    lines.append(f"| {m} | {arrow(cfg, dkey)} | {pct(x['same_choice_after_swap'])} | "
+                                 f"{pct(x['picks_first_shown'])} of {x['ab_answers']} | {x['decided']} of {v['n']} | "
+                                 f"{x['unusable_replies']} | {'–' if kk is None else f'{kk:.2f}'} |")
         lines += ["", "Pairwise Cohen's κ between the judges:", ""]
         for dkey, v in council["directions"].items():
             lines += [f"*{arrow(cfg, dkey)}*", "", "| Pair | κ |", "|---|---|"]

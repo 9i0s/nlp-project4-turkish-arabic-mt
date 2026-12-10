@@ -56,6 +56,26 @@ def merge_member_files(cfg):
     write_json(summary_path, summary)
 
 
+
+def swap_diagnostics(tag, dkey, items):
+    """How a member behaves under the swap round: same choice after A/B swap, and how often it simply picks
+    the translation shown first (A) when it picks one. A judge that always picks A fails round 2 on every
+    item, so its verdicts all go to review."""
+    rows = {r["item_id"]: r for r in read_jsonl(JUDGE_DIR / tag / "rows" / f"routes__ntrex__{dkey}.jsonl")}
+    first = Counter()
+    for cache in sorted((JUDGE_DIR / tag).glob("cache*.jsonl")):
+        for r in read_jsonl(cache):
+            parts = r["key"].split("|")
+            if len(parts) < 6 or parts[2] != "routes" or parts[3] != "ntrex" or parts[4] != dkey or parts[5] not in items:
+                continue
+            if parts[1] in ("blind", "swap") and r.get("verdict") in ("A", "B"):
+                first[r["verdict"]] += 1
+    picked = first["A"] + first["B"]
+    sel = [rows[i] for i in items if i in rows]
+    return {"same_choice_after_swap": sum(r["consistent"] for r in sel) / len(sel) if sel else None,
+            "picks_first_shown": first["A"] / picked if picked else None, "ab_answers": picked,
+            "decided": sum(r["final"] != "review" for r in sel), "unusable_replies": sum(bool(r["judge_errors"]) for r in sel)}
+
 def main():
     cfg = load_config()
     manifest = verify_frozen(cfg)
@@ -76,6 +96,7 @@ def main():
             if path.exists():
                 finals[m["spec"]] = {r["item_id"]: r["final"] for r in read_jsonl(path)}
         present = [m["spec"] for m in members if m["spec"] in finals]
+        main = next((m["spec"] for m in members if m.get("from_main_judge")), None)
         if len(present) < 2:
             print(f"{dkey}: only {len(present)} council member(s) have results")
             continue
@@ -95,6 +116,10 @@ def main():
             "majority": dict(Counter(maj.values())),
             "unanimous_share": sum(len(set(r)) == 1 for r in ratings) / len(ratings) if ratings else None,
             "member_counts": {m: dict(Counter(finals[m][i] for i in items)) for m in present},
+            "swap_test": {m: swap_diagnostics(tag_of(next(x for x in members if x["spec"] == m), cfg), dkey, set(items))
+                          for m in present},
+            "kappa_vs_main_judge": {m: cohen_kappa([finals[m][i] for i in items], [finals[main][i] for i in items])
+                                    for m in present if m != main} if main in present else {},
         }
         out["finals"][dkey] = maj
         print(f"{dkey}: n={len(items)} Fleiss κ {out['directions'][dkey]['fleiss_kappa']:.2f}  majority {dict(Counter(maj.values()))}")
