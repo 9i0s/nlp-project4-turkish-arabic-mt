@@ -138,25 +138,21 @@ Items where the direct and pivot outputs differ on the fact checks:
 
 ![judge outcomes](figures/judge_outcomes.png)
 
-Judge: `jev`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:16:38Z).
+Judge: `claude-haiku-5-5`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:55:41Z).
 
-**Comparison `routes`**
+**Comparison `graph`**
 
 | Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ntrex | Turkish → Arabic | 300 | direct: 0.03 [0.02, 0.06] | pivot: 0.05 [0.03, 0.08] | 6 | 269 | 0.23 | 96% | 0.84 | 0.84 | 271 |
-| ntrex | Arabic → Turkish | 300 | direct: 0.04 [0.02, 0.07] | pivot: 0.03 [0.01, 0.05] | 10 | 270 | 0.503 | 96% | 0.82 | 0.79 | 273 |
-| challenge | Turkish → Arabic | 44 | direct: 0.05 [0.01, 0.15] | pivot: 0.02 [0.00, 0.12] | 2 | 39 | 1 | 98% | 0.90 | 0.78 | 40 |
-| challenge | Arabic → Turkish | 24 | direct: 0.12 [0.04, 0.31] | pivot: 0.04 [0.01, 0.20] | 5 | 15 | 0.625 | 100% | 1.00 | 1.00 | 15 |
+| challenge | Turkish → Arabic | 44 | graph: 0.11 [0.05, 0.24] | baseline: 0.09 [0.04, 0.21] | 35 | 0 | 1 | 100% | 1.00 | 1.00 | 1 |
+| challenge | Arabic → Turkish | 24 | graph: 0.12 [0.04, 0.31] | baseline: 0.00 [0.00, 0.14] | 21 | 0 | 0.25 | 100% | 1.00 | 1.00 | 0 |
 
 On challenge items that cannot be decided without context, a good judge answers "review" (lecture: the seal / mühür / fok example):
 
 | Direction | Ambiguous items flagged | Clear items flagged |
 |---|---|---|
-| Turkish → Arabic | 75% | 90% |
-| Arabic → Turkish | 100% | 61% |
-
-Judge: `claude-haiku-5-5`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:55:41Z).
+| Turkish → Arabic | 0% | 0% |
+| Arabic → Turkish | 0% | 0% |
 
 **Comparison `routes`**
 
@@ -174,19 +170,23 @@ On challenge items that cannot be decided without context, a good judge answers 
 | Turkish → Arabic | 50% | 25% |
 | Arabic → Turkish | 100% | 17% |
 
-**Comparison `graph`**
+Judge: `jev`. Round 1: system names hidden, source shown, answer A, B, tie or review. Round 2: a fresh request with A and B swapped. Round 3: the reference is shown. Final = round-1 choice when round 2 keeps it, else review. The A/B mapping was written down and sealed (SHA-256 `28e6b2612d67621d…`) before the first judgment and unblinded only after all were recorded (2026-12-10T02:16:38Z).
+
+**Comparison `routes`**
 
 | Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| challenge | Turkish → Arabic | 44 | graph: 0.11 [0.05, 0.24] | baseline: 0.09 [0.04, 0.21] | 35 | 0 | 1 | 100% | 1.00 | 1.00 | 1 |
-| challenge | Arabic → Turkish | 24 | graph: 0.12 [0.04, 0.31] | baseline: 0.00 [0.00, 0.14] | 21 | 0 | 0.25 | 100% | 1.00 | 1.00 | 0 |
+| ntrex | Turkish → Arabic | 300 | direct: 0.03 [0.02, 0.06] | pivot: 0.05 [0.03, 0.08] | 6 | 269 | 0.23 | 96% | 0.84 | 0.84 | 271 |
+| ntrex | Arabic → Turkish | 300 | direct: 0.04 [0.02, 0.07] | pivot: 0.03 [0.01, 0.05] | 10 | 270 | 0.503 | 96% | 0.82 | 0.79 | 273 |
+| challenge | Turkish → Arabic | 44 | direct: 0.05 [0.01, 0.15] | pivot: 0.02 [0.00, 0.12] | 2 | 39 | 1 | 98% | 0.90 | 0.78 | 40 |
+| challenge | Arabic → Turkish | 24 | direct: 0.12 [0.04, 0.31] | pivot: 0.04 [0.01, 0.20] | 5 | 15 | 0.625 | 100% | 1.00 | 1.00 | 15 |
 
 On challenge items that cannot be decided without context, a good judge answers "review" (lecture: the seal / mühür / fok example):
 
 | Direction | Ambiguous items flagged | Clear items flagged |
 |---|---|---|
-| Turkish → Arabic | 0% | 0% |
-| Arabic → Turkish | 0% | 0% |
+| Turkish → Arabic | 75% | 90% |
+| Arabic → Turkish | 100% | 61% |
 
 **Judge versus the reference metrics** on the same items: how often the judge picks the route that sentence-level chrF++ or BLEU prefers, when both pick one. The sharpest disagreements are in [JUDGE_VS_METRIC.md](JUDGE_VS_METRIC.md).
 
