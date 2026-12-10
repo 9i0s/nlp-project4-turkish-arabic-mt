@@ -65,8 +65,15 @@ going through English is the standard baseline. Domain: news and public-service 
   No personal name survives: *Yağmur Kaya* → "Rain Rock" → "صخرة الأمطار"; *Irmak ve Deniz* → "River and Sea";
   Arabic *سعيد ونور* (Said and Nour) → "happy and light guests"; the Arabic dual *الطالبان* ("two students")
   → "Taliban". Gender is invented for *o*, and after a flood warning the teams check the "tea" (*çay* = stream).
-* **Judges:** the Claude judge, Jev, the council and the calibration are in [results/REPORT.md](results/REPORT.md)
-  and [results/CALIBRATION.md](results/CALIBRATION.md).
+* **The LLM judge** (Claude Haiku 5.5, three rounds, 300 frozen items per direction, sealed A/B mapping) prefers
+  the pivot for Turkish → Arabic (124 vs 85 wins, 23 ties, 68 to review; sign test p = 0.008) but not
+  significantly for Arabic → Turkish (107 vs 88, 32 ties, 73 to review; p = 0.20). Swapping A and B changed
+  the winner on about a quarter of items (κ 0.64 and 0.61 between rounds 1 and 2); those go to review. In
+  round 3 the judge found the NTREX reference contradicting the source on 40% of items (both were translated
+  from English). Judge and chrF++ pick the same winner on 65% and 64% of the items both decide (κ 0.25 and
+  0.24): [results/JUDGE_VS_METRIC.md](results/JUDGE_VS_METRIC.md).
+* **Calibration** against the bilingual reviewer (κ per direction, every disagreement):
+  [results/CALIBRATION.md](results/CALIBRATION.md), filled in when the reviewer's labels are in.
 
 ## Bonus points
 
@@ -74,11 +81,11 @@ going through English is the standard baseline. Domain: news and public-service 
 |---|---|
 | Both directions, each with its own pivot | Arabic → Turkish and Arabic → English → Turkish, same recipe |
 | Train your own tagged model | LoRA adapters on the frozen NLLB-200 (FARABI-style), NLLB tags, both directions, TED2020 Turkish–Arabic: [scripts/train_adapter.py](scripts/train_adapter.py); compared with the baseline on the frozen items |
-| Jev as a judge next to the LLM judge | same items and rounds; low confidence → review; κ against the LLM judge and the reviewer |
+| Jev as a judge next to the LLM judge | jev-1.14.0 on the same items and rounds; below 0.9 confidence → review. Mean confidence 0.53: Jev decides about 10% of items alone and agrees with Claude on all of them ([REPORT.md](results/REPORT.md#4-llm-as-judge)) |
 | A council of judges from different vendors | Claude (Anthropic) + Qwen2.5 7B (Alibaba), Llama 3.1 8B (Meta), Mistral 7B (Mistral AI) via llama.cpp; majority vote, Fleiss' and pairwise κ, redundant judges flagged |
-| Facts as a graph | the source becomes a graph (entities, relations, properties) before translation; graph-guided NLLB (names protected) and Claude with vs without the graph |
-| Subtitle translation | 22 original Turkish scenes with a reveal in the last cue; line by line vs whole sentence vs reveal-aware NLLB vs Claude |
-| A hard language | Turkish (and Arabic) personal names are ordinary words; the trouble is on the deck and in the report |
+| Facts as a graph | the source becomes a graph (entities, relations, properties) before translation; graph-guided NLLB (names protected) and Claude with vs without the graph. NLLB name probes 0/6 → 4/6; Claude 39 → 42 of 43 checks ([GRAPH.md](results/GRAPH.md)) |
+| Subtitle translation | 22 original Turkish scenes with a reveal in the last cue; line by line vs whole sentence vs reveal-aware NLLB vs Claude. Spoiled scenes: whole sentence 10, reveal-aware 4, Claude 0 ([SUBTITLES.md](results/SUBTITLES.md)) |
+| A hard language | Turkish (and Arabic) personal names are ordinary words: NLLB keeps 0 of 8 such names on either route ([PROBLEMS.md](docs/PROBLEMS.md)); the graph bonus is the fix |
 | Cross-group test | [crossgroup/](crossgroup/): probe types, format, runner for any NLLB pair |
 
 ## Run it
