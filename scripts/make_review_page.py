@@ -78,6 +78,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
 </style>
 <main>
   <p class="how">Read the <b>source</b> first: who does what to whom, numbers, dates, names, negation. Then pick the candidate that keeps the meaning better. You do not know which system wrote A or B. Choose <b>review</b> when the source cannot be decided without more context. Keys: 1 A, 2 B, 3 tie, 4 review, arrows to move.</p>
+  <p class="how"><b>How much:</b> 50 items per direction; switch direction at the top. About half a minute an item, and every choice is saved at once. Short on time? Label at least the first 25 in <b>each</b> direction: the items are in random order, so that is already enough for a first Cohen’s kappa.</p>
   <section class="card"><div class="lab" id="srclab">Source</div><div class="txt" id="src" dir="auto"></div></section>
   <div class="pair">
     <section class="card"><div class="lab">Candidate A</div><div class="txt" id="a"></div></section>
