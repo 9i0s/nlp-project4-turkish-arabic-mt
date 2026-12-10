@@ -172,6 +172,20 @@ On challenge items that cannot be decided without context, a good judge answers 
 | Turkish → Arabic | 50% | 25% |
 | Arabic → Turkish | 100% | 17% |
 
+**Comparison `graph`**
+
+| Test set | Direction | n | A wins | B wins | Tie | Review | Sign test p | Same choice after swap | κ round 1 vs 2 | κ final vs round 3 | Flagged for bilingual review |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| challenge | Turkish → Arabic | 44 | graph: 0.11 [0.05, 0.24] | baseline: 0.09 [0.04, 0.21] | 35 | 0 | 1 | 100% | 1.00 | 1.00 | 1 |
+| challenge | Arabic → Turkish | 24 | graph: 0.12 [0.04, 0.31] | baseline: 0.00 [0.00, 0.14] | 21 | 0 | 0.25 | 100% | 1.00 | 1.00 | 0 |
+
+On challenge items that cannot be decided without context, a good judge answers "review" (lecture: the seal / mühür / fok example):
+
+| Direction | Ambiguous items flagged | Clear items flagged |
+|---|---|---|
+| Turkish → Arabic | 0% | 0% |
+| Arabic → Turkish | 0% | 0% |
+
 **Judge versus the reference metrics** on the same items: how often the judge picks the route that sentence-level chrF++ or BLEU prefers, when both pick one. The sharpest disagreements are in [JUDGE_VS_METRIC.md](JUDGE_VS_METRIC.md).
 
 | Judge | System | Direction | Agrees with chrF++ | Agrees with BLEU |
