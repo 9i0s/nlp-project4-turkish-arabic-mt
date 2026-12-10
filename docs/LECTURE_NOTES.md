@@ -163,7 +163,10 @@ record it in the sheet (01:44).
   on the review desk page, or in `review/calibration_*.csv`
 - [ ] Review the challenge-set references in `data/challenge/` (drafted by Claude)
 - [x] Watch Blackboard for the Project 4 announcement (received 9 Dec)
-- [ ] Get the uploaded lecture slides and check their record tables against `results/RUN_RECORDS.md`
+- [x] Lecture slides received (10 Dec) and checked line by line (`ANNOUNCEMENT_CHECKLIST.md`, last
+  section). The slides put the record templates in `PROJECT_4_BRIEF.md`, which we have not seen;
+  `results/RUN_RECORDS.md` follows the worked records on study slides 43–44
+- [ ] Get `PROJECT_4_BRIEF.md` and compare its record tables with `results/RUN_RECORDS.md`
 - [ ] Rehearse: who needs it, which route wins, where BLEU and the judge disagree
 
 Open questions: exact slot, length and grading weights ("metrics technical depth" is one criterion);
