@@ -179,8 +179,9 @@ def ordered(cfg, d):
 
 
 def section_scores(cfg, metrics, lines):
-    names = ["bleu", "chrf"] + (["spbleu"] if any("spbleu" in r for s in metrics.values() for t in s.values()
-                                                  for d in t.values() for r in d["routes"].values()) else [])
+    names = ["bleu", "chrf"] + (["spbleu"] if any("spbleu" in r for k, s in metrics.items() if not k.startswith("_")
+                                                  for t in s.values() for d in t.values()
+                                                  for r in d.get("routes", {}).values()) else [])
     head = {"bleu": "BLEU", "chrf": "chrF++", "spbleu": "spBLEU"}
     for testset, title in [("ntrex", "NTREX-128 news test set"), ("challenge", "Challenge set (source-original)")]:
         lines += [f"### {title}", "", "| System | Direction | Route | n | " + " | ".join(head[m] for m in names) + " |",

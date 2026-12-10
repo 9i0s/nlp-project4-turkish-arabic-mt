@@ -17,9 +17,13 @@ on:
       systems:
         description: "Comma list of systems (empty = the baseline)"
         default: ""
+      from_run:
+        description: "Recovery: collect the shards of this earlier translate run (its run id) instead of translating again"
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: translate
@@ -34,6 +38,7 @@ env:
 
 jobs:
   prepare:
+    if: ${{ inputs.from_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
@@ -67,6 +72,7 @@ jobs:
 
   translate:
     needs: prepare
+    if: ${{ inputs.from_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
@@ -114,7 +120,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt sentencepiece     # sentencepiece: spBLEU's flores200 tokenizer
       - name: Drop translations of the systems that were just re-run
         run: |
           SYSTEMS="${{ inputs.systems }}"
@@ -123,23 +129,37 @@ jobs:
           fi
           for s in ${SYSTEMS//,/ }; do rm -rf "results/translations/$s"; done
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.from_run == '' }}
         with:
           pattern: tr-*
           path: results/translations
           merge-multiple: true
-      - name: Merge shards, score, analyse, build review sheets, run records and report
+      - name: Download the shards of the earlier run
+        if: ${{ inputs.from_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: tr-*
+          path: results/translations
+          merge-multiple: true
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge shards, score, analyse
         run: |
           python scripts/prepare_data.py
           python scripts/freeze_testset.py --check
           python scripts/merge_shards.py
           python scripts/score.py
           python scripts/analyze.py
+      - name: Review sheets, examples, run records and report
+        continue-on-error: true            # a report bug must never cost the translations
+        run: |
           python scripts/make_review_sheet.py
           python scripts/make_review_page.py
           python scripts/examples.py
           python scripts/run_records.py
           python scripts/make_report.py
       - name: Commit results
+        if: ${{ always() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
