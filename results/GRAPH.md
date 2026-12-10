@@ -13,11 +13,11 @@ How to read the columns:
 
 | Route | Challenge checks passed | Name probes passed | Graph spelling kept (challenge) | Graph spelling kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |
 |---|---|---|---|---|---|---|---|
-| NLLB direct (baseline) | 24/43 | 0/6 | 11% | 74% | – | 37.1 | 8.5 |
-| NLLB pivot (baseline) | 24/43 | 0/6 | 11% | 73% | – | 38.3 | 10.3 |
-| NLLB direct + graph (names protected) | 27/43 | 4/6 | 89% | 87% | – | 36.6 | 8.0 |
-| Claude, no graph | 39/43 | 4/6 | 22% | 77% | – | 40.4 | 9.6 |
-| Claude + graph | 42/43 | 5/6 | 100% | 97% | – | 39.6 | 8.7 |
+| NLLB direct (baseline) | 24/43 | 0/6 | 11% | 74% | 100% | 37.1 | 8.5 |
+| NLLB pivot (baseline) | 24/43 | 0/6 | 11% | 73% | 100% | 38.3 | 10.3 |
+| NLLB direct + graph (names protected) | 27/43 | 4/6 | 89% | 87% | 100% | 36.6 | 8.0 |
+| Claude, no graph | 39/43 | 4/6 | 22% | 77% | 100% | 40.4 | 9.6 |
+| Claude + graph | 42/43 | 5/6 | 100% | 97% | 100% | 39.6 | 8.7 |
 
 Name protection: 10 names swapped for placeholders, 1 placeholder(s) lost by NLLB on the challenge set.
 
@@ -25,11 +25,11 @@ Name protection: 10 names swapped for placeholders, 1 placeholder(s) lost by NLL
 
 | Route | Challenge checks passed | Name probes passed | Graph spelling kept (challenge) | Graph spelling kept (NTREX 60) | Numbers kept (NTREX 60) | chrF++ (NTREX 60) | BLEU (NTREX 60) |
 |---|---|---|---|---|---|---|---|
-| NLLB direct (baseline) | 13/23 | 0/2 | 0% | 35% | – | 39.3 | 10.0 |
-| NLLB pivot (baseline) | 14/23 | 0/2 | 0% | 42% | – | 40.7 | 11.0 |
-| NLLB direct + graph (names protected) | 16/23 | 2/2 | 100% | 81% | – | 39.0 | 9.2 |
-| Claude, no graph | 21/23 | 1/2 | 67% | 48% | – | 44.8 | 14.8 |
-| Claude + graph | 22/23 | 2/2 | 100% | 88% | – | 42.5 | 9.8 |
+| NLLB direct (baseline) | 13/23 | 0/2 | 0% | 35% | 94% | 39.3 | 10.0 |
+| NLLB pivot (baseline) | 14/23 | 0/2 | 0% | 42% | 100% | 40.7 | 11.0 |
+| NLLB direct + graph (names protected) | 16/23 | 2/2 | 100% | 81% | 94% | 39.0 | 9.2 |
+| Claude, no graph | 21/23 | 1/2 | 67% | 48% | 100% | 44.8 | 14.8 |
+| Claude + graph | 22/23 | 2/2 | 100% | 88% | 100% | 42.5 | 9.8 |
 
 Name protection: 4 names swapped for placeholders, 0 placeholder(s) lost by NLLB on the challenge set.
 
