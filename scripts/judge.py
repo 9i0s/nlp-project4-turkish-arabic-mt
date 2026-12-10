@@ -69,7 +69,16 @@ def main():
     ap.add_argument("--workers", type=int, default=cfg["judge"]["workers"])
     ap.add_argument("--compact", action="store_true", help="short verdict-only answers (small local judges)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--summary-only", action="store_true", help="jev: rebuild results/judge/jev.json from saved rows")
     args = ap.parse_args()
+    if args.summary_only:
+        if args.judge != "jev" or not (JUDGE_DIR / "jev" / "rows").exists():
+            raise SystemExit("nothing to summarise")
+        recs = {}
+        for c in (JUDGE_DIR / "jev").glob("cache*.jsonl"):
+            recs.update({r["key"]: r for r in read_jsonl(c)})
+        jev_summary(cfg, JUDGE_DIR / "jev", recs)
+        return
 
     manifest = verify_frozen(cfg)
     spec = "mock" if args.dry_run else args.judge

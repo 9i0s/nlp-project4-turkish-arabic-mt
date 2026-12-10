@@ -45,9 +45,11 @@ jobs:
       - run: |
           python scripts/prepare_data.py
           python scripts/freeze_testset.py --check
-      - name: Facts as a graph
+      - name: Facts as a graph (needs ANTHROPIC_API_KEY)
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
         run: python scripts/graph_bonus.py
-      - name: Subtitles without spoiling the reveal
+      - name: Subtitles without spoiling the reveal (the Claude strategies need ANTHROPIC_API_KEY)
+        if: ${{ !cancelled() }}
         run: python scripts/subtitles_bonus.py
       - name: Score and report
         if: always()

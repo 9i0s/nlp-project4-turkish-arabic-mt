@@ -60,8 +60,6 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     name: ${{ matrix.name }} (${{ matrix.vendor }}) ${{ matrix.direction }}
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,14 +76,18 @@ jobs:
         if: steps.gguf.outputs.cache-hit != 'true'
         run: |
           python -c "from huggingface_hub import hf_hub_download as d; print(d('${{ matrix.repo }}', '${{ matrix.file }}', local_dir='gguf'))"
-      - name: Start a llama.cpp server (prebuilt release, CPU)
+      - name: Build llama.cpp's server from source (CPU)
         run: |
-          gh release download --repo ggml-org/llama.cpp --pattern "*bin-ubuntu-x64.zip" --dir llama
-          unzip -q llama/*.zip -d llama
-          SERVER=$(find llama -name llama-server -type f | head -1)
-          chmod +x "$SERVER"
-          export LD_LIBRARY_PATH="$(dirname "$SERVER"):$LD_LIBRARY_PATH"
-          nohup "$SERVER" -m "gguf/${{ matrix.file }}" --host 127.0.0.1 --port 8080 -c 4096 -t "$(nproc)" --jinja > server.log 2>&1 &
+          git clone --depth 1 https://github.com/ggml-org/llama.cpp llama.cpp
+          git -C llama.cpp log -1 --format="llama.cpp commit %H (%cs)"
+          cmake -S llama.cpp -B llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF \
+                -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF > /dev/null
+          cmake --build llama.cpp/build --config Release -j "$(nproc)" --target llama-server > /dev/null
+          ls -la llama.cpp/build/bin/llama-server
+      - name: Start the server
+        run: |
+          nohup llama.cpp/build/bin/llama-server -m "gguf/${{ matrix.file }}" --host 127.0.0.1 --port 8080 -c 4096 \
+                -t "$(nproc)" --jinja > server.log 2>&1 &
           for i in $(seq 1 120); do
             if curl -sf http://127.0.0.1:8080/health > /dev/null; then echo "server ready"; break; fi
             sleep 5

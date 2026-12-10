@@ -15,10 +15,9 @@ on:
       max_items:
         description: "Frozen NTREX judge items per direction"
         default: "300"
-      jev:
-        description: "Also run Jev (needs the TYPESAFE_API_KEY secret)"
-        type: boolean
-        default: true
+      judges:
+        description: "Which judges: claude (the LLM judge, needs ANTHROPIC_API_KEY), jev (needs TYPESAFE_API_KEY)"
+        default: "claude,jev"
 
 permissions:
   contents: write
@@ -44,10 +43,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - name: Check the API key secret
+      - name: Check the API key secrets
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
+          if [[ "${{ inputs.judges }}" == *claude* && -z "$ANTHROPIC_API_KEY" ]]; then
             echo "::error::Add the repository secret ANTHROPIC_API_KEY first"; exit 1
+          fi
+          if [[ "${{ inputs.judges }}" == *jev* && -z "$TYPESAFE_API_KEY" ]]; then
+            echo "::warning::TYPESAFE_API_KEY is not set: Jev is skipped"
           fi
       - name: Build and check the frozen held-out items
         run: |
@@ -55,17 +57,20 @@ jobs:
           python scripts/freeze_testset.py --check
       - name: LLM judge, three rounds, sealed A/B mapping
         id: llm
+        if: ${{ contains(inputs.judges, 'claude') }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.comparisons }}" ]; then ARGS="--comparisons ${{ inputs.comparisons }}"; fi
           python scripts/judge.py --sample "${{ inputs.max_items }}" $ARGS
       - name: Jev next to the LLM judge (bonus)
-        if: ${{ inputs.jev && env.TYPESAFE_API_KEY != '' }}
-        continue-on-error: true
-        run: python scripts/judge.py --judge jev --comparisons routes --sample "${{ inputs.max_items }}"
-      - name: Calibration, judge vs metrics, council, run records, report
-        if: ${{ steps.llm.outcome == 'success' }}
+        id: jev
+        if: ${{ !cancelled() && contains(inputs.judges, 'jev') && env.TYPESAFE_API_KEY != '' }}
         run: |
+          python scripts/judge.py --judge jev --comparisons routes --sample "${{ inputs.max_items }}"
+      - name: Calibration, judge vs metrics, council, run records, report
+        if: ${{ !cancelled() && (steps.llm.outcome == 'success' || steps.jev.outcome == 'success') }}
+        run: |
+          python scripts/judge.py --judge jev --summary-only || true
           python scripts/review_agreement.py || true
           python scripts/judge_vs_metric.py
           python scripts/council.py || true
@@ -77,7 +82,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "${{ steps.llm.outcome }}" = "success" ]; then
+          if [ "${{ steps.llm.outcome }}" = "success" ] || [ "${{ steps.jev.outcome }}" = "success" ]; then
             git add results review
             python - <<'EOF'
           import json, pathlib, subprocess
@@ -91,6 +96,6 @@ jobs:
           else
             git add results/judge/*/cache*.jsonl results/judge/runs 2>/dev/null || true
           fi
-          git commit -m "Judge results (${{ inputs.comparisons || 'all comparisons' }}; ${{ steps.llm.outcome }})" || echo "nothing to commit"
+          git commit -m "Judge results (${{ inputs.judges }}: ${{ inputs.comparisons || 'all comparisons' }}; llm ${{ steps.llm.outcome }}, jev ${{ steps.jev.outcome }})" || echo "nothing to commit"
           git pull --rebase --autostash
           git push
