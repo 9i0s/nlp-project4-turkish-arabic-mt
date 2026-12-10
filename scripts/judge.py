@@ -93,7 +93,13 @@ def main():
         backend = make_backend(spec, cfg["judge"]["temperature"])
     tag = args.tag or backend.name
     out_dir = JUDGE_DIR / tag
-    suffix = f"-{args.directions.replace(',', '+')}" if args.directions else ""     # one file set per job
+    # one file set per job: a later run on other comparisons never overwrites an earlier sealed mapping
+    parts = []
+    if args.comparisons and args.comparisons != "routes":
+        parts.append(args.comparisons.replace(",", "+"))
+    if args.directions:
+        parts.append(args.directions.replace(",", "+"))
+    suffix = "".join(f"-{x}" for x in parts)
     wanted = set(args.comparisons.split(",")) if args.comparisons else None
     dirs = [Direction(d["src"], d["tgt"]) for d in cfg["directions"]]
     if args.directions:
