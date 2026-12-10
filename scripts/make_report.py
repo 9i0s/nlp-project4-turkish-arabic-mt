@@ -373,8 +373,17 @@ def section_judge(cfg, lines):
                          f"[{k['lo']:.2f}, {k['hi']:.2f}] | {k['reading']} |")
         lines.append("")
     else:
-        lines += ["Calibration pending: the bilingual reviewer fills `review/calibration_*.csv`, then "
-                  "`python scripts/review_agreement.py` reports Cohen's κ against the judge.", ""]
+        lines += ["**Calibration against the bilingual reviewer: pending.** There are no usable labels from a "
+                  "reviewer who reads both languages yet. The 50 frozen calibration items per direction are on the "
+                  "blind review desk (or `review/calibration_*.csv`); `python scripts/review_agreement.py` then "
+                  "reports Cohen's κ against the judge and lists every disagreement in `results/CALIBRATION.md`.", ""]
+    chk = load("judge/judge_vs_checks.json")
+    if chk and chk.get("total", {}).get("items"):
+        t = chk["total"]
+        lines += [f"**Judge against rule-based fact checks** (needs no person): on the {t['items']} challenge probes "
+                  f"where exactly one of the two judged translations keeps the checked fact, the judge picks it "
+                  f"{t['agrees']} times, sends {t['review']} to review and disagrees {t['disagrees']} time(s). We read every "
+                  "item where they differ; our notes are in `results/CALIBRATION.md`.", ""]
     council = load("judge/council.json")
     if council and council.get("directions"):
         lines += ["**Council of judges from different vendors** (bonus): " + ", ".join(

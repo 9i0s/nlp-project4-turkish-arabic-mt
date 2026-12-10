@@ -72,8 +72,11 @@ going through English is the standard baseline. Domain: news and public-service 
   round 3 the judge found the NTREX reference contradicting the source on 40% of items (both were translated
   from English). Judge and chrF++ pick the same winner on 65% and 64% of the items both decide (κ 0.25 and
   0.24): [results/JUDGE_VS_METRIC.md](results/JUDGE_VS_METRIC.md).
-* **Calibration** against the bilingual reviewer (κ per direction, every disagreement):
-  [results/CALIBRATION.md](results/CALIBRATION.md), filled in when the reviewer's labels are in.
+* **Calibration** against the bilingual reviewer (κ per direction, every disagreement): **pending**, no
+  usable labels from a reviewer who reads both languages yet ([results/CALIBRATION.md](results/CALIBRATION.md)).
+  Meanwhile a check that needs no person: on the 12 challenge probes where our rule-based fact check separates
+  the two judged translations, the judge picks the one that keeps the fact 10 times and sends 1 to review; in the
+  one it "gets wrong", the check missed a currency change from lira to dollars.
 
 ## Bonus points
 

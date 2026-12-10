@@ -1,0 +1,168 @@
+{
+  "judge": "claude-haiku-5-5",
+  "baseline": "nllb600m",
+  "total": {
+    "items": 12,
+    "agrees": 10,
+    "review": 1,
+    "tie": 0,
+    "disagrees": 1
+  },
+  "by_comparison": {
+    "routes": {
+      "items": 1,
+      "agrees": 1,
+      "review": 0,
+      "tie": 0,
+      "disagrees": 0
+    },
+    "adapter": {
+      "items": 3,
+      "agrees": 1,
+      "review": 1,
+      "tie": 0,
+      "disagrees": 1
+    },
+    "graph": {
+      "items": 8,
+      "agrees": 8,
+      "review": 0,
+      "tie": 0,
+      "disagrees": 0
+    }
+  },
+  "items": [
+    {
+      "comparison": "routes",
+      "direction": "arb_Arab-tur_Latn",
+      "item_id": "ar-tr-21",
+      "category": "names_places",
+      "check_prefers": "pivot",
+      "judge_final": "pivot",
+      "judge_round3": "pivot",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "adapter",
+      "direction": "tur_Latn-arb_Arab",
+      "item_id": "tr-ar-02",
+      "category": "role",
+      "check_prefers": "adapter",
+      "judge_final": "review",
+      "judge_round3": "adapter",
+      "verdict": "review",
+      "note": "A fair call: both say the municipality borrowed two paintings. The baseline uses the Arabic dual (لوحين, with a gender slip), which our number check does not count as 2; the judge said tie in round 1, changed its choice after the swap, so the item went to review."
+    },
+    {
+      "comparison": "adapter",
+      "direction": "tur_Latn-arb_Arab",
+      "item_id": "tr-ar-34",
+      "category": "numbers",
+      "check_prefers": "adapter",
+      "judge_final": "baseline",
+      "judge_round3": "baseline",
+      "verdict": "disagrees",
+      "note": "The judge is right and the check is wrong. The adapter keeps 1,250.50 but turns Turkish lira into US dollars (دولار أمريكي), which a number-only check cannot see. The baseline keeps the amount and the lira but writes 1،250.50 with an Arabic comma, which our number parser does not read (the same gap fails tr-ar-34 on both baseline routes equally)."
+    },
+    {
+      "comparison": "adapter",
+      "direction": "arb_Arab-tur_Latn",
+      "item_id": "ar-tr-20",
+      "category": "negation",
+      "check_prefers": "baseline",
+      "judge_final": "baseline",
+      "judge_round3": "baseline",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "tur_Latn-arb_Arab",
+      "item_id": "tr-ar-08",
+      "category": "gender_pronoun",
+      "check_prefers": "baseline",
+      "judge_final": "baseline",
+      "judge_round3": "baseline",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "tur_Latn-arb_Arab",
+      "item_id": "tr-ar-20",
+      "category": "name_as_word",
+      "check_prefers": "graph",
+      "judge_final": "graph",
+      "judge_round3": "graph",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "tur_Latn-arb_Arab",
+      "item_id": "tr-ar-21",
+      "category": "name_as_word",
+      "check_prefers": "graph",
+      "judge_final": "graph",
+      "judge_round3": "graph",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "tur_Latn-arb_Arab",
+      "item_id": "tr-ar-22",
+      "category": "name_as_word",
+      "check_prefers": "graph",
+      "judge_final": "graph",
+      "judge_round3": "graph",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "tur_Latn-arb_Arab",
+      "item_id": "tr-ar-23",
+      "category": "name_as_word",
+      "check_prefers": "graph",
+      "judge_final": "graph",
+      "judge_round3": "graph",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "arb_Arab-tur_Latn",
+      "item_id": "ar-tr-01",
+      "category": "word_order",
+      "check_prefers": "graph",
+      "judge_final": "graph",
+      "judge_round3": "graph",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "arb_Arab-tur_Latn",
+      "item_id": "ar-tr-06",
+      "category": "name_as_word",
+      "check_prefers": "graph",
+      "judge_final": "graph",
+      "judge_round3": "graph",
+      "verdict": "agrees",
+      "note": ""
+    },
+    {
+      "comparison": "graph",
+      "direction": "arb_Arab-tur_Latn",
+      "item_id": "ar-tr-07",
+      "category": "name_as_word",
+      "check_prefers": "graph",
+      "judge_final": "graph",
+      "judge_round3": "graph",
+      "verdict": "agrees",
+      "note": ""
+    }
+  ]
+}

@@ -242,7 +242,9 @@ On challenge items that cannot be decided without context, a good judge answers 
 | jev | NLLB-200 distilled 600M | Arabic → Turkish | 72% [49%, 88%] of 18 | 77% [50%, 92%] of 13 |
 | jev | NLLB-200 distilled 600M | Turkish → Arabic | 70% [49%, 84%] of 23 | 62% [36%, 82%] of 13 |
 
-Calibration pending: the bilingual reviewer fills `review/calibration_*.csv`, then `python scripts/review_agreement.py` reports Cohen's κ against the judge.
+**Calibration against the bilingual reviewer: pending.** There are no usable labels from a reviewer who reads both languages yet. The 50 frozen calibration items per direction are on the blind review desk (or `review/calibration_*.csv`); `python scripts/review_agreement.py` then reports Cohen's κ against the judge and lists every disagreement in `results/CALIBRATION.md`.
+
+**Judge against rule-based fact checks** (needs no person): on the 12 challenge probes where exactly one of the two judged translations keeps the checked fact, the judge picks it 10 times, sends 1 to review and disagrees 1 time(s). We read every item where they differ; our notes are in `results/CALIBRATION.md`.
 
 **Council of judges from different vendors** (bonus): claude-haiku-5-5 (Anthropic), local:qwen2.5-7b-instruct (Alibaba), local:llama-3.1-8b-instruct (Meta), local:mistral-7b-instruct-v0.3 (Mistral AI). Most common final choice wins; ties between choices go to review.
 

@@ -102,7 +102,16 @@ def other_judges(dkey, human_by_id):
 def write_markdown(cfg, out):
     lines = ["# Calibration: the judge against the bilingual reviewer", "",
              f"Judge `{out['judge']}`, baseline `{out['system']}`, direct vs pivot on the held-out calibration items "
-             "(the reviewer labelled them blind, without the judge's answers).", ""]
+             "(50 frozen items per direction, listed in `data/frozen/MANIFEST.json`). The reviewer labels them blind, "
+             "without the judge's answers, on the review desk or in `review/calibration_*.csv`.", ""]
+    missing = [d for d in cfg["directions"] if f"{d['src']}-{d['tgt']}" not in out["directions"]]
+    if missing:
+        names = ("both directions" if len(missing) == len(cfg["directions"]) else
+                 ", ".join(f"{cfg['languages'][d['src']]['name']} → {cfg['languages'][d['tgt']]['name']}" for d in missing))
+        lines += [f"**Status: pending for {names}.** There are no usable labels from a bilingual reviewer yet, so "
+                  "this file reports no reviewer kappa there. We use labels only from a reviewer who reads both "
+                  "languages well and has read each item.", ""]
+        lines += interim_evidence(cfg)
     for dkey, v in out["directions"].items():
         s, t = dkey.split("-")
         k = v["kappa"]
@@ -120,6 +129,36 @@ def write_markdown(cfg, out):
             lines.append(f"| {d['item_id']} | {d['human']} | {d['judge']} | {d['judge_rationale']} | {d.get('notes', '')} |")
         lines.append("")
     (results_dir() / "CALIBRATION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def interim_evidence(cfg):
+    """What we can say about the judge without a person, until the reviewer's labels are in."""
+    lines = ["## Meanwhile: checks on the judge that need no person", ""]
+    summ = results_dir() / "judge" / "summary.json"
+    if summ.exists():
+        routes = read_json(summ).get(cfg["judge"]["model"], {}).get("routes", {}).get("ntrex", {})
+        arrow = lambda k: " → ".join(cfg["languages"][x]["name"] for x in k.split("-"))  # noqa: E731
+        cells = [f"{arrow(k)} κ = {v['kappa_round1_vs_round2']:.2f} ({v['position_consistency']:.0%} same choice)"
+                 for k, v in routes.items() if v.get("kappa_round1_vs_round2") is not None]
+        if cells:
+            lines += ["* **Position bias (round 1 vs round 2, A and B swapped):** " + "; ".join(cells) + ".", ""]
+    chk = results_dir() / "judge" / "judge_vs_checks.json"
+    if chk.exists():
+        c = read_json(chk)
+        t = c["total"]
+        lines += [f"* **Judge vs rule-based fact checks:** on the {t['items']} challenge probes where exactly one of "
+                  f"the two translations keeps the checked fact (all judged comparisons, both directions), the judge "
+                  f"picks that translation {t['agrees']} times, sends {t['review']} to review and disagrees "
+                  f"{t['disagrees']} time(s). Reading the items where they differ:", ""]
+        for it in c["items"]:
+            if it["verdict"] != "agrees":
+                lines.append(f"  * `{it['item_id']}` ({it['comparison']}, "
+                             f"{' → '.join(cfg['languages'][x]['name'] for x in it['direction'].split('-'))}): check prefers "
+                             f"{it['check_prefers']}, judge {it['judge_final']}. {it['note']}")
+        lines.append("")
+    lines += ["* **Other judges:** Jev and the council of four vendors, with their kappa against Claude, are in "
+              "`results/REPORT.md` (section 4).", ""]
+    return lines
 
 
 if __name__ == "__main__":
