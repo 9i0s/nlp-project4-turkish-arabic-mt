@@ -1,0 +1,197 @@
+{
+  "system": "nllb600m",
+  "testset": "ntrex",
+  "direction": "tur_Latn-arb_Arab",
+  "segments": 1897,
+  "part": "merged from 8",
+  "first_item": "ntrex-0101",
+  "last_item": "ntrex-1997",
+  "routes": [
+    "direct",
+    "pivot"
+  ],
+  "seconds": {
+    "direct": 5672.82,
+    "pivot_en": 3476.51,
+    "pivot": 4285.78
+  },
+  "started_utc": "2026-12-09T23:20:12Z",
+  "finished_utc": "2026-12-10T00:20:50Z",
+  "git_commit": "e2a7156e8bd5eded99ce5d4b5122606f0395dcd0",
+  "github_run": "48429194728",
+  "runner": {
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "python": "3.11.18"
+  },
+  "frozen_manifest_sha256": "77b059657ef4669f0bc08bd0d2c29d0ac0d0c84dc9764c66959807be60055a18",
+  "backend": "transformers",
+  "hf_name": "facebook/nllb-200-distilled-600M",
+  "revision_requested": "main",
+  "revision_commit": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "adapter": null,
+  "dtype": "float32",
+  "device": "cpu",
+  "threads": 4,
+  "seed": 13,
+  "transformers": "4.57.6",
+  "torch": "2.15.0+cpu",
+  "tokenizer": "tokenizer.src_lang = <source NLLB code>",
+  "generate_kwargs": {
+    "num_beams": 4,
+    "do_sample": false,
+    "num_return_sequences": 1,
+    "max_new_tokens": 256,
+    "forced_bos_token_id": "<target NLLB code>"
+  },
+  "model_generation_config_defaults": {
+    "num_beams": 1,
+    "length_penalty": 1.0,
+    "early_stopping": false,
+    "no_repeat_ngram_size": 0,
+    "repetition_penalty": 1.0,
+    "max_length": 200,
+    "do_sample": false,
+    "decoder_start_token_id": 2
+  },
+  "batch_size": 16,
+  "max_input_tokens": 400,
+  "shards": [
+    {
+      "part": ".part1of8",
+      "first_item": "ntrex-0101",
+      "last_item": "ntrex-0338",
+      "started_utc": "2026-12-09T23:20:18Z",
+      "finished_utc": "2026-12-09T23:47:59Z",
+      "seconds": {
+        "direct": 613.36,
+        "pivot_en": 457.74,
+        "pivot": 589.91
+      },
+      "output_sha256": {
+        "direct": "8dfd197507d70abcfd3f1e7f7f30060e024c2f813a1a43c2b114b3d8e925e498",
+        "pivot_en": "425c83b83f405ae1967eb4614478c37d3f66aa155d546d8e4d5bb13577901965",
+        "pivot": "6706ac80c5cf657b2e8dda854f63954ddf553d075f1a3d72424e02faddbdccdf"
+      }
+    },
+    {
+      "part": ".part2of8",
+      "first_item": "ntrex-0339",
+      "last_item": "ntrex-0576",
+      "started_utc": "2026-12-09T23:20:20Z",
+      "finished_utc": "2026-12-09T23:41:12Z",
+      "seconds": {
+        "direct": 471.29,
+        "pivot_en": 341.94,
+        "pivot": 439.13
+      },
+      "output_sha256": {
+        "direct": "015be98515dad6ef1a6fc7bcab8ba306254a75812939d7b4fc427fcf78557178",
+        "pivot_en": "580bbf97fb7bc44e7be073be05837a65f6e7c141bc1d040d8ced82e2864e4ef1",
+        "pivot": "f0e805f69f34116c12df33e0852749d7b6005e0c90193d07888de9fd07afd445"
+      }
+    },
+    {
+      "part": ".part3of8",
+      "first_item": "ntrex-0577",
+      "last_item": "ntrex-0814",
+      "started_utc": "2026-12-09T23:40:42Z",
+      "finished_utc": "2026-12-10T00:20:50Z",
+      "seconds": {
+        "direct": 1139.47,
+        "pivot_en": 563.36,
+        "pivot": 705.05
+      },
+      "output_sha256": {
+        "direct": "cf7499e2a0164efc29fc09dcf0a1302e9925d6bb45b97d23d70dd8fdf156e18c",
+        "pivot_en": "bd4014ca976a217a85ff5c5ae5aeb26d7ca513384584fc944f20710aabaefaa1",
+        "pivot": "b1a329fbcebaa8826bf5bed3607235dd23760ff4e7f7b08e3581b0fe799651e5"
+      }
+    },
+    {
+      "part": ".part4of8",
+      "first_item": "ntrex-0815",
+      "last_item": "ntrex-1052",
+      "started_utc": "2026-12-09T23:20:19Z",
+      "finished_utc": "2026-12-09T23:45:56Z",
+      "seconds": {
+        "direct": 692.19,
+        "pivot_en": 381.41,
+        "pivot": 463.36
+      },
+      "output_sha256": {
+        "direct": "5ca36b2cfb40ddc1e8ccf4d274b32fceb9623ce849b126989e89916ed3e6df05",
+        "pivot_en": "9aed5b8bfe18494281b926a4659e4110b595e91e8a1fb93aad6ad8b79795c0d0",
+        "pivot": "521540b38828c3a350e9354c164d6c0b7a9db8da259749dea942e73c119115eb"
+      }
+    },
+    {
+      "part": ".part5of8",
+      "first_item": "ntrex-1053",
+      "last_item": "ntrex-1290",
+      "started_utc": "2026-12-09T23:20:13Z",
+      "finished_utc": "2026-12-09T23:57:31Z",
+      "seconds": {
+        "direct": 984.15,
+        "pivot_en": 573.35,
+        "pivot": 679.72
+      },
+      "output_sha256": {
+        "direct": "66e504f942e927f1112b988eaf8375b5e5801b97ef63b95c2e85b6708c7d650f",
+        "pivot_en": "c85b23fc56a537ca463d9f0ba841fe0b9a74616afd4b0d601c2ae6c4e5177930",
+        "pivot": "c3505d5ab95afbbab0cecb61444ae28d68c6a1f7bdf03e9d2cf96d6bd7383cb2"
+      }
+    },
+    {
+      "part": ".part6of8",
+      "first_item": "ntrex-1291",
+      "last_item": "ntrex-1528",
+      "started_utc": "2026-12-09T23:20:12Z",
+      "finished_utc": "2026-12-09T23:45:10Z",
+      "seconds": {
+        "direct": 551.18,
+        "pivot_en": 414.29,
+        "pivot": 532.01
+      },
+      "output_sha256": {
+        "direct": "29384621d2fca509a8fd5a9b2da43cf1ee159c1fc33743317989a9482b249c64",
+        "pivot_en": "867a77da635e36f380f09532c16aa325e39946d314c1418ec54a000508f353d8",
+        "pivot": "353c3b8c00d7fd593f6387f26718ceb644ee59b379d83bc132d1b3c10511bbc6"
+      }
+    },
+    {
+      "part": ".part7of8",
+      "first_item": "ntrex-1529",
+      "last_item": "ntrex-1766",
+      "started_utc": "2026-12-09T23:20:20Z",
+      "finished_utc": "2026-12-09T23:40:29Z",
+      "seconds": {
+        "direct": 518.7,
+        "pivot_en": 337.48,
+        "pivot": 352.85
+      },
+      "output_sha256": {
+        "direct": "bdd774e7f751c66bbaca64308616cd02e609551cc504b74a9853dd7885ce4880",
+        "pivot_en": "4dbd6d0bf923e73ddebae95aa2c74a489322732f9c0cacede39b1c8d4490306e",
+        "pivot": "d03c5f23dd83dfeffd79e447b8f681448581fb99e88a5f7cbb9e7d1257ee1b97"
+      }
+    },
+    {
+      "part": ".part8of8",
+      "first_item": "ntrex-1767",
+      "last_item": "ntrex-1997",
+      "started_utc": "2026-12-09T23:20:17Z",
+      "finished_utc": "2026-12-09T23:47:30Z",
+      "seconds": {
+        "direct": 702.48,
+        "pivot_en": 406.94,
+        "pivot": 523.75
+      },
+      "output_sha256": {
+        "direct": "ae723c03f83e6246459aa79fdf61316c79d767246c871a9af50df2f733dfa30d",
+        "pivot_en": "b8802158d79c4149a0b9d1f0fe89a79d7d1379339d528693d64ef9cb27c01de6",
+        "pivot": "da6be4d92e3357c781cbc7c6741f463bee827f70b5c49878d259f09635011b7b"
+      }
+    }
+  ]
+}

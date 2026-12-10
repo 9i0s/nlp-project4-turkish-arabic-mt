@@ -1,0 +1,64 @@
+{
+  "system": "nllb600m",
+  "testset": "challenge",
+  "direction": "arb_Arab-tur_Latn",
+  "segments": 24,
+  "part": "",
+  "first_item": "ar-tr-01",
+  "last_item": "ar-tr-24",
+  "routes": [
+    "direct",
+    "pivot"
+  ],
+  "seconds": {
+    "direct": 19.27,
+    "pivot_en": 17.29,
+    "pivot": 17.95
+  },
+  "started_utc": "2026-12-09T23:38:44Z",
+  "finished_utc": "2026-12-09T23:39:38Z",
+  "git_commit": "e2a7156e8bd5eded99ce5d4b5122606f0395dcd0",
+  "github_run": "48429194728",
+  "runner": {
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "python": "3.11.18"
+  },
+  "frozen_manifest_sha256": "77b059657ef4669f0bc08bd0d2c29d0ac0d0c84dc9764c66959807be60055a18",
+  "output_sha256": {
+    "direct": "3b7c9ef230d1c3fd078214aad7c0af18b01bcf06160196af05333c2c3aa5c2f8",
+    "pivot_en": "988dacfce701939bf9d36da108c818f735289541702481fd709baf65689f3703",
+    "pivot": "e3423907b581c3a602a0e0e576c184677b450cacb824c3c4be94c2b6b18d5a46"
+  },
+  "backend": "transformers",
+  "hf_name": "facebook/nllb-200-distilled-600M",
+  "revision_requested": "main",
+  "revision_commit": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "adapter": null,
+  "dtype": "float32",
+  "device": "cpu",
+  "threads": 4,
+  "seed": 13,
+  "transformers": "4.57.6",
+  "torch": "2.15.0+cpu",
+  "tokenizer": "tokenizer.src_lang = <source NLLB code>",
+  "generate_kwargs": {
+    "num_beams": 4,
+    "do_sample": false,
+    "num_return_sequences": 1,
+    "max_new_tokens": 256,
+    "forced_bos_token_id": "<target NLLB code>"
+  },
+  "model_generation_config_defaults": {
+    "num_beams": 1,
+    "length_penalty": 1.0,
+    "early_stopping": false,
+    "no_repeat_ngram_size": 0,
+    "repetition_penalty": 1.0,
+    "max_length": 200,
+    "do_sample": false,
+    "decoder_start_token_id": 2
+  },
+  "batch_size": 16,
+  "max_input_tokens": 400
+}

@@ -1,0 +1,197 @@
+{
+  "system": "nllb600m",
+  "testset": "ntrex",
+  "direction": "arb_Arab-tur_Latn",
+  "segments": 1897,
+  "part": "merged from 8",
+  "first_item": "ntrex-0101",
+  "last_item": "ntrex-1997",
+  "routes": [
+    "direct",
+    "pivot"
+  ],
+  "seconds": {
+    "direct": 4605.74,
+    "pivot_en": 4132.43,
+    "pivot": 4098.09
+  },
+  "started_utc": "2026-12-09T23:20:12Z",
+  "finished_utc": "2026-12-10T00:09:48Z",
+  "git_commit": "e2a7156e8bd5eded99ce5d4b5122606f0395dcd0",
+  "github_run": "48429194728",
+  "runner": {
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "python": "3.11.18"
+  },
+  "frozen_manifest_sha256": "77b059657ef4669f0bc08bd0d2c29d0ac0d0c84dc9764c66959807be60055a18",
+  "backend": "transformers",
+  "hf_name": "facebook/nllb-200-distilled-600M",
+  "revision_requested": "main",
+  "revision_commit": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "adapter": null,
+  "dtype": "float32",
+  "device": "cpu",
+  "threads": 4,
+  "seed": 13,
+  "transformers": "4.57.6",
+  "torch": "2.15.0+cpu",
+  "tokenizer": "tokenizer.src_lang = <source NLLB code>",
+  "generate_kwargs": {
+    "num_beams": 4,
+    "do_sample": false,
+    "num_return_sequences": 1,
+    "max_new_tokens": 256,
+    "forced_bos_token_id": "<target NLLB code>"
+  },
+  "model_generation_config_defaults": {
+    "num_beams": 1,
+    "length_penalty": 1.0,
+    "early_stopping": false,
+    "no_repeat_ngram_size": 0,
+    "repetition_penalty": 1.0,
+    "max_length": 200,
+    "do_sample": false,
+    "decoder_start_token_id": 2
+  },
+  "batch_size": 16,
+  "max_input_tokens": 400,
+  "shards": [
+    {
+      "part": ".part1of8",
+      "first_item": "ntrex-0101",
+      "last_item": "ntrex-0338",
+      "started_utc": "2026-12-09T23:20:22Z",
+      "finished_utc": "2026-12-09T23:38:44Z",
+      "seconds": {
+        "direct": 395.64,
+        "pivot_en": 346.17,
+        "pivot": 360.6
+      },
+      "output_sha256": {
+        "direct": "486d59bcbe737d175ecef83b7dcb887c8d6a61ab4504768d2f364b2727ab2580",
+        "pivot_en": "123fd8b6f25dd5587ee934f05dd0dca1ed0d756fabbf3fe59c04f1bb5488e5fe",
+        "pivot": "cf2b9b98f72d88d032a4d4ff57ad6ba89cbfa174cf600ac8be4935faa01ac0d1"
+      }
+    },
+    {
+      "part": ".part2of8",
+      "first_item": "ntrex-0339",
+      "last_item": "ntrex-0576",
+      "started_utc": "2026-12-09T23:20:14Z",
+      "finished_utc": "2026-12-09T23:47:19Z",
+      "seconds": {
+        "direct": 633.29,
+        "pivot_en": 392.08,
+        "pivot": 599.92
+      },
+      "output_sha256": {
+        "direct": "c4d749812effa97d92e31e4ff025776c19641bb25b03c533115747f1ae1e714c",
+        "pivot_en": "3188fac8e392f67bc80aa8f0cbcb83997eccced206860f8e5630473131405560",
+        "pivot": "1545d02a10c9f8d1aad3dfc3003e33726a655de3bcf317fc1fcec561c2cfdab8"
+      }
+    },
+    {
+      "part": ".part3of8",
+      "first_item": "ntrex-0577",
+      "last_item": "ntrex-0814",
+      "started_utc": "2026-12-09T23:41:44Z",
+      "finished_utc": "2026-12-10T00:09:48Z",
+      "seconds": {
+        "direct": 608.43,
+        "pivot_en": 529.0,
+        "pivot": 546.88
+      },
+      "output_sha256": {
+        "direct": "9441a41b70b5bd67f19f59a727b2892f67325897e879a3da82eef19654738a39",
+        "pivot_en": "9e06175760eb9aceda74cc67ddb3e3b07f9792654f8dad3b5396c30ae70e6a56",
+        "pivot": "8ab0f82fda5699938bdf601971b71aec57b33d4df6541d235e0d40ea2dd05f6c"
+      }
+    },
+    {
+      "part": ".part4of8",
+      "first_item": "ntrex-0815",
+      "last_item": "ntrex-1052",
+      "started_utc": "2026-12-09T23:20:12Z",
+      "finished_utc": "2026-12-09T23:55:27Z",
+      "seconds": {
+        "direct": 825.34,
+        "pivot_en": 578.55,
+        "pivot": 710.54
+      },
+      "output_sha256": {
+        "direct": "3d2dda54f842437dc99b3744456a180f4dff57fab50c107101d0443eecd914cf",
+        "pivot_en": "12093d81b06db89236c073207394e5d925af946e1a59d8dd36ba08dad46b6d8b",
+        "pivot": "3cd39f06333bad23a2f1759163df61628c9d527213841bf98ee471ce99c2a12d"
+      }
+    },
+    {
+      "part": ".part5of8",
+      "first_item": "ntrex-1053",
+      "last_item": "ntrex-1290",
+      "started_utc": "2026-12-09T23:20:14Z",
+      "finished_utc": "2026-12-09T23:45:08Z",
+      "seconds": {
+        "direct": 520.16,
+        "pivot_en": 480.43,
+        "pivot": 493.71
+      },
+      "output_sha256": {
+        "direct": "a55b7b9e1541bb8b62733e8426eaca7f6362996d458cb20bf9b109f1de38034b",
+        "pivot_en": "5a4b943847e686905267e0dd7073856cf8aaeaf32c0f730b7d3c8a29dd9bab7f",
+        "pivot": "f22cf85102f2a2eaa70553ef5f44086badd8163cdc98ead8e8d5065be9566223"
+      }
+    },
+    {
+      "part": ".part6of8",
+      "first_item": "ntrex-1291",
+      "last_item": "ntrex-1528",
+      "started_utc": "2026-12-09T23:36:44Z",
+      "finished_utc": "2026-12-10T00:04:42Z",
+      "seconds": {
+        "direct": 589.27,
+        "pivot_en": 546.09,
+        "pivot": 542.49
+      },
+      "output_sha256": {
+        "direct": "ddbacca975170e02c83379dc3d7dcae5ffe83885de9b293fb274bd5a92973ee5",
+        "pivot_en": "10ab96cd9217e926e405a765f32740078ce0abfd1d1f58535c53950024b57474",
+        "pivot": "877a8d19cc4248954d3bee490ffbaff3e32659d2e874efa63298d5e9b9ac1d59"
+      }
+    },
+    {
+      "part": ".part7of8",
+      "first_item": "ntrex-1529",
+      "last_item": "ntrex-1766",
+      "started_utc": "2026-12-09T23:20:24Z",
+      "finished_utc": "2026-12-09T23:35:43Z",
+      "seconds": {
+        "direct": 317.61,
+        "pivot_en": 303.13,
+        "pivot": 298.3
+      },
+      "output_sha256": {
+        "direct": "b59d23c2ec7d604f01bd5355c77be024ef6f97225628eece815dd82704f5598e",
+        "pivot_en": "75f0df9c469cba81ff4f6731f56fee6704d3e7ab16a9a76c2575cead320b5356",
+        "pivot": "ffa899e7213e349695088c00d723571afa98c15aa30c543fc09b6753208e46d3"
+      }
+    },
+    {
+      "part": ".part8of8",
+      "first_item": "ntrex-1767",
+      "last_item": "ntrex-1997",
+      "started_utc": "2026-12-09T23:20:18Z",
+      "finished_utc": "2026-12-09T23:57:16Z",
+      "seconds": {
+        "direct": 716.0,
+        "pivot_en": 956.98,
+        "pivot": 545.65
+      },
+      "output_sha256": {
+        "direct": "ed621539ba5ea0742543cf4465afe108fab2d61ebe7211d89772f30f63b459af",
+        "pivot_en": "ce2d9d817b984e08493725512bb2a19a2d0e320497d67b7b69e9d97b6c859002",
+        "pivot": "741ed8e4fc18d228d7a827d49962169fc2209439e38f5b75a7170073e935dec1"
+      }
+    }
+  ]
+}
