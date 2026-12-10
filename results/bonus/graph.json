@@ -1,0 +1,1122 @@
+{
+  "directions": {
+    "tur_Latn-arb_Arab": {
+      "challenge": {
+        "n": 44,
+        "placeholders_lost": 1,
+        "names_protected": 10,
+        "baseline_direct": {
+          "checks_passed": 24,
+          "checks": 43,
+          "by_category": {
+            "role": [
+              3,
+              6
+            ],
+            "gender_pronoun": [
+              3,
+              3
+            ],
+            "gender_profession": [
+              2,
+              2
+            ],
+            "word_sense": [
+              6,
+              8
+            ],
+            "name_as_word": [
+              0,
+              6
+            ],
+            "idiom": [
+              1,
+              5
+            ],
+            "modality": [
+              2,
+              3
+            ],
+            "numbers": [
+              4,
+              5
+            ],
+            "register": [
+              1,
+              1
+            ],
+            "negation": [
+              1,
+              2
+            ],
+            "context_ambiguity": [
+              1,
+              2
+            ]
+          },
+          "names_kept": 0.1111111111111111,
+          "numbers_kept": 0.75
+        },
+        "baseline_pivot": {
+          "checks_passed": 24,
+          "checks": 43,
+          "by_category": {
+            "role": [
+              3,
+              6
+            ],
+            "gender_pronoun": [
+              3,
+              3
+            ],
+            "gender_profession": [
+              2,
+              2
+            ],
+            "word_sense": [
+              6,
+              8
+            ],
+            "name_as_word": [
+              0,
+              6
+            ],
+            "idiom": [
+              1,
+              5
+            ],
+            "modality": [
+              2,
+              3
+            ],
+            "numbers": [
+              4,
+              5
+            ],
+            "register": [
+              1,
+              1
+            ],
+            "negation": [
+              1,
+              2
+            ],
+            "context_ambiguity": [
+              1,
+              2
+            ]
+          },
+          "names_kept": 0.1111111111111111,
+          "numbers_kept": 0.625
+        },
+        "graph_nllb": {
+          "checks_passed": 27,
+          "checks": 43,
+          "by_category": {
+            "role": [
+              3,
+              6
+            ],
+            "gender_pronoun": [
+              2,
+              3
+            ],
+            "gender_profession": [
+              2,
+              2
+            ],
+            "word_sense": [
+              6,
+              8
+            ],
+            "name_as_word": [
+              4,
+              6
+            ],
+            "idiom": [
+              1,
+              5
+            ],
+            "modality": [
+              2,
+              3
+            ],
+            "numbers": [
+              4,
+              5
+            ],
+            "register": [
+              1,
+              1
+            ],
+            "negation": [
+              1,
+              2
+            ],
+            "context_ambiguity": [
+              1,
+              2
+            ]
+          },
+          "names_kept": 0.8888888888888888,
+          "numbers_kept": 0.75
+        },
+        "llm_plain": {
+          "checks_passed": 39,
+          "checks": 43,
+          "by_category": {
+            "role": [
+              6,
+              6
+            ],
+            "gender_pronoun": [
+              3,
+              3
+            ],
+            "gender_profession": [
+              2,
+              2
+            ],
+            "word_sense": [
+              8,
+              8
+            ],
+            "name_as_word": [
+              4,
+              6
+            ],
+            "idiom": [
+              4,
+              5
+            ],
+            "modality": [
+              2,
+              3
+            ],
+            "numbers": [
+              5,
+              5
+            ],
+            "register": [
+              1,
+              1
+            ],
+            "negation": [
+              2,
+              2
+            ],
+            "context_ambiguity": [
+              2,
+              2
+            ]
+          },
+          "names_kept": 0.2222222222222222,
+          "numbers_kept": 0.7916666666666666
+        },
+        "llm_graph": {
+          "checks_passed": 42,
+          "checks": 43,
+          "by_category": {
+            "role": [
+              6,
+              6
+            ],
+            "gender_pronoun": [
+              3,
+              3
+            ],
+            "gender_profession": [
+              2,
+              2
+            ],
+            "word_sense": [
+              8,
+              8
+            ],
+            "name_as_word": [
+              5,
+              6
+            ],
+            "idiom": [
+              5,
+              5
+            ],
+            "modality": [
+              3,
+              3
+            ],
+            "numbers": [
+              5,
+              5
+            ],
+            "register": [
+              1,
+              1
+            ],
+            "negation": [
+              2,
+              2
+            ],
+            "context_ambiguity": [
+              2,
+              2
+            ]
+          },
+          "names_kept": 1.0,
+          "numbers_kept": 0.7916666666666666
+        }
+      },
+      "ntrex": {
+        "n": 60,
+        "placeholders_lost": 4,
+        "names_protected": 43,
+        "baseline_direct": {
+          "chrf": 37.1,
+          "bleu": 8.5,
+          "names_kept": 0.7388888888888888,
+          "numbers_kept": 0.36585365853658536
+        },
+        "baseline_pivot": {
+          "chrf": 38.3,
+          "bleu": 10.3,
+          "names_kept": 0.7305555555555555,
+          "numbers_kept": 0.36585365853658536
+        },
+        "graph_nllb": {
+          "chrf": 36.6,
+          "bleu": 8.0,
+          "names_kept": 0.8666666666666667,
+          "numbers_kept": 0.36585365853658536
+        },
+        "llm_plain": {
+          "chrf": 40.4,
+          "bleu": 9.6,
+          "names_kept": 0.7722222222222221,
+          "numbers_kept": 0.3902439024390244
+        },
+        "llm_graph": {
+          "chrf": 39.6,
+          "bleu": 8.7,
+          "names_kept": 0.9666666666666667,
+          "numbers_kept": 0.3902439024390244
+        }
+      }
+    },
+    "arb_Arab-tur_Latn": {
+      "challenge": {
+        "n": 24,
+        "placeholders_lost": 0,
+        "names_protected": 4,
+        "baseline_direct": {
+          "checks_passed": 13,
+          "checks": 23,
+          "by_category": {
+            "word_order": [
+              0,
+              1
+            ],
+            "role": [
+              2,
+              3
+            ],
+            "reason": [
+              1,
+              1
+            ],
+            "name_as_word": [
+              0,
+              2
+            ],
+            "weather": [
+              1,
+              1
+            ],
+            "idiom": [
+              2,
+              4
+            ],
+            "numbers": [
+              1,
+              3
+            ],
+            "date": [
+              1,
+              1
+            ],
+            "negation": [
+              2,
+              2
+            ],
+            "modality": [
+              1,
+              1
+            ],
+            "context_ambiguity": [
+              1,
+              2
+            ],
+            "names_places": [
+              0,
+              1
+            ],
+            "gender": [
+              1,
+              1
+            ]
+          },
+          "names_kept": 0.0,
+          "numbers_kept": 0.8
+        },
+        "baseline_pivot": {
+          "checks_passed": 14,
+          "checks": 23,
+          "by_category": {
+            "word_order": [
+              0,
+              1
+            ],
+            "role": [
+              2,
+              3
+            ],
+            "reason": [
+              1,
+              1
+            ],
+            "name_as_word": [
+              0,
+              2
+            ],
+            "weather": [
+              1,
+              1
+            ],
+            "idiom": [
+              2,
+              4
+            ],
+            "numbers": [
+              1,
+              3
+            ],
+            "date": [
+              1,
+              1
+            ],
+            "negation": [
+              2,
+              2
+            ],
+            "modality": [
+              1,
+              1
+            ],
+            "context_ambiguity": [
+              1,
+              2
+            ],
+            "names_places": [
+              1,
+              1
+            ],
+            "gender": [
+              1,
+              1
+            ]
+          },
+          "names_kept": 0.0,
+          "numbers_kept": 0.8
+        },
+        "graph_nllb": {
+          "checks_passed": 16,
+          "checks": 23,
+          "by_category": {
+            "word_order": [
+              1,
+              1
+            ],
+            "role": [
+              2,
+              3
+            ],
+            "reason": [
+              1,
+              1
+            ],
+            "name_as_word": [
+              2,
+              2
+            ],
+            "weather": [
+              1,
+              1
+            ],
+            "idiom": [
+              2,
+              4
+            ],
+            "numbers": [
+              1,
+              3
+            ],
+            "date": [
+              1,
+              1
+            ],
+            "negation": [
+              2,
+              2
+            ],
+            "modality": [
+              1,
+              1
+            ],
+            "context_ambiguity": [
+              1,
+              2
+            ],
+            "names_places": [
+              0,
+              1
+            ],
+            "gender": [
+              1,
+              1
+            ]
+          },
+          "names_kept": 1.0,
+          "numbers_kept": 0.8
+        },
+        "llm_plain": {
+          "checks_passed": 21,
+          "checks": 23,
+          "by_category": {
+            "word_order": [
+              1,
+              1
+            ],
+            "role": [
+              3,
+              3
+            ],
+            "reason": [
+              1,
+              1
+            ],
+            "name_as_word": [
+              1,
+              2
+            ],
+            "weather": [
+              1,
+              1
+            ],
+            "idiom": [
+              4,
+              4
+            ],
+            "numbers": [
+              3,
+              3
+            ],
+            "date": [
+              1,
+              1
+            ],
+            "negation": [
+              2,
+              2
+            ],
+            "modality": [
+              1,
+              1
+            ],
+            "context_ambiguity": [
+              1,
+              2
+            ],
+            "names_places": [
+              1,
+              1
+            ],
+            "gender": [
+              1,
+              1
+            ]
+          },
+          "names_kept": 0.6666666666666666,
+          "numbers_kept": 0.8
+        },
+        "llm_graph": {
+          "checks_passed": 22,
+          "checks": 23,
+          "by_category": {
+            "word_order": [
+              1,
+              1
+            ],
+            "role": [
+              2,
+              3
+            ],
+            "reason": [
+              1,
+              1
+            ],
+            "name_as_word": [
+              2,
+              2
+            ],
+            "weather": [
+              1,
+              1
+            ],
+            "idiom": [
+              4,
+              4
+            ],
+            "numbers": [
+              3,
+              3
+            ],
+            "date": [
+              1,
+              1
+            ],
+            "negation": [
+              2,
+              2
+            ],
+            "modality": [
+              1,
+              1
+            ],
+            "context_ambiguity": [
+              2,
+              2
+            ],
+            "names_places": [
+              1,
+              1
+            ],
+            "gender": [
+              1,
+              1
+            ]
+          },
+          "names_kept": 1.0,
+          "numbers_kept": 0.8
+        }
+      },
+      "ntrex": {
+        "n": 60,
+        "placeholders_lost": 1,
+        "names_protected": 27,
+        "baseline_direct": {
+          "chrf": 39.3,
+          "bleu": 10.0,
+          "names_kept": 0.34722222222222227,
+          "numbers_kept": 0.8846153846153846
+        },
+        "baseline_pivot": {
+          "chrf": 40.7,
+          "bleu": 11.0,
+          "names_kept": 0.4166666666666667,
+          "numbers_kept": 0.9230769230769231
+        },
+        "graph_nllb": {
+          "chrf": 39.0,
+          "bleu": 9.2,
+          "names_kept": 0.8125,
+          "numbers_kept": 0.8846153846153846
+        },
+        "llm_plain": {
+          "chrf": 44.8,
+          "bleu": 14.8,
+          "names_kept": 0.4791666666666667,
+          "numbers_kept": 0.9615384615384616
+        },
+        "llm_graph": {
+          "chrf": 42.5,
+          "bleu": 9.8,
+          "names_kept": 0.875,
+          "numbers_kept": 0.9230769230769231
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-01",
+      "src": "Müze, tabloyu belediyeye iki yıllığına ödünç verdi.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Müze",
+            "type": "organization",
+            "is_personal_name": false,
+            "target_form": "المتحف"
+          },
+          {
+            "id": "e2",
+            "text": "tablo",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "اللوحة"
+          },
+          {
+            "id": "e3",
+            "text": "belediye",
+            "type": "organization",
+            "is_personal_name": false,
+            "target_form": "البلدية"
+          },
+          {
+            "id": "e4",
+            "text": "iki yıl",
+            "type": "time",
+            "is_personal_name": false,
+            "target_form": "2 سنة"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "lent",
+            "object": "e2"
+          },
+          {
+            "subject": "e1",
+            "predicate": "lent to",
+            "object": "e3"
+          }
+        ],
+        "properties": [
+          {
+            "entity": "e2",
+            "attribute": "loan duration",
+            "value": "2 years (e4)"
+          },
+          {
+            "entity": "e1",
+            "attribute": "tense",
+            "value": "past"
+          }
+        ]
+      },
+      "baseline_direct": "قام المتحف بإعارة اللوحة إلى البلدية لمدة عامين.",
+      "baseline_pivot": "استعير المتحف اللوحة إلى البلدية لمدة عامين.",
+      "graph_nllb": "قام المتحف بإعارة اللوحة إلى البلدية لمدة عامين.",
+      "llm_plain": "أعارت المتحف اللوحة للبلدية لمدة عامين.",
+      "llm_graph": "أعارت المتحف اللوحة إلى البلدية لمدة سنتين."
+    },
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-02",
+      "src": "Belediye, müzeden iki tablo ödünç aldı.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Belediye",
+            "type": "organization",
+            "is_personal_name": false,
+            "target_form": "البلدية"
+          },
+          {
+            "id": "e2",
+            "text": "müze",
+            "type": "place",
+            "is_personal_name": false,
+            "target_form": "المتحف"
+          },
+          {
+            "id": "e3",
+            "text": "iki",
+            "type": "number",
+            "is_personal_name": false,
+            "target_form": "2"
+          },
+          {
+            "id": "e4",
+            "text": "tablo",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "لوحة"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "borrowed",
+            "object": "e4"
+          },
+          {
+            "subject": "e1",
+            "predicate": "borrowed from",
+            "object": "e2"
+          }
+        ],
+        "properties": [
+          {
+            "entity": "e4",
+            "attribute": "quantity",
+            "value": "2"
+          },
+          {
+            "entity": "e1",
+            "attribute": "tense",
+            "value": "past"
+          }
+        ]
+      },
+      "baseline_direct": "استعرت البلدية لوحين من المتحف",
+      "baseline_pivot": "استعرت المدينة رسمتين من المتحف.",
+      "graph_nllb": "استعرت البلدية لوحين من المتحف",
+      "llm_plain": "استعارت البلدية لوحتين من المتحف.",
+      "llm_graph": "استعارت البلدية لوحتين من المتحف."
+    },
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-03",
+      "src": "Kütüphane, okula elli kitap bağışladı.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Kütüphane",
+            "type": "organization",
+            "is_personal_name": false,
+            "target_form": "مكتبة"
+          },
+          {
+            "id": "e2",
+            "text": "okul",
+            "type": "place",
+            "is_personal_name": false,
+            "target_form": "مدرسة"
+          },
+          {
+            "id": "e3",
+            "text": "elli",
+            "type": "number",
+            "is_personal_name": false,
+            "target_form": "50"
+          },
+          {
+            "id": "e4",
+            "text": "kitap",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "كتب"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "donated",
+            "object": "e4"
+          },
+          {
+            "subject": "e1",
+            "predicate": "donated_to",
+            "object": "e2"
+          }
+        ],
+        "properties": [
+          {
+            "entity": "e4",
+            "attribute": "count",
+            "value": "50"
+          },
+          {
+            "entity": "e1",
+            "attribute": "tense",
+            "value": "past"
+          }
+        ]
+      },
+      "baseline_direct": "المكتبة قدمت 50 كتابًا للمدرسة.",
+      "baseline_pivot": "أعطت المكتبة 50 كتاباً للمدرسة.",
+      "graph_nllb": "المكتبة قدمت 50 كتابًا للمدرسة.",
+      "llm_plain": "تبرعت المكتبة بخمسين كتابًا للمدرسة.",
+      "llm_graph": "تبرعت المكتبة للمدرسة بخمسين كتابًا."
+    },
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-04",
+      "src": "Ev sahibi daireyi bir üniversite öğrencisine kiraya verdi.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Ev sahibi",
+            "type": "person",
+            "is_personal_name": false,
+            "target_form": "مالك العقار"
+          },
+          {
+            "id": "e2",
+            "text": "daire",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "شقة"
+          },
+          {
+            "id": "e3",
+            "text": "üniversite öğrencisi",
+            "type": "person",
+            "is_personal_name": false,
+            "target_form": "طالب جامعي"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "rented out",
+            "object": "e2"
+          },
+          {
+            "subject": "e1",
+            "predicate": "rented out to",
+            "object": "e3"
+          }
+        ],
+        "properties": [
+          {
+            "entity": "e2",
+            "attribute": "transaction type",
+            "value": "rent (kiraya)"
+          }
+        ]
+      },
+      "baseline_direct": "لقد استأجر المالك الشقة لطالب جامعي",
+      "baseline_pivot": "صاحب المنزل استأجر الشقة لطالب جامعي",
+      "graph_nllb": "لقد استأجر المالك الشقة لطالب جامعي",
+      "llm_plain": "أجّر المالك الشقة لطالب جامعي.",
+      "llm_graph": "أجّر مالك العقار الشقة لطالب جامعي."
+    },
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-05",
+      "src": "Hastane yeni ambulansları Kızılay'dan satın aldı.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Hastane",
+            "type": "organization",
+            "is_personal_name": false,
+            "target_form": "مستشفى"
+          },
+          {
+            "id": "e2",
+            "text": "ambulans",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "سيارات إسعاف"
+          },
+          {
+            "id": "e3",
+            "text": "Kızılay",
+            "type": "place",
+            "is_personal_name": false,
+            "target_form": "كيزيلاي"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "bought",
+            "object": "e2"
+          },
+          {
+            "subject": "e1",
+            "predicate": "bought from",
+            "object": "e3"
+          }
+        ],
+        "properties": [
+          {
+            "entity": "e2",
+            "attribute": "condition",
+            "value": "new"
+          }
+        ]
+      },
+      "baseline_direct": "لقد اشترت المستشفى سيارات الإسعاف الجديدة من (ريدلا).",
+      "baseline_pivot": "اشترى المستشفى سيارات الإسعاف الجديدة من (ريد).",
+      "graph_nllb": "لقد اشترت المستشفى سيارات الإسعاف الجديدة من (ريدلا).",
+      "llm_plain": "اشترى المستشفى سيارات إسعاف جديدة من الهلال الأحمر.",
+      "llm_graph": "اشترى المستشفى سيارات إسعاف جديدة من كيزيلاي."
+    },
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-06",
+      "src": "Valilik depremzedelere çadır dağıttı; çadırları AFAD sağladı.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Valilik",
+            "type": "organization",
+            "is_personal_name": false,
+            "target_form": "المحافظية"
+          },
+          {
+            "id": "e2",
+            "text": "depremzede",
+            "type": "person",
+            "is_personal_name": false,
+            "target_form": "المتضررون من الزلزال"
+          },
+          {
+            "id": "e3",
+            "text": "çadır",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "خيام"
+          },
+          {
+            "id": "e4",
+            "text": "AFAD",
+            "type": "organization",
+            "is_personal_name": false,
+            "target_form": "هيئة الكوارث والطوارئ التركية (آفاد)"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "distributed",
+            "object": "e3"
+          },
+          {
+            "subject": "e1",
+            "predicate": "distributed to",
+            "object": "e2"
+          },
+          {
+            "subject": "e4",
+            "predicate": "provided",
+            "object": "e3"
+          }
+        ],
+        "properties": [
+          {
+            "entity": "e1",
+            "attribute": "tense",
+            "value": "past"
+          },
+          {
+            "entity": "e4",
+            "attribute": "tense",
+            "value": "past"
+          }
+        ]
+      },
+      "baseline_direct": "الحاكم قام بتوزيع الخيام على المصابين بالزلازل",
+      "baseline_pivot": "قام الحاكم بتوزيع الخيام على ضحايا الزلازل، قام الفاد بتوزيع الخيام.",
+      "graph_nllb": "الحاكم قام بتوزيع الخيام على المصابين بالزلازل",
+      "llm_plain": "وزّعت الولاية الخيام على المتضررين من الزلزال؛ وقد وفّرت هيئة إدارة الكوارث والطوارئ (آفاد) الخيام.",
+      "llm_graph": "وزّعت المحافظية خياماً على المتضررين من الزلزال؛ وقد وفّرت هيئة الكوارث والطوارئ التركية (آفاد) الخيام."
+    },
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-20",
+      "src": "Yağmur Kaya'nın başvurusu bugün onaylandı.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Yağmur Kaya",
+            "type": "person",
+            "is_personal_name": true,
+            "target_form": "ياغمور كايا"
+          },
+          {
+            "id": "e2",
+            "text": "başvuru",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "الطلب"
+          },
+          {
+            "id": "e3",
+            "text": "bugün",
+            "type": "time",
+            "is_personal_name": false,
+            "target_form": "اليوم"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "has application",
+            "object": "e2"
+          },
+          {
+            "subject": "e2",
+            "predicate": "approved on",
+            "object": "e3"
+          }
+        ],
+        "properties": [
+          {
+            "entity": "e2",
+            "attribute": "status",
+            "value": "approved"
+          },
+          {
+            "entity": "e3",
+            "attribute": "relation to event",
+            "value": "day of approval"
+          }
+        ]
+      },
+      "baseline_direct": "لقد تمت الموافقة على طلب \"صخرة الأمطار\" اليوم",
+      "baseline_pivot": "طلب (رين روك) تمت الموافقة عليه اليوم",
+      "graph_nllb": "لقد تم تأكيد طلب ياغمور كايا اليوم",
+      "llm_plain": "تمت الموافقة على طلب يağmur كaya اليوم.",
+      "llm_graph": "تمت الموافقة على طلب ياغمور كايا اليوم."
+    },
+    {
+      "direction": "tur_Latn-arb_Arab",
+      "id": "tr-ar-21",
+      "src": "Barış Doğan ihale sonuçlarını açıkladı.",
+      "graph": {
+        "entities": [
+          {
+            "id": "e1",
+            "text": "Barış Doğan",
+            "type": "person",
+            "is_personal_name": true,
+            "target_form": "باريش دوغان"
+          },
+          {
+            "id": "e2",
+            "text": "ihale sonuçları",
+            "type": "object",
+            "is_personal_name": false,
+            "target_form": "نتائج المناقصة"
+          }
+        ],
+        "relations": [
+          {
+            "subject": "e1",
+            "predicate": "announced",
+            "object": "e2"
+          }
+        ],
+        "properties": []
+      },
+      "baseline_direct": "أعلن \"بيش دوغان\" عن نتائج الاحتلال",
+      "baseline_pivot": "أعلن \"بيس دوغان\" عن عواقب الاعتقال.",
+      "graph_nllb": "(باريش دوغان) أعلن عن النتائج",
+      "llm_plain": "أعلن باريش دوغان نتائج المناقصة.",
+      "llm_graph": "أعلن باريش دوغان نتائج المناقصة."
+    }
+  ]
+}

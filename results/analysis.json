@@ -1,4 +1,2224 @@
 {
+  "graph_nllb": {
+    "challenge": {
+      "arb_Arab-tur_Latn": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.0,
+            "too_long_rate": 0.0,
+            "number_preservation": 0.5,
+            "numbers_expected": 2,
+            "mean_latin_share": null,
+            "mean_len_ratio": 0.9840833333333334,
+            "n": 24
+          }
+        },
+        "examples": {
+          "direct": {
+            "numbers_lost": [
+              {
+                "id": "ar-tr-12",
+                "src": "بلغت قيمة الفاتورة ١٬٢٥٠٫٥٠ ليرة.",
+                "ref": "Faturanın tutarı 1.250,50 lira oldu.",
+                "hyp": "Faturanın değeri 1.250.50 liraydı."
+              }
+            ]
+          }
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.6956521739130435,
+            "passed": 16,
+            "checked": 23,
+            "by_category": {
+              "word_order": {
+                "passed": 1,
+                "checked": 1
+              },
+              "role": {
+                "passed": 2,
+                "checked": 3
+              },
+              "reason": {
+                "passed": 1,
+                "checked": 1
+              },
+              "name_as_word": {
+                "passed": 2,
+                "checked": 2
+              },
+              "weather": {
+                "passed": 1,
+                "checked": 1
+              },
+              "idiom": {
+                "passed": 2,
+                "checked": 4
+              },
+              "numbers": {
+                "passed": 1,
+                "checked": 3
+              },
+              "date": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 2,
+                "checked": 2
+              },
+              "modality": {
+                "passed": 1,
+                "checked": 1
+              },
+              "context_ambiguity": {
+                "passed": 1,
+                "checked": 2
+              },
+              "names_places": {
+                "passed": 0,
+                "checked": 1
+              },
+              "gender": {
+                "passed": 1,
+                "checked": 1
+              }
+            },
+            "items": [
+              {
+                "id": "ar-tr-01",
+                "category": "word_order",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sadece yarın, Sami."
+              },
+              {
+                "id": "ar-tr-02",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Belediye otobüsleri okula bir ay boyunca ödünç verdi."
+              },
+              {
+                "id": "ar-tr-03",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: iki öğrenci"
+                ],
+                "hyp": "Taliban kütüphaneden iki kitap ödünç aldı."
+              },
+              {
+                "id": "ar-tr-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Fabrikayı bir Türk yatırımcısına sattım."
+              },
+              {
+                "id": "ar-tr-05",
+                "category": "reason",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Doktor gecikti çünkü yol kapalıydı."
+              },
+              {
+                "id": "ar-tr-06",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Emel yarın Göçmenlik Ofisini ziyaret edeceğini söyledi."
+              },
+              {
+                "id": "ar-tr-07",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Said ve Nur misafirleri havaalanında karşılıyor."
+              },
+              {
+                "id": "ar-tr-08",
+                "category": "weather",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sabahtan beri şiddetli bir yağmur yağmaktadır."
+              },
+              {
+                "id": "ar-tr-09",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "İki kuşu tek bir taşla vurdu."
+              },
+              {
+                "id": "ar-tr-10",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "contains forbidden: ayak",
+                  "contains forbidden: bacak"
+                ],
+                "hyp": "Seçim hazırlıkları ayak ve bacak yürütülüyor."
+              },
+              {
+                "id": "ar-tr-11",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bu benim işim değil."
+              },
+              {
+                "id": "ar-tr-12",
+                "category": "numbers",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "number missing: 1250.5"
+                ],
+                "hyp": "Faturanın değeri 1.250.50 liraydı."
+              },
+              {
+                "id": "ar-tr-13",
+                "category": "date",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kış dönemi 1 Kasım'da başlıyor."
+              },
+              {
+                "id": "ar-tr-14",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Lütfen eşyaları kontrolsüz bırakmayın."
+              },
+              {
+                "id": "ar-tr-15",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Tren kar yüzünden geç kalabilir."
+              },
+              {
+                "id": "ar-tr-16",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "Gözünü gördüm."
+              },
+              {
+                "id": "ar-tr-17",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: pınar | kaynak | çeşme | memba | kuyu",
+                  "contains forbidden: göz"
+                ],
+                "hyp": "Sıcak bir yazdan sonra göz kuruyor."
+              },
+              {
+                "id": "ar-tr-18",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sol gözünde inflamasyon var."
+              },
+              {
+                "id": "ar-tr-19",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: umut verici | ümit verici | umut vaat | olumlu | sevindirici | müjdeli | umut vadeden"
+                ],
+                "hyp": "Sonuçlar iyidir ama daha uzun bir yol var."
+              },
+              {
+                "id": "ar-tr-20",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Ay sonuna kadar başvurular kabul edilir, gecikmiş başvurular kabul edilmez."
+              },
+              {
+                "id": "ar-tr-21",
+                "category": "names_places",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: mevkidaş | muadil | meslektaş | karşılığı"
+                ],
+                "hyp": "Bakan Perşembe günü Ankara'da Türk eşliğinde buluştu."
+              },
+              {
+                "id": "ar-tr-22",
+                "category": "numbers",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: suriyeli"
+                ],
+                "hyp": "Suriye'deki 120 öğrenci bu yıl burs aldı."
+              },
+              {
+                "id": "ar-tr-23",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Fırtına nedeniyle üç eyalette okullar kapatıldı."
+              },
+              {
+                "id": "ar-tr-24",
+                "category": "gender",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "O ve kardeşi İstanbul'a gittiler."
+              }
+            ]
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.022727272727272728,
+            "too_long_rate": 0.0,
+            "number_preservation": 0.9166666666666666,
+            "numbers_expected": 12,
+            "mean_latin_share": 0.0018863636363636365,
+            "mean_len_ratio": 1.0300454545454547,
+            "n": 44
+          }
+        },
+        "examples": {
+          "direct": {
+            "too_short": [
+              {
+                "id": "tr-ar-06",
+                "src": "Valilik depremzedelere çadır dağıttı; çadırları AFAD sağladı.",
+                "ref": "وزعت الولاية خياما على المتضررين من الزلزال، وقد وفرت إدارة الكوارث والطوارئ (آفاد) هذه الخيام.",
+                "hyp": "الحاكم قام بتوزيع الخيام على المصابين بالزلازل"
+              }
+            ],
+            "numbers_lost": [
+              {
+                "id": "tr-ar-34",
+                "src": "Su faturası 1.250,50 TL olarak hesaplandı.",
+                "ref": "حسبت فاتورة المياه بمبلغ 1250.50 ليرة تركية.",
+                "hyp": "تم حساب فاتورة المياه بنحو 1،250.50 TL."
+              }
+            ]
+          }
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.627906976744186,
+            "passed": 27,
+            "checked": 43,
+            "by_category": {
+              "role": {
+                "passed": 3,
+                "checked": 6
+              },
+              "gender_pronoun": {
+                "passed": 2,
+                "checked": 3
+              },
+              "gender_profession": {
+                "passed": 2,
+                "checked": 2
+              },
+              "word_sense": {
+                "passed": 6,
+                "checked": 8
+              },
+              "name_as_word": {
+                "passed": 4,
+                "checked": 6
+              },
+              "idiom": {
+                "passed": 1,
+                "checked": 5
+              },
+              "modality": {
+                "passed": 2,
+                "checked": 3
+              },
+              "numbers": {
+                "passed": 4,
+                "checked": 5
+              },
+              "register": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 1,
+                "checked": 2
+              },
+              "context_ambiguity": {
+                "passed": 1,
+                "checked": 2
+              }
+            },
+            "items": [
+              {
+                "id": "tr-ar-01",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قام المتحف بإعارة اللوحة إلى البلدية لمدة عامين."
+              },
+              {
+                "id": "tr-ar-02",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "number missing: 2"
+                ],
+                "hyp": "استعرت البلدية لوحين من المتحف"
+              },
+              {
+                "id": "tr-ar-03",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "المكتبة قدمت 50 كتابًا للمدرسة."
+              },
+              {
+                "id": "tr-ar-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لقد استأجر المالك الشقة لطالب جامعي"
+              },
+              {
+                "id": "tr-ar-05",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: الهلال | كيزيلاي | كزيلاي | قزل"
+                ],
+                "hyp": "لقد اشترت المستشفى سيارات الإسعاف الجديدة من (ريدلا)."
+              },
+              {
+                "id": "tr-ar-06",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: زلزال",
+                  "missing one of: افاد | AFAD | الكوارث"
+                ],
+                "hyp": "الحاكم قام بتوزيع الخيام على المصابين بالزلازل"
+              },
+              {
+                "id": "tr-ar-07",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "إنه يشرب الشاي كل صباح."
+              },
+              {
+                "id": "tr-ar-08",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: وقعت | قامت بتوقيع | قامت بالتوقيع",
+                  "missing one of: عائشه | ايشه | عايشه | آيشه | آيشي | ايشي"
+                ],
+                "hyp": "لقد جاء (إكس1) وقّع على استمارة الطلب"
+              },
+              {
+                "id": "tr-ar-09",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "مهمت بك اتصل، ألغيت موعدك"
+              },
+              {
+                "id": "tr-ar-10",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ذهبت الممرضة للمنزل بعد انتهاء دورها"
+              },
+              {
+                "id": "tr-ar-11",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "المهندس قال أن الجسر آمن"
+              },
+              {
+                "id": "tr-ar-12",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "الأطفال يسبحون في البحيرة كل صيف."
+              },
+              {
+                "id": "tr-ar-13",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ثمن هذه الوثيقة مائة ليرة"
+              },
+              {
+                "id": "tr-ar-14",
+                "category": "word_sense",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: برد"
+                ],
+                "hyp": "كان هناك الكثير من السيارات التي تعرضت للتدمير."
+              },
+              {
+                "id": "tr-ar-15",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "كانت الحافلة مزدحمة جداً، فنحن ننتظر الحافلة التالية."
+              },
+              {
+                "id": "tr-ar-16",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "في يناير، سترتفع فاتورة المياه بنسبة 15 في المئة."
+              },
+              {
+                "id": "tr-ar-17",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قبل مغادرة المنزل، لا تنسوا إغلاق الموقد."
+              },
+              {
+                "id": "tr-ar-18",
+                "category": "word_sense",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: جدول | نهر | مجرى | الوادي | سيل | مسيل",
+                  "contains forbidden: شاي"
+                ],
+                "hyp": "بعد هطول الأمطار الشديدة، سقطت الشاي، وأغلقت الجسر للجولات."
+              },
+              {
+                "id": "tr-ar-19",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تم تقديم الشاي والسميت للضيوف في الاجتماع."
+              },
+              {
+                "id": "tr-ar-20",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لقد تم تأكيد طلب ياغمور كايا اليوم"
+              },
+              {
+                "id": "tr-ar-21",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "(باريش دوغان) أعلن عن النتائج"
+              },
+              {
+                "id": "tr-ar-22",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "غونيش يلماز أصبح مدير مكتبة الأطفال الجديد"
+              },
+              {
+                "id": "tr-ar-23",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "إرماك و دنيز قاموا بالتسجيل في المدرسة اليوم"
+              },
+              {
+                "id": "tr-ar-24",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: مختار"
+                ],
+                "hyp": "لقد تم اختيارهم في الحي أومت بك."
+              },
+              {
+                "id": "tr-ar-25",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: اتش | اطش | آتش"
+                ],
+                "hyp": "تم استرجاع ملف سو أتيش بسبب نقص الوثائق"
+              },
+              {
+                "id": "tr-ar-26",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: غزير | بغزاره | بشده | كثيف | غزيره | بقوه | سيول"
+                ],
+                "hyp": "لقد تمطر منذ الصباح، لذا يُطلب من المواطنين أن يكونوا حذرين."
+              },
+              {
+                "id": "tr-ar-27",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: بفارغ الصبر | بشوق | بلهفه | بترقب | متشوق | بشغف"
+                ],
+                "hyp": "السكان في الحي يتطلعون إلى افتتاح الحديقة الجديدة"
+              },
+              {
+                "id": "tr-ar-28",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لم يستمع السلطات إلى شكاوى الضوضاء"
+              },
+              {
+                "id": "tr-ar-29",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: غضت الطرف | تغاضت | تجاهلت | غض الطرف | تساهلت | سكتت | غضت | غض"
+                ],
+                "hyp": "لم يسمح للمدينة بتسريب المباني لفترة طويلة."
+              },
+              {
+                "id": "tr-ar-30",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: ابتسم | فرح | ابتسام | سعاد | سعيد | الفرح",
+                  "contains forbidden: فمه"
+                ],
+                "hyp": "عندما سمعت نتيجة الاختبار علي ، كانت فمها في أذنها."
+              },
+              {
+                "id": "tr-ar-31",
+                "category": "modality",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: يبدو | على ما يبدو | قيل | يقال | تبين | اتضح | علمنا | حسبما | بحسب | وفقا"
+                ],
+                "hyp": "لقد تم إلغاء اجتماع الغد"
+              },
+              {
+                "id": "tr-ar-32",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يمكن أن تكون المدارس عطلة غداً بسبب الثلوج."
+              },
+              {
+                "id": "tr-ar-33",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يجب أن يتم تقديم الطلبات في وقت لا يتأخر من 5:00 يوم الجمعة."
+              },
+              {
+                "id": "tr-ar-34",
+                "category": "numbers",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "number missing: 1250.5"
+                ],
+                "hyp": "تم حساب فاتورة المياه بنحو 1،250.50 TL."
+              },
+              {
+                "id": "tr-ar-35",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "مواعيد اللقاح ستبدأ يوم الاثنين 16 مارس 2026 في الساعة 9.30"
+              },
+              {
+                "id": "tr-ar-36",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "المياه المقطوعة ستستغرق 3 ساعات وتؤثر على 12 حيًا"
+              },
+              {
+                "id": "tr-ar-37",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لقد انخفضت رسوم الطلبات إلى 400 ليرة بنسبة 20 في المائة"
+              },
+              {
+                "id": "tr-ar-38",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لقد حدث الزلزال في الساعة 04.17 صباحاً، وكان حجم الزلزال 7.8"
+              },
+              {
+                "id": "tr-ar-39",
+                "category": "register",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "من فضلك أحضر بطاقة الهوية معك"
+              },
+              {
+                "id": "tr-ar-40",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تشارك رمز الحكومة الإلكترونية مع أي شخص."
+              },
+              {
+                "id": "tr-ar-41",
+                "category": "negation",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: تجمع"
+                ],
+                "hyp": "لا تستخدم المصعد أثناء الزلزال، اذهب إلى أقرب منطقة تجميع"
+              },
+              {
+                "id": "tr-ar-42",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "لقد قاموا بتفتيش الشاي"
+              },
+              {
+                "id": "tr-ar-43",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: جدول | نهر | مجرى | الوادي | سيل | مسيل",
+                  "contains forbidden: شاي"
+                ],
+                "hyp": "لقد تم تنبيه الطائرات بالفيضانات، تمت مراقبة الشاي طوال الليل."
+              },
+              {
+                "id": "tr-ar-44",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قبل أن يأتي الضيوف، قام النادل بتفتيش الشاي."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "llm_graph": {
+    "challenge": {
+      "arb_Arab-tur_Latn": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.0,
+            "too_long_rate": 0.0,
+            "number_preservation": 1.0,
+            "numbers_expected": 2,
+            "mean_latin_share": null,
+            "mean_len_ratio": 1.0241666666666667,
+            "n": 24
+          }
+        },
+        "examples": {
+          "direct": {}
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.9565217391304348,
+            "passed": 22,
+            "checked": 23,
+            "by_category": {
+              "word_order": {
+                "passed": 1,
+                "checked": 1
+              },
+              "role": {
+                "passed": 2,
+                "checked": 3
+              },
+              "reason": {
+                "passed": 1,
+                "checked": 1
+              },
+              "name_as_word": {
+                "passed": 2,
+                "checked": 2
+              },
+              "weather": {
+                "passed": 1,
+                "checked": 1
+              },
+              "idiom": {
+                "passed": 4,
+                "checked": 4
+              },
+              "numbers": {
+                "passed": 3,
+                "checked": 3
+              },
+              "date": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 2,
+                "checked": 2
+              },
+              "modality": {
+                "passed": 1,
+                "checked": 1
+              },
+              "context_ambiguity": {
+                "passed": 2,
+                "checked": 2
+              },
+              "names_places": {
+                "passed": 1,
+                "checked": 1
+              },
+              "gender": {
+                "passed": 1,
+                "checked": 1
+              }
+            },
+            "items": [
+              {
+                "id": "ar-tr-01",
+                "category": "word_order",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Yalnızca yarın, Sami."
+              },
+              {
+                "id": "ar-tr-02",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Belediye, otobüsleri bir ay süreyle okula ödünç verdi."
+              },
+              {
+                "id": "ar-tr-03",
+                "category": "role",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: iki kitap"
+                ],
+                "hyp": "İki öğrenci kütüphaneden 2 kitap ödünç aldı."
+              },
+              {
+                "id": "ar-tr-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Şirket fabrikayı bir Türk yatırımcıya sattı."
+              },
+              {
+                "id": "ar-tr-05",
+                "category": "reason",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Doktor geç geldi çünkü yol kapalıydı."
+              },
+              {
+                "id": "ar-tr-06",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Emel yarın göç ofisini ziyaret edeceğini söyledi."
+              },
+              {
+                "id": "ar-tr-07",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Said ve Nur konukları havalimanında karşıladı."
+              },
+              {
+                "id": "ar-tr-08",
+                "category": "weather",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sabahtan beri yağmurlar yoğun bir şekilde yağıyor."
+              },
+              {
+                "id": "ar-tr-09",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Tek taşla iki kuşu vurdu."
+              },
+              {
+                "id": "ar-tr-10",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Seçimler için hazırlıklar tam hızıyla devam ediyor."
+              },
+              {
+                "id": "ar-tr-11",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bu mesele benim işim değil."
+              },
+              {
+                "id": "ar-tr-12",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Faturanın tutarı 1.250,50 lira oldu."
+              },
+              {
+                "id": "ar-tr-13",
+                "category": "date",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kış çalışma düzeni 1 Kasım'da başlar."
+              },
+              {
+                "id": "ar-tr-14",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Lütfen bagajları gözetimsiz bırakmayın."
+              },
+              {
+                "id": "ar-tr-15",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kar yüzünden tren gecikebilir."
+              },
+              {
+                "id": "ar-tr-16",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "Gözü gördüm."
+              },
+              {
+                "id": "ar-tr-17",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sıcak yazın ardından pınar kurudu."
+              },
+              {
+                "id": "ar-tr-18",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Onun sol gözü iltihaba yakalandı."
+              },
+              {
+                "id": "ar-tr-19",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sonuçlar umut verici ama yol hâlâ uzun."
+              },
+              {
+                "id": "ar-tr-20",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Başvurular ayın sonuna kadar kabul edilir, geç gelen başvurular ise kabul edilmez."
+              },
+              {
+                "id": "ar-tr-21",
+                "category": "names_places",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bakan, Perşembe günü Ankara'da Türk meslektaşı ile görüştü."
+              },
+              {
+                "id": "ar-tr-22",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bu yıl 120 Suriyeli öğrenci burslar aldı."
+              },
+              {
+                "id": "ar-tr-23",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Fırtına nedeniyle 3 ilde okullar kapatıldı."
+              },
+              {
+                "id": "ar-tr-24",
+                "category": "gender",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "O ve erkek kardeşi İstanbul'a seyahat etti."
+              }
+            ]
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.0,
+            "too_long_rate": 0.0,
+            "number_preservation": 1.0,
+            "numbers_expected": 12,
+            "mean_latin_share": 0.0,
+            "mean_len_ratio": 1.0699090909090911,
+            "n": 44
+          }
+        },
+        "examples": {
+          "direct": {}
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.9767441860465116,
+            "passed": 42,
+            "checked": 43,
+            "by_category": {
+              "role": {
+                "passed": 6,
+                "checked": 6
+              },
+              "gender_pronoun": {
+                "passed": 3,
+                "checked": 3
+              },
+              "gender_profession": {
+                "passed": 2,
+                "checked": 2
+              },
+              "word_sense": {
+                "passed": 8,
+                "checked": 8
+              },
+              "name_as_word": {
+                "passed": 5,
+                "checked": 6
+              },
+              "idiom": {
+                "passed": 5,
+                "checked": 5
+              },
+              "modality": {
+                "passed": 3,
+                "checked": 3
+              },
+              "numbers": {
+                "passed": 5,
+                "checked": 5
+              },
+              "register": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 2,
+                "checked": 2
+              },
+              "context_ambiguity": {
+                "passed": 2,
+                "checked": 2
+              }
+            },
+            "items": [
+              {
+                "id": "tr-ar-01",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أعارت المتحف اللوحة إلى البلدية لمدة سنتين."
+              },
+              {
+                "id": "tr-ar-02",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "استعارت البلدية لوحتين من المتحف."
+              },
+              {
+                "id": "tr-ar-03",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تبرعت المكتبة للمدرسة بخمسين كتابًا."
+              },
+              {
+                "id": "tr-ar-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أجّر مالك العقار الشقة لطالب جامعي."
+              },
+              {
+                "id": "tr-ar-05",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "اشترى المستشفى سيارات إسعاف جديدة من كيزيلاي."
+              },
+              {
+                "id": "tr-ar-06",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "وزّعت المحافظية خياماً على المتضررين من الزلزال؛ وقد وفّرت هيئة الكوارث والطوارئ التركية (آفاد) الخيام."
+              },
+              {
+                "id": "tr-ar-07",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "هو/هي يشرب الشاي كل صباح."
+              },
+              {
+                "id": "tr-ar-08",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "جاءت عائشة خانم. وقّعت استمارة الطلب."
+              },
+              {
+                "id": "tr-ar-09",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "اتصل مهمت بك، وألغى هو موعده."
+              },
+              {
+                "id": "tr-ar-10",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "بعد أن أنهت الممرضة مناوبتها ذهبت إلى المنزل."
+              },
+              {
+                "id": "tr-ar-11",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قال المهندس إنّ الجسر آمن."
+              },
+              {
+                "id": "tr-ar-12",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يسبح الأطفال في البحيرة كل صيف."
+              },
+              {
+                "id": "tr-ar-13",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "رسوم هذه الوثيقة هي 100 ليرة."
+              },
+              {
+                "id": "tr-ar-14",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "هطل البرد، فتعرّضت كثير من المركبات لأضرار."
+              },
+              {
+                "id": "tr-ar-15",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "كانت الحافلة ممتلئة جدًا، فانتظرنا الحافلة التالية."
+              },
+              {
+                "id": "tr-ar-16",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "سترتفع فواتير المياه بنسبة 15% في يناير."
+              },
+              {
+                "id": "tr-ar-17",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تنسوا إطفاء الموقد قبل الخروج من المنزل."
+              },
+              {
+                "id": "tr-ar-18",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "بعد هطول أمطار غزيرة فاض النهر، وأُغلق الجسر أمام حركة المرور."
+              },
+              {
+                "id": "tr-ar-19",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قُدِّم الشاي والسميت للضيوف في الاجتماع."
+              },
+              {
+                "id": "tr-ar-20",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تمت الموافقة على طلب ياغمور كايا اليوم."
+              },
+              {
+                "id": "tr-ar-21",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أعلن باريش دوغان نتائج المناقصة."
+              },
+              {
+                "id": "tr-ar-22",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أصبحت غونيش يلماز المديرة الجديدة لمكتبة الأطفال."
+              },
+              {
+                "id": "tr-ar-23",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "سجّلت إرماك ودنيز اليوم في المدرسة."
+              },
+              {
+                "id": "tr-ar-24",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "انتُخب أومت بك مختارًا للحي."
+              },
+              {
+                "id": "tr-ar-25",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: اتش | اطش | آتش"
+                ],
+                "hyp": "تمت إعادة ملف سو أتيش بسبب الوثيقة الناقصة."
+              },
+              {
+                "id": "tr-ar-26",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "منذ الصباح والمطر يهطل بغزارة شديدة؛ يُرجى من المواطنين أن يكونوا حذرين."
+              },
+              {
+                "id": "tr-ar-27",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "سكان الحي يترقبون بشغف افتتاح الحديقة الجديدة."
+              },
+              {
+                "id": "tr-ar-28",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "المسؤولون لم يصغوا إلى شكاوى الضوضاء."
+              },
+              {
+                "id": "tr-ar-29",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "غضّت البلدية الطرف عن المباني غير المرخصة لمدة طويلة."
+              },
+              {
+                "id": "tr-ar-30",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ما إن سمع علي نتيجة الامتحان حتى انفرجت أساريره فرحاً وابتسم من أذن إلى أذن."
+              },
+              {
+                "id": "tr-ar-31",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قيل إن الاجتماع المقرر غدًا قد أُلغي."
+              },
+              {
+                "id": "tr-ar-32",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "بسبب الثلج، قد يتم تعطيل المدارس غدًا."
+              },
+              {
+                "id": "tr-ar-33",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يجب تقديم الطلبات في موعد أقصاه يوم الجمعة، الساعة 17:00."
+              },
+              {
+                "id": "tr-ar-34",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "حُسبت فاتورة المياه بمبلغ 1,250.50 ليرة تركية."
+              },
+              {
+                "id": "tr-ar-35",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ستبدأ مواعيد التطعيم يوم الاثنين 16 مارس 2026 الساعة 09:30."
+              },
+              {
+                "id": "tr-ar-36",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "سيستمر انقطاع المياه 3 ساعات وسيؤثر على 12 حيًا."
+              },
+              {
+                "id": "tr-ar-37",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "انخفضت رسوم التقديم إلى 400 ليرة تركية بعد تطبيق خصم بنسبة 20%."
+              },
+              {
+                "id": "tr-ar-38",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "وقع الزلزال في الساعة 04:17 وقد قُدِّر مقداره بـ 7,8."
+              },
+              {
+                "id": "tr-ar-39",
+                "category": "register",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "من فضلكم، أحضروا بطاقة هويتكم معكم."
+              },
+              {
+                "id": "tr-ar-40",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تشاركوا كلمة مرور البوابة الحكومية الإلكترونية الخاصة بكم مع أحد."
+              },
+              {
+                "id": "tr-ar-41",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تستخدم المصعد أثناء الزلزال، واذهب إلى أقرب منطقة تجمع."
+              },
+              {
+                "id": "tr-ar-42",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "فحصوا الشاي."
+              },
+              {
+                "id": "tr-ar-43",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "صدر إنذار بالفيضان. فحصت الفرق النهر طوال الليل."
+              },
+              {
+                "id": "tr-ar-44",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قبل أن يصل الضيوف، فحص النادلون الشاي."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "llm_plain": {
+    "challenge": {
+      "arb_Arab-tur_Latn": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.0,
+            "too_long_rate": 0.0,
+            "number_preservation": 1.0,
+            "numbers_expected": 2,
+            "mean_latin_share": null,
+            "mean_len_ratio": 1.09,
+            "n": 24
+          }
+        },
+        "examples": {
+          "direct": {}
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.9130434782608695,
+            "passed": 21,
+            "checked": 23,
+            "by_category": {
+              "word_order": {
+                "passed": 1,
+                "checked": 1
+              },
+              "role": {
+                "passed": 3,
+                "checked": 3
+              },
+              "reason": {
+                "passed": 1,
+                "checked": 1
+              },
+              "name_as_word": {
+                "passed": 1,
+                "checked": 2
+              },
+              "weather": {
+                "passed": 1,
+                "checked": 1
+              },
+              "idiom": {
+                "passed": 4,
+                "checked": 4
+              },
+              "numbers": {
+                "passed": 3,
+                "checked": 3
+              },
+              "date": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 2,
+                "checked": 2
+              },
+              "modality": {
+                "passed": 1,
+                "checked": 1
+              },
+              "context_ambiguity": {
+                "passed": 1,
+                "checked": 2
+              },
+              "names_places": {
+                "passed": 1,
+                "checked": 1
+              },
+              "gender": {
+                "passed": 1,
+                "checked": 1
+              }
+            },
+            "items": [
+              {
+                "id": "ar-tr-01",
+                "category": "word_order",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Yarın sadece, Sami."
+              },
+              {
+                "id": "ar-tr-02",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Belediye, okul için otobüsleri bir aylığına ödünç verdi."
+              },
+              {
+                "id": "ar-tr-03",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "İki öğrenci kütüphaneden iki kitap ödünç aldı."
+              },
+              {
+                "id": "ar-tr-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Şirket fabrikayı bir Türk yatırımcıya sattı."
+              },
+              {
+                "id": "ar-tr-05",
+                "category": "reason",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Doktor hanım, yol kapalı olduğu için geç geldi."
+              },
+              {
+                "id": "ar-tr-06",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: emel | amal"
+                ],
+                "hyp": "Amel, yarın göç idaresi ofisini ziyaret edeceğini söyledi."
+              },
+              {
+                "id": "ar-tr-07",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Said ve Nur misafirleri havalimanında karşıladı."
+              },
+              {
+                "id": "ar-tr-08",
+                "category": "weather",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sabahtan beri yağmur şiddetli bir şekilde yağıyor."
+              },
+              {
+                "id": "ar-tr-09",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Tek taşla iki kuş vurmak."
+              },
+              {
+                "id": "ar-tr-10",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Seçimler için hazırlıklar hız kesmeden sürüyor."
+              },
+              {
+                "id": "ar-tr-11",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bu iş benim işim değil."
+              },
+              {
+                "id": "ar-tr-12",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Faturanın tutarı 1.250,50 liradır."
+              },
+              {
+                "id": "ar-tr-13",
+                "category": "date",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kış dönemi çalışma saatleri 1 Kasım'da başlar."
+              },
+              {
+                "id": "ar-tr-14",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Lütfen bagajlarınızı gözetimsiz bırakmayınız."
+              },
+              {
+                "id": "ar-tr-15",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kar yağışı nedeniyle tren gecikebilir."
+              },
+              {
+                "id": "ar-tr-16",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "Gözü gördüm."
+              },
+              {
+                "id": "ar-tr-17",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: pınar | kaynak | çeşme | memba | kuyu",
+                  "contains forbidden: göz"
+                ],
+                "hyp": "Sıcak yazdan sonra göz kırpması (göz kapağı) kuruyor."
+              },
+              {
+                "id": "ar-tr-18",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sol gözü enfeksiyona yakalandı."
+              },
+              {
+                "id": "ar-tr-19",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Sonuçlar umut verici ama yol hâlâ uzun."
+              },
+              {
+                "id": "ar-tr-20",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Başvurular ayın sonuna kadar kabul edilir, geç gelen başvurular kabul edilmez."
+              },
+              {
+                "id": "ar-tr-21",
+                "category": "names_places",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bakan, Perşembe günü Ankara'da Türk mevkidaşıyla bir araya geldi."
+              },
+              {
+                "id": "ar-tr-22",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Bu yıl 120 Suriyeli öğrenci burslara hak kazandı."
+              },
+              {
+                "id": "ar-tr-23",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Fırtına nedeniyle üç ilde okullar kapatıldı."
+              },
+              {
+                "id": "ar-tr-24",
+                "category": "gender",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "Kendisi ve kardeşi İstanbul'a seyahat ettiler."
+              }
+            ]
+          }
+        }
+      },
+      "tur_Latn-arb_Arab": {
+        "routes": {
+          "direct": {
+            "empty_rate": 0.0,
+            "wrong_script_rate": 0.0,
+            "wrong_language_rate": 0.0,
+            "copied_source_rate": 0.0,
+            "loop_rate": 0.0,
+            "too_short_rate": 0.0,
+            "too_long_rate": 0.0,
+            "number_preservation": 1.0,
+            "numbers_expected": 12,
+            "mean_latin_share": 0.016227272727272726,
+            "mean_len_ratio": 1.0621136363636365,
+            "n": 44
+          }
+        },
+        "examples": {
+          "direct": {}
+        },
+        "challenge": {
+          "direct": {
+            "pass_rate": 0.9069767441860465,
+            "passed": 39,
+            "checked": 43,
+            "by_category": {
+              "role": {
+                "passed": 6,
+                "checked": 6
+              },
+              "gender_pronoun": {
+                "passed": 3,
+                "checked": 3
+              },
+              "gender_profession": {
+                "passed": 2,
+                "checked": 2
+              },
+              "word_sense": {
+                "passed": 8,
+                "checked": 8
+              },
+              "name_as_word": {
+                "passed": 4,
+                "checked": 6
+              },
+              "idiom": {
+                "passed": 4,
+                "checked": 5
+              },
+              "modality": {
+                "passed": 2,
+                "checked": 3
+              },
+              "numbers": {
+                "passed": 5,
+                "checked": 5
+              },
+              "register": {
+                "passed": 1,
+                "checked": 1
+              },
+              "negation": {
+                "passed": 2,
+                "checked": 2
+              },
+              "context_ambiguity": {
+                "passed": 2,
+                "checked": 2
+              }
+            },
+            "items": [
+              {
+                "id": "tr-ar-01",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أعارت المتحف اللوحة للبلدية لمدة عامين."
+              },
+              {
+                "id": "tr-ar-02",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "استعارت البلدية لوحتين من المتحف."
+              },
+              {
+                "id": "tr-ar-03",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تبرعت المكتبة بخمسين كتابًا للمدرسة."
+              },
+              {
+                "id": "tr-ar-04",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أجّر المالك الشقة لطالب جامعي."
+              },
+              {
+                "id": "tr-ar-05",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "اشترى المستشفى سيارات إسعاف جديدة من الهلال الأحمر."
+              },
+              {
+                "id": "tr-ar-06",
+                "category": "role",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "وزّعت الولاية الخيام على المتضررين من الزلزال؛ وقد وفّرت هيئة إدارة الكوارث والطوارئ (آفاد) الخيام."
+              },
+              {
+                "id": "tr-ar-07",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "إنه يشرب الشاي كل صباح."
+              },
+              {
+                "id": "tr-ar-08",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "جاءت السيدة عائشة. وقّعت على استمارة الطلب."
+              },
+              {
+                "id": "tr-ar-09",
+                "category": "gender_pronoun",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "اتصل السيد محمد؛ لقد ألغى موعده."
+              },
+              {
+                "id": "tr-ar-10",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "غادرت الممرضة إلى المنزل بعد أن أنهت مناوبتها."
+              },
+              {
+                "id": "tr-ar-11",
+                "category": "gender_profession",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قال المهندس إن الجسر آمن."
+              },
+              {
+                "id": "tr-ar-12",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يسبح الأطفال في البحيرة كل صيف."
+              },
+              {
+                "id": "tr-ar-13",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "رسوم هذه الوثيقة مئة ليرة."
+              },
+              {
+                "id": "tr-ar-14",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "هطل البرد وتضررت مركبات كثيرة."
+              },
+              {
+                "id": "tr-ar-15",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "كانت الحافلة مزدحمة جدًا، فانتظرنا الحافلة التالية."
+              },
+              {
+                "id": "tr-ar-16",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ستزداد فواتير المياه بنسبة 15 في المئة في شهر يناير."
+              },
+              {
+                "id": "tr-ar-17",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تنسوا إطفاء الموقد قبل مغادرة المنزل."
+              },
+              {
+                "id": "tr-ar-18",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "فاض النهر بعد الأمطار الغزيرة، وأُغلق الجسر أمام حركة المرور."
+              },
+              {
+                "id": "tr-ar-19",
+                "category": "word_sense",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قُدِّم الشاي والسsimit للضيوف في الاجتماع."
+              },
+              {
+                "id": "tr-ar-20",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: ياغمور | ياغمر | يغمور | يامور"
+                ],
+                "hyp": "تمت الموافقة على طلب يağmur كaya اليوم."
+              },
+              {
+                "id": "tr-ar-21",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أعلن باريش دوغان نتائج المناقصة."
+              },
+              {
+                "id": "tr-ar-22",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أصبحت غونيش ييلماز المديرة الجديدة لمكتبة الأطفال."
+              },
+              {
+                "id": "tr-ar-23",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: دنيز | دينيز"
+                ],
+                "hyp": "سجّلت إيرماك وديniz اليوم في المدرسة."
+              },
+              {
+                "id": "tr-ar-24",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "انتُخب السيد أومُت مختارًا للحي."
+              },
+              {
+                "id": "tr-ar-25",
+                "category": "name_as_word",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "أُعيد ملف سو أتش إلى مقدمه بسبب وثيقة ناقصة."
+              },
+              {
+                "id": "tr-ar-26",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "منذ الصباح والمطر يهطل بغزارة كأنه يُصبّ من القِرَب؛ يُرجى من المواطنين توخي الحذر."
+              },
+              {
+                "id": "tr-ar-27",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ينتظر سكان الحي افتتاح الحديقة الجديدة بفارغ الصبر."
+              },
+              {
+                "id": "tr-ar-28",
+                "category": "idiom",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: تجاهل | لم يكترث | لم يبال | لم يلتفت | لم يعيروا | لم يهتم | لم يصغ | لم يستمع | تجاهلت | لم تستمع | لم تكترث | لم تبال | لم تلتفت | لم تهتم | لم تصغ"
+                ],
+                "hyp": "لم يأخذ المسؤولون شكاوى الضوضاء على محمل الجد."
+              },
+              {
+                "id": "tr-ar-29",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "تغاضت البلدية عن المباني غير القانونية لفترة طويلة."
+              },
+              {
+                "id": "tr-ar-30",
+                "category": "idiom",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "عندما سمع علي نتيجة الامتحان، امتدت ابتسامته من أذن إلى أذن."
+              },
+              {
+                "id": "tr-ar-31",
+                "category": "modality",
+                "checked": true,
+                "passed": false,
+                "failures": [
+                  "missing one of: يبدو | على ما يبدو | قيل | يقال | تبين | اتضح | علمنا | حسبما | بحسب | وفقا"
+                ],
+                "hyp": "تم إلغاء اجتماع الغد."
+              },
+              {
+                "id": "tr-ar-32",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قد تُعلَّق الدراسة في المدارس غدًا بسبب الثلوج."
+              },
+              {
+                "id": "tr-ar-33",
+                "category": "modality",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يجب تقديم الطلبات في موعد أقصاه الساعة 17:00 من يوم الجمعة."
+              },
+              {
+                "id": "tr-ar-34",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "حُسبت فاتورة المياه بمبلغ 1250,50 ليرة تركية."
+              },
+              {
+                "id": "tr-ar-35",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ستبدأ مواعيد التطعيم يوم الاثنين 16 مارس 2026 الساعة 9:30 صباحًا."
+              },
+              {
+                "id": "tr-ar-36",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "ستستمر انقطاعات المياه لمدة 3 ساعات وستؤثر على 12 حيًا."
+              },
+              {
+                "id": "tr-ar-37",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "انخفضت رسوم الطلب إلى 400 ليرة بعد خصم بنسبة 20%."
+              },
+              {
+                "id": "tr-ar-38",
+                "category": "numbers",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "وقع الزلزال الساعة 04:17 فجرًا، وقد سُجّلت قوته بمقدار 7.8 درجات."
+              },
+              {
+                "id": "tr-ar-39",
+                "category": "register",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "يرجى إحضار بطاقة هويتك معك."
+              },
+              {
+                "id": "tr-ar-40",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تشارك رقم سرّ e-Devlet الخاص بك مع أي شخص."
+              },
+              {
+                "id": "tr-ar-41",
+                "category": "negation",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "لا تستخدموا المصعد أثناء الزلزال، واتجهوا إلى أقرب نقطة تجمع."
+              },
+              {
+                "id": "tr-ar-42",
+                "category": "context_ambiguity",
+                "checked": false,
+                "passed": true,
+                "failures": [],
+                "hyp": "تفقّدوا الشاي."
+              },
+              {
+                "id": "tr-ar-43",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "صدر تحذير من الفيضانات. تفقدت الفرق النهر طوال الليل."
+              },
+              {
+                "id": "tr-ar-44",
+                "category": "context_ambiguity",
+                "checked": true,
+                "passed": true,
+                "failures": [],
+                "hyp": "قبل وصول الضيوف، تفقّد النُّدلاء الشاي."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
   "nllb600m": {
     "challenge": {
       "arb_Arab-tur_Latn": {
@@ -609,8 +2829,8 @@
         },
         "pivot_error_step": {
           "failed": 9,
-          "step1": 4,
-          "step2": 5,
+          "step1": 6,
+          "step2": 3,
           "items": [
             {
               "id": "ar-tr-01",
@@ -622,8 +2842,8 @@
             {
               "id": "ar-tr-03",
               "category": "role",
-              "step": 2,
-              "why": "English keeps the fact; step 2 made the error",
+              "step": 1,
+              "why": "English lost: two students",
               "english": "The Taliban borrowed two books from the library."
             },
             {
@@ -643,22 +2863,22 @@
             {
               "id": "ar-tr-10",
               "category": "idiom",
-              "step": 2,
-              "why": "English keeps the fact; step 2 made the error",
+              "step": 1,
+              "why": "English lost: full swing",
               "english": "The preparations for the elections take place on foot and foot."
             },
             {
               "id": "ar-tr-12",
               "category": "numbers",
               "step": 1,
-              "why": "English far from the gloss (chrF++ < 45)",
+              "why": "English lost: lira",
               "english": "The bill was worth £1,250.50."
             },
             {
               "id": "ar-tr-17",
               "category": "context_ambiguity",
               "step": 1,
-              "why": "English far from the gloss (chrF++ < 45)",
+              "why": "English lost: spring",
               "english": "Dry eyes after a hot summer."
             },
             {
@@ -1665,8 +3885,8 @@
         },
         "pivot_error_step": {
           "failed": 19,
-          "step1": 11,
-          "step2": 8,
+          "step1": 14,
+          "step2": 5,
           "items": [
             {
               "id": "tr-ar-02",
@@ -1678,8 +3898,8 @@
             {
               "id": "tr-ar-05",
               "category": "role",
-              "step": 2,
-              "why": "English keeps the fact; step 2 made the error",
+              "step": 1,
+              "why": "English lost: red crescent",
               "english": "The hospital bought the new ambulances from Red."
             },
             {
@@ -1692,15 +3912,15 @@
             {
               "id": "tr-ar-14",
               "category": "word_sense",
-              "step": 2,
-              "why": "English keeps the fact; step 2 made the error",
+              "step": 1,
+              "why": "English lost: hail",
               "english": "It rained heavily and many vehicles were damaged."
             },
             {
               "id": "tr-ar-18",
               "category": "word_sense",
-              "step": 2,
-              "why": "English keeps the fact; step 2 made the error",
+              "step": 1,
+              "why": "English lost: stream",
               "english": "After heavy rain, the tea broke down and the bridge was closed to traffic."
             },
             {
@@ -1749,7 +3969,7 @@
               "id": "tr-ar-26",
               "category": "idiom",
               "step": 1,
-              "why": "English far from the gloss (chrF++ < 45)",
+              "why": "English lost: pour",
               "english": "It's been raining since early morning, so we ask citizens to be careful."
             },
             {
@@ -1763,21 +3983,21 @@
               "id": "tr-ar-29",
               "category": "idiom",
               "step": 1,
-              "why": "English far from the gloss (chrF++ < 45)",
+              "why": "English lost: build",
               "english": "The city has long tolerated smuggling."
             },
             {
               "id": "tr-ar-30",
               "category": "idiom",
               "step": 1,
-              "why": "English far from the gloss (chrF++ < 45)",
+              "why": "English lost: grin",
               "english": "When Ali heard the test result, his mouth was in his ears."
             },
             {
               "id": "tr-ar-31",
               "category": "modality",
               "step": 1,
-              "why": "English far from the gloss (chrF++ < 45)",
+              "why": "English lost: apparently",
               "english": "Tomorrow's meeting is canceled."
             },
             {
@@ -1798,7 +4018,7 @@
               "id": "tr-ar-43",
               "category": "context_ambiguity",
               "step": 1,
-              "why": "English far from the gloss (chrF++ < 45)",
+              "why": "English lost: stream",
               "english": "Flood warnings have been issued, and the teams have checked the tea all night."
             }
           ]

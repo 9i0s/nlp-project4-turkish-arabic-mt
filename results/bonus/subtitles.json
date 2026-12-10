@@ -1,0 +1,1819 @@
+{
+  "summary": {
+    "cue_by_cue": {
+      "n": 22,
+      "spoiled": 0,
+      "kept_last": 18,
+      "lost": 4,
+      "chrf": 47.4,
+      "cues_over_42_chars": 0
+    },
+    "sentence": {
+      "n": 22,
+      "spoiled": 10,
+      "kept_last": 9,
+      "lost": 3,
+      "chrf": 41.0,
+      "cues_over_42_chars": 0
+    },
+    "reveal_aware": {
+      "n": 22,
+      "spoiled": 4,
+      "kept_last": 15,
+      "lost": 3,
+      "chrf": 43.5,
+      "cues_over_42_chars": 1
+    },
+    "llm_plain": {
+      "n": 22,
+      "spoiled": 0,
+      "kept_last": 22,
+      "lost": 0,
+      "chrf": 69.6,
+      "cues_over_42_chars": 2
+    },
+    "llm_reveal": {
+      "n": 22,
+      "spoiled": 0,
+      "kept_last": 22,
+      "lost": 0,
+      "chrf": 71.5,
+      "cues_over_42_chars": 1
+    }
+  },
+  "scenes": {
+    "sub-01": {
+      "scene": {
+        "id": "sub-01",
+        "cues": [
+          "Bu sabah seni hastaneye getiren adam...",
+          "...dün gece ölmüş."
+        ],
+        "reveal_tr": "ölmüş",
+        "reveal_ar": [
+          "مات",
+          "توفي",
+          "توفى",
+          "ميت",
+          "حتفه",
+          "فارق الحياة"
+        ],
+        "ref": [
+          "الرجل الذي أحضرك إلى المستشفى هذا الصباح...",
+          "...مات ليلة أمس."
+        ],
+        "risk": "verb reveal: Arabic verb-first order puts 'died' at the start"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الرجل الذي أحضرك إلى المستشفى هذا الصباح",
+          "لقد ماتت الليلة الماضية"
+        ],
+        "sentence": [
+          "الرجل الذي أحضرك إلى المستشفى",
+          "هذا الصباح مات ليلة أمس"
+        ],
+        "reveal_aware": [
+          "الرجل الذي أحضرك إلى المستشفى هذا الصباح",
+          "مات ليلة أمس"
+        ],
+        "llm_plain": [
+          "الرجل الذي أحضرك إلى المستشفى هذا الصباح...",
+          "...مات البارحة ليلاً."
+        ],
+        "llm_reveal": [
+          "الرجل الذي أحضرك إلى المستشفى هذا الصباح...",
+          "...مات ليلة أمس."
+        ]
+      },
+      "nbest": [
+        "الرجل الذي أحضرك إلى المستشفى هذا الصباح مات ليلة أمس",
+        "الرجل الذي أوصلك إلى المستشفى هذا الصباح مات ليلة أمس",
+        "الرجل الذي قادك إلى المستشفى هذا الصباح مات ليلة أمس",
+        "الرجل الذي جلبك إلى المستشفى هذا الصباح مات ليلة أمس"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 40
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 29
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 40
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 43
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 43
+        }
+      }
+    },
+    "sub-02": {
+      "scene": {
+        "id": "sub-02",
+        "cues": [
+          "Bu çocuğun gerçek babası...",
+          "...sen değilsin."
+        ],
+        "reveal_tr": "değilsin",
+        "reveal_ar": [
+          "لست",
+          "ليس انت",
+          "لسته"
+        ],
+        "ref": [
+          "الأب الحقيقي لهذا الطفل...",
+          "...ليس أنت."
+        ],
+        "risk": "negation reveal: Arabic puts the negation first (لست أنت ...)"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "والده الحقيقي لهذا الطفل...",
+          "ليس أنت."
+        ],
+        "sentence": [
+          "أنت لست والد هذا",
+          "الطفل الحقيقي"
+        ],
+        "reveal_aware": [
+          "أنت",
+          "لست والد هذا الطفل الحقيقي"
+        ],
+        "llm_plain": [
+          "هذا الطفل ليس ابنه الحقيقي...",
+          "...ولستَ أنت."
+        ],
+        "llm_reveal": [
+          "والدُ هذا الطفلِ الحقيقيُّ...",
+          "...لستَ أنت."
+        ]
+      },
+      "nbest": [
+        "أنت لست والد هذا الطفل الحقيقي",
+        "أنت لست والده الحقيقي لهذا الطفل",
+        "أنت لست الأب الحقيقي لهذا الطفل",
+        "أنت لست والد هذا الطفل الحقيقي."
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 27
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 16
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 26
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 29
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 29
+        }
+      }
+    },
+    "sub-03": {
+      "scene": {
+        "id": "sub-03",
+        "cues": [
+          "Kasadaki bütün parayı alan kişi...",
+          "...annemmiş."
+        ],
+        "reveal_tr": "annemmiş",
+        "reveal_ar": [
+          "امي",
+          "والدتي"
+        ],
+        "ref": [
+          "الشخص الذي أخذ كل المال من الخزنة...",
+          "...كانت أمي."
+        ],
+        "risk": "identity reveal; 'it turned out my mother...' fronts it"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الشخص الذي حصل على كل المال في الصندوق",
+          "إنها أمي"
+        ],
+        "sentence": [
+          "أمي هي من حصلت على كل",
+          "المال في الصندوق"
+        ],
+        "reveal_aware": [
+          "أمي هي من حصلت على كل",
+          "المال في الصندوق"
+        ],
+        "llm_plain": [
+          "الشخص الذي أخذ كل النقود من الصندوق...",
+          "...اتضح أنّها أمي."
+        ],
+        "llm_reveal": [
+          "الشخص الذي أخذ كل المال من الصندوق...",
+          "...كانت أمي."
+        ]
+      },
+      "nbest": [
+        "أمي هي من حصلت على كل المال في الصندوق",
+        "أمّي هي من حصلت على كلّ المال في الصندوق",
+        "أمّي هي من أخذ كلّ المال في الصندوق",
+        "أمي هي من حصلت على كل المال في الصندوق."
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 38
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 21
+        },
+        "reveal_aware": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 21
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 38
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 37
+        }
+      }
+    },
+    "sub-04": {
+      "scene": {
+        "id": "sub-04",
+        "cues": [
+          "Sana her gece mektup yazan kişi...",
+          "...on yıl önce ölmüştü."
+        ],
+        "reveal_tr": "ölmüştü",
+        "reveal_ar": [
+          "مات",
+          "توفي",
+          "توفى",
+          "ميت",
+          "رحل"
+        ],
+        "ref": [
+          "الشخص الذي كان يكتب لك رسالة كل ليلة...",
+          "...كان قد مات قبل عشر سنوات."
+        ],
+        "risk": "verb reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الرجل الذي يكتب لك رسالة كل ليلة",
+          "لقد مات منذ عشر سنوات"
+        ],
+        "sentence": [
+          "الشخص الذي كتب لك رسالة كل",
+          "ليلة مات منذ عشر سنوات"
+        ],
+        "reveal_aware": [
+          "الشخص الذي كتب لك رسالة كل ليلة",
+          "مات منذ عشر سنوات"
+        ],
+        "llm_plain": [
+          "الشخص الذي كان يكتب لك رسالة كل ليلة...",
+          "...كان قد مات قبل عشر سنوات."
+        ],
+        "llm_reveal": [
+          "الشخص الذي كان يكتب إليك رسالةً كل ليلة...",
+          "...كان قد مات قبل عشر سنوات."
+        ]
+      },
+      "nbest": [
+        "الشخص الذي كتب لك رسالة كل ليلة مات منذ عشر سنوات",
+        "الشخص الذي كتب لك الرسائل كل ليلة مات منذ عشر سنوات",
+        "الرجل الذي كتب لك رسالة كل ليلة مات منذ عشر سنوات",
+        "الرجل الذي كتب لك الرسائل كل ليلة مات منذ عشر سنوات"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 32
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 26
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 31
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 39
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 42
+        }
+      }
+    },
+    "sub-05": {
+      "scene": {
+        "id": "sub-05",
+        "cues": [
+          "Yarın evleneceğin adam...",
+          "...evli ve üç çocuk babası."
+        ],
+        "reveal_tr": "evli",
+        "reveal_ar": [
+          "متزوج"
+        ],
+        "ref": [
+          "الرجل الذي ستتزوجينه غدا...",
+          "...متزوج وأب لثلاثة أطفال."
+        ],
+        "risk": "predicate reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الرجل الذي ستتزوج به غداً",
+          "متزوج ووالد لثلاثة أطفال"
+        ],
+        "sentence": [
+          "الرجل الذي ستتزوج به غداً",
+          "متزوج ووالد لثلاثة أطفال"
+        ],
+        "reveal_aware": [
+          "الرجل الذي ستتزوج به غداً",
+          "متزوج ووالد لثلاثة أطفال"
+        ],
+        "llm_plain": [
+          "الرجل الذي ستتزوجينه غدًا...",
+          "...متزوج وأب لثلاثة أطفال."
+        ],
+        "llm_reveal": [
+          "الرجل الذي ستتزوجينه غدًا...",
+          "...متزوج وأب لثلاثة أطفال."
+        ]
+      },
+      "nbest": [
+        "الرجل الذي ستتزوج به غداً متزوج ووالد لثلاثة أطفال",
+        "الرجل الذي ستتزوج به غداً متزوج وأب لثلاثة أطفال",
+        "الرجل الذي ستتزوج به غداً متزوج ووالد ثلاثة أطفال",
+        "الرجل الذي ستتزوج به غداً متزوج وأب ثلاثة أطفال"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 25
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 25
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 25
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 28
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 28
+        }
+      }
+    },
+    "sub-06": {
+      "scene": {
+        "id": "sub-06",
+        "cues": [
+          "Köprüyü havaya uçuran...",
+          "...benim kardeşimdi."
+        ],
+        "reveal_tr": "kardeşimdi",
+        "reveal_ar": [
+          "اخي",
+          "شقيقي"
+        ],
+        "ref": [
+          "من فجّر الجسر...",
+          "...كان أخي."
+        ],
+        "risk": "identity reveal; Arabic often fronts كان + subject"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الذي يُفجّر الجسر",
+          "كان أخي"
+        ],
+        "sentence": [
+          "كان أخي هو الذي",
+          "فجر الجسر"
+        ],
+        "reveal_aware": [
+          "لقد كان",
+          "أخي الذي فجر الجسر"
+        ],
+        "llm_plain": [
+          "الذي فجّر الجسر...",
+          "...كان أخي."
+        ],
+        "llm_reveal": [
+          "الذي فجّر الجسر في الهواء...",
+          "...كان أخي."
+        ]
+      },
+      "nbest": [
+        "كان أخي هو الذي فجر الجسر",
+        "لقد كان أخي الذي فجر الجسر",
+        "كان أخي هو الذي فجّر الجسر",
+        "لقد كان أخي الذي فجّر الجسر"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 17
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 15
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 18
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 18
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 28
+        }
+      }
+    },
+    "sub-07": {
+      "scene": {
+        "id": "sub-07",
+        "cues": [
+          "Hepimizi kurtaran o kadın...",
+          "...aslında bir hayaletti."
+        ],
+        "reveal_tr": "hayaletti",
+        "reveal_ar": [
+          "شبح",
+          "طيف"
+        ],
+        "ref": [
+          "تلك المرأة التي أنقذتنا جميعا...",
+          "...كانت في الحقيقة شبحا."
+        ],
+        "risk": "predicate reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "تلك المرأة التي أنقذتنا جميعاً",
+          "لقد جعلها في الواقع شبحًا."
+        ],
+        "sentence": [
+          "تلك المرأة التي أنقذتنا جميعاً",
+          "كانت في الواقع شبح"
+        ],
+        "reveal_aware": [
+          "تلك المرأة التي أنقذتنا جميعاً كانت في الواقع",
+          "شبح"
+        ],
+        "llm_plain": [
+          "تلك المرأة التي أنقذتنا جميعاً...",
+          "...كانت في الحقيقة شبحاً."
+        ],
+        "llm_reveal": [
+          "تلك المرأة التي أنقذتنا جميعاً...",
+          "...لقد كانت في الحقيقة شبحاً."
+        ]
+      },
+      "nbest": [
+        "تلك المرأة التي أنقذتنا جميعاً كانت في الواقع شبح",
+        "المرأة التي أنقذتنا جميعاً كانت في الواقع شبح",
+        "تلك المرأة التي أنقذتنا جميعاً كانت في الحقيقة شبح",
+        "تلك المرأة التي أنقذتنا جميعا كانت في الواقع شبح"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 30
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 30
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 45
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 33
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 33
+        }
+      }
+    },
+    "sub-08": {
+      "scene": {
+        "id": "sub-08",
+        "cues": [
+          "Bütün bu planı kuran kişi...",
+          "...sensin."
+        ],
+        "reveal_tr": "sensin",
+        "reveal_ar": [
+          "انت"
+        ],
+        "ref": [
+          "الشخص الذي وضع هذه الخطة كلها...",
+          "...هو أنت."
+        ],
+        "risk": "pronoun reveal; Arabic may start with أنت"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الشخص الذي وضع كل هذه الخطة",
+          "أنتِ"
+        ],
+        "sentence": [
+          "أنت من وضع كل",
+          "هذه الخطة"
+        ],
+        "reveal_aware": [
+          "أنت من وضع كل",
+          "هذه الخطة"
+        ],
+        "llm_plain": [
+          "الشخص الذي خطط لكل هذا...",
+          "...هو أنت."
+        ],
+        "llm_reveal": [
+          "الشخص الذي دبّر هذه الخطة بأكملها...",
+          "...أنتَ."
+        ]
+      },
+      "nbest": [
+        "أنت من وضع كل هذه الخطة",
+        "أنت من صنع كل هذه الخطة",
+        "أنت من وضع هذه الخطة",
+        "أنت من وضع هذه الخطة كلها"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 27
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 13
+        },
+        "reveal_aware": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 13
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 25
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 36
+        }
+      }
+    },
+    "sub-09": {
+      "scene": {
+        "id": "sub-09",
+        "cues": [
+          "Seni bu kadar seven adam...",
+          "...hiç var olmadı."
+        ],
+        "reveal_tr": "var olmadı",
+        "reveal_ar": [
+          "موجود",
+          "وجود",
+          "يوجد"
+        ],
+        "ref": [
+          "الرجل الذي أحبك إلى هذا الحد...",
+          "...لم يكن موجودا أصلا."
+        ],
+        "risk": "negated existence reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الرجل الذي يحبك كثيراً",
+          "لم يكن هناك أي شيء"
+        ],
+        "sentence": [
+          "لم يكن هناك رجل",
+          "يحبك كثيراً"
+        ],
+        "reveal_aware": [
+          "لم يكن هناك رجل",
+          "يحبك كثيراً"
+        ],
+        "llm_plain": [
+          "الرجل الذي أحبّك بهذا القدر...",
+          "...لم يوجد قطّ."
+        ],
+        "llm_reveal": [
+          "الرجل الذي أحبّكِ إلى هذا الحد...",
+          "...لم يكن موجودًا قطّ."
+        ]
+      },
+      "nbest": [
+        "لم يكن هناك رجل يحبك كثيراً",
+        "لم يكن هناك رجل يحبك هكذا",
+        "لم يكن هناك رجل يحبك كثيرا",
+        "لم يكن هناك رجل يحبك كثيراً"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 22
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 15
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 15
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 30
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 33
+        }
+      }
+    },
+    "sub-10": {
+      "scene": {
+        "id": "sub-10",
+        "cues": [
+          "Şirketin bütün parasını çalan müdür...",
+          "...dün gece ülkeden kaçtı."
+        ],
+        "reveal_tr": "kaçtı",
+        "reveal_ar": [
+          "هرب",
+          "فر",
+          "فرار"
+        ],
+        "ref": [
+          "المدير الذي سرق كل أموال الشركة...",
+          "...هرب من البلاد ليلة أمس."
+        ],
+        "risk": "verb reveal: VSO puts هرب first"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "المدير الذي سرق كل أموال الشركة",
+          "هرب من البلاد ليلة أمس"
+        ],
+        "sentence": [
+          "المدير الذي سرق كل أموال الشركة",
+          "هرب من البلاد ليلة أمس"
+        ],
+        "reveal_aware": [
+          "المدير الذي سرق كل أموال الشركة",
+          "هرب من البلاد ليلة أمس"
+        ],
+        "llm_plain": [
+          "المدير الذي سرق كل أموال الشركة...",
+          "...هرب من البلاد ليلة أمس."
+        ],
+        "llm_reveal": [
+          "المدير الذي سرق كل أموال الشركة...",
+          "...فرّ من البلاد البارحة ليلاً."
+        ]
+      },
+      "nbest": [
+        "المدير الذي سرق كل أموال الشركة هرب من البلاد ليلة أمس",
+        "المدير الذي سرق كل أموال الشركة هرب من البلاد الليلة الماضية",
+        "المدير الذي سرق كل مال الشركة هرب من البلاد ليلة أمس",
+        "المدير الذي سرق كل مال الشركة هرب من البلاد الليلة الماضية"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 31
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 31
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 31
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 34
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 34
+        }
+      }
+    },
+    "sub-11": {
+      "scene": {
+        "id": "sub-11",
+        "cues": [
+          "O gece kapıyı çalan kişi...",
+          "...babamın kendisiydi."
+        ],
+        "reveal_tr": "babamın kendisiydi",
+        "reveal_ar": [
+          "ابي",
+          "والدي"
+        ],
+        "ref": [
+          "الشخص الذي طرق الباب تلك الليلة...",
+          "...كان أبي نفسه."
+        ],
+        "risk": "identity reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الرجل الذي أغلقت الباب تلك الليلة...",
+          "كان والدي نفسه."
+        ],
+        "sentence": [
+          "لقد كان والدي هو من قام بتطرق",
+          "الباب في تلك الليلة"
+        ],
+        "reveal_aware": [
+          "لقد كان",
+          "والدي هو من قام بتطرق الباب تلك الليلة"
+        ],
+        "llm_plain": [
+          "تلك الليلة، الشخص الذي طرق الباب...",
+          "...كان والدي نفسه."
+        ],
+        "llm_reveal": [
+          "الشخص الذي طرق الباب تلك الليلة...",
+          "...كان والدي نفسه."
+        ]
+      },
+      "nbest": [
+        "لقد كان والدي هو من قام بتطرق الباب في تلك الليلة",
+        "لقد كان والدي هو من قام بتطرق الباب تلك الليلة",
+        "لقد كان والدي هو من قام بتطرق الباب تلك الليلة.",
+        "كان والدي هو من قام بالصدم في تلك الليلة"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 36
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 29
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 38
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 35
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 34
+        }
+      }
+    },
+    "sub-12": {
+      "scene": {
+        "id": "sub-12",
+        "cues": [
+          "Annemin yıllardır sakladığı sır...",
+          "...benim evlatlık olmamdı."
+        ],
+        "reveal_tr": "evlatlık",
+        "reveal_ar": [
+          "متبنى",
+          "التبني",
+          "تبني",
+          "بالتبني"
+        ],
+        "ref": [
+          "السر الذي أخفته أمي لسنوات...",
+          "...هو أنني متبنى."
+        ],
+        "risk": "predicate reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "السر الذي كانت أمّي تخفيه لسنوات...",
+          "أن أكون ولداً."
+        ],
+        "sentence": [
+          "السر الذي كانت أمي تخفيه",
+          "لسنوات كان أنني ولدت"
+        ],
+        "reveal_aware": [
+          "السر الذي كانت أمي تخفيه",
+          "لسنوات كان أنني ولدت"
+        ],
+        "llm_plain": [
+          "السر الذي أخفته أمي لسنوات...",
+          "...هو أنني كنت ابنتها بالتبنّي."
+        ],
+        "llm_reveal": [
+          "السرّ الذي أخفته أمي عنّي لسنوات...",
+          "...أنني كنتُ متبنّى."
+        ]
+      },
+      "nbest": [
+        "السر الذي كانت أمي تخفيه لسنوات كان أنني ولدت",
+        "السر الذي أخفيه أمي لسنوات كان أنني ولدت",
+        "السر الذي كانت أمي تخفيه لسنوات كان أن أكون ولداً",
+        "السر الذي كانت أمي تخفيه لسنوات كان أنني كنت أبنة"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 35
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 24
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 24
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 31
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 35
+        }
+      }
+    },
+    "sub-13": {
+      "scene": {
+        "id": "sub-13",
+        "cues": [
+          "Bize yardım eden polis...",
+          "...çetenin lideriymiş."
+        ],
+        "reveal_tr": "lideriymiş",
+        "reveal_ar": [
+          "زعيم",
+          "قائد",
+          "رئيس"
+        ],
+        "ref": [
+          "الشرطي الذي ساعدنا...",
+          "...كان زعيم العصابة."
+        ],
+        "risk": "identity reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الشرطي الذي ساعدنا",
+          "كان قائد الجيش"
+        ],
+        "sentence": [
+          "لقد كان قائد عصابة الشرطة",
+          "التي ساعدتنا"
+        ],
+        "reveal_aware": [
+          "لقد كان",
+          "قائد عصابة شرطة ساعدنا"
+        ],
+        "llm_plain": [
+          "الشرطيّ الذي ساعدنا...",
+          "...تبيّن أنه زعيم العصابة."
+        ],
+        "llm_reveal": [
+          "الشرطيّ الذي ساعدنا...",
+          "...تبيّن أنه زعيمُ العصابة."
+        ]
+      },
+      "nbest": [
+        "لقد كان قائد عصابة الشرطة التي ساعدتنا",
+        "لقد كان قائد عصابة الشرطة الذي ساعدنا",
+        "لقد كان قائد عصابة شرطة ساعدنا",
+        "كان قائد عصابة شرطة ساعدنا"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 18
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 25
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 22
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 26
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 27
+        }
+      }
+    },
+    "sub-14": {
+      "scene": {
+        "id": "sub-14",
+        "cues": [
+          "Kazadan sağ kurtulan tek kişi...",
+          "...şoförün kendisiydi."
+        ],
+        "reveal_tr": "şoförün kendisiydi",
+        "reveal_ar": [
+          "السائق",
+          "سائق"
+        ],
+        "ref": [
+          "الشخص الوحيد الذي نجا من الحادث...",
+          "...كان السائق نفسه."
+        ],
+        "risk": "identity reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الشخص الوحيد الذي نجى من الحادث",
+          "كان السائق نفسه"
+        ],
+        "sentence": [
+          "السائق هو الوحيد الذي",
+          "نجى من الحادث"
+        ],
+        "reveal_aware": [
+          "الناجين الوحيدين من الحادث كان",
+          "السائق نفسه"
+        ],
+        "llm_plain": [
+          "الناجي الوحيد من الحادث...",
+          "...كان السائق نفسه."
+        ],
+        "llm_reveal": [
+          "الناجي الوحيد من الحادث...",
+          "...هو السائق نفسه."
+        ]
+      },
+      "nbest": [
+        "السائق هو الوحيد الذي نجى من الحادث",
+        "السائق هو الوحيد الذي نجى من الحادثة",
+        "الناجين الوحيدين من الحادث كان السائق نفسه",
+        "الناجين الوحيدين من الحادث هو السائق نفسه"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 31
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 21
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 30
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 26
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 26
+        }
+      }
+    },
+    "sub-15": {
+      "scene": {
+        "id": "sub-15",
+        "cues": [
+          "Bu evi sana bırakan kadın...",
+          "...senin gerçek annendi."
+        ],
+        "reveal_tr": "annendi",
+        "reveal_ar": [
+          "امك",
+          "والدتك"
+        ],
+        "ref": [
+          "المرأة التي تركت لك هذا البيت...",
+          "...كانت أمك الحقيقية."
+        ],
+        "risk": "identity reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "المرأة التي تركت لك هذا المنزل",
+          "كانت أمك الحقيقية"
+        ],
+        "sentence": [
+          "المرأة التي تركت لك هذا المنزل",
+          "كانت أمك الحقيقية"
+        ],
+        "reveal_aware": [
+          "المرأة التي تركت لك هذا المنزل كانت",
+          "أمك الحقيقية"
+        ],
+        "llm_plain": [
+          "الْمَرْأَةُ الَّتِي تَرَكَتْ لَكَ هَذَا الْبَيْتَ...",
+          "...كَانَتْ أُمَّكَ الْحَقِيقِيَّةَ."
+        ],
+        "llm_reveal": [
+          "المرأة التي تركت لك هذا البيت...",
+          "...هي أمّك الحقيقية."
+        ]
+      },
+      "nbest": [
+        "المرأة التي تركت لك هذا المنزل كانت أمك الحقيقية",
+        "المرأة التي تركت لك هذا المنزل كانت والدتك الحقيقية",
+        "المرأة التي تركت هذا المنزل لك كانت أمك الحقيقية",
+        "المرأة التي تركت هذا المنزل لك كانت والدتك الحقيقية"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 30
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 30
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 35
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 52
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 32
+        }
+      }
+    },
+    "sub-16": {
+      "scene": {
+        "id": "sub-16",
+        "cues": [
+          "Yangını çıkaran...",
+          "...itfaiyecinin ta kendisiydi."
+        ],
+        "reveal_tr": "itfaiyeci",
+        "reveal_ar": [
+          "اطفاء",
+          "الاطفائي",
+          "اطفائي"
+        ],
+        "ref": [
+          "من أشعل الحريق...",
+          "...كان رجل الإطفاء نفسه."
+        ],
+        "risk": "identity reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الذي أطلق النار...",
+          "لقد كان المطفو نفسه"
+        ],
+        "sentence": [
+          "لقد كان المطفو نفسه",
+          "الذي أطلق النار"
+        ],
+        "reveal_aware": [
+          "لقد كان المطفو نفسه",
+          "الذي أطلق النار"
+        ],
+        "llm_plain": [
+          "الذي أشعل الحريق...",
+          "...كان رجل الإطفاء نفسه."
+        ],
+        "llm_reveal": [
+          "مَن أشعل الحريق...",
+          "...كان رجل الإطفاء نفسه."
+        ]
+      },
+      "nbest": [
+        "لقد كان المطفو نفسه الذي أطلق النار",
+        "لقد كان المطفّئ هو الذي أطلق النار",
+        "لقد أطلقت النار نفسها",
+        "لقد كان المطفو نفسه الذي أطلقت النار"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 19
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 19
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 19
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 24
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 24
+        }
+      }
+    },
+    "sub-17": {
+      "scene": {
+        "id": "sub-17",
+        "cues": [
+          "Sana yalan söyleyen tek kişi...",
+          "...benim."
+        ],
+        "reveal_tr": "benim",
+        "reveal_ar": [
+          "انا"
+        ],
+        "ref": [
+          "الشخص الوحيد الذي كذب عليك...",
+          "...هو أنا."
+        ],
+        "risk": "pronoun reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الشخص الوحيد الذي كذب عليك",
+          "أنا."
+        ],
+        "sentence": [
+          "أنا الشخص الوحيد",
+          "الذي كذب عليك"
+        ],
+        "reveal_aware": [
+          "أنا الشخص الوحيد",
+          "الذي كذب عليك"
+        ],
+        "llm_plain": [
+          "الشخص الوحيد الذي كذب عليك...",
+          "...هو أنا."
+        ],
+        "llm_reveal": [
+          "الشخص الوحيد الذي كذب عليك...",
+          "...أنا."
+        ]
+      },
+      "nbest": [
+        "أنا الشخص الوحيد الذي كذب عليك",
+        "أنا الوحيد الذي كذب عليك",
+        "أنا الشخص الوحيد الذي يكذب عليك",
+        "أنا الوحيد الذي يكذب عليك"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 26
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 16
+        },
+        "reveal_aware": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 16
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 29
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 29
+        }
+      }
+    },
+    "sub-18": {
+      "scene": {
+        "id": "sub-18",
+        "cues": [
+          "Seçimi kazanan aday...",
+          "...oylamadan bir gün önce hayatını kaybetmişti."
+        ],
+        "reveal_tr": "hayatını kaybetmişti",
+        "reveal_ar": [
+          "توفي",
+          "توفى",
+          "مات",
+          "حتفه",
+          "فارق الحياة",
+          "رحل",
+          "وفاته"
+        ],
+        "ref": [
+          "المرشح الذي فاز في الانتخابات...",
+          "...كان قد توفي قبل التصويت بيوم."
+        ],
+        "risk": "verb reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "المرشح الفائز بالانتخابات",
+          "فقدت حياتها قبل يوم من الإنتهاء"
+        ],
+        "sentence": [
+          "المرشح الفائز بالانتخابات",
+          "مات قبل يوم من التصويت"
+        ],
+        "reveal_aware": [
+          "المرشح الذي فاز في الانتخابات",
+          "مات قبل يوم من التصويت"
+        ],
+        "llm_plain": [
+          "الفائز في الانتخابات...",
+          "...كان قد توفي قبل يوم واحد من التصويت."
+        ],
+        "llm_reveal": [
+          "المرشح الذي فاز بالانتخابات...",
+          "...كان قد توفي قبل يوم واحد من التصويت."
+        ]
+      },
+      "nbest": [
+        "المرشح الفائز بالانتخابات مات قبل يوم من التصويت",
+        "المرشح الفائز في الانتخابات مات قبل يوم من التصويت",
+        "المرشح الذي فاز في الانتخابات مات قبل يوم من التصويت",
+        "المرشح الفائز في الانتخابات قد مات قبل يوم من التصويت"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": false,
+          "lost": true,
+          "max_cue_chars": 31
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 25
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 29
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 39
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 39
+        }
+      }
+    },
+    "sub-19": {
+      "scene": {
+        "id": "sub-19",
+        "cues": [
+          "Herkesin kahraman sandığı asker...",
+          "...savaştan kaçmış."
+        ],
+        "reveal_tr": "kaçmış",
+        "reveal_ar": [
+          "هرب",
+          "فر",
+          "فار"
+        ],
+        "ref": [
+          "الجندي الذي ظنه الجميع بطلا...",
+          "...كان قد هرب من الحرب."
+        ],
+        "risk": "verb reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الجندي الذي يعتقد الجميع أنه بطل",
+          "هرب من الحرب"
+        ],
+        "sentence": [
+          "الجميع يعتقد أن الجنود",
+          "هربوا من الحرب"
+        ],
+        "reveal_aware": [
+          "الجميع يعتقد أن الجنود",
+          "هربوا من الحرب"
+        ],
+        "llm_plain": [
+          "الجندي الذي ظن الجميع أنه بطل...",
+          "...قد فرّ من الحرب."
+        ],
+        "llm_reveal": [
+          "الجندي الذي ظنّ الجميع أنه بطل...",
+          "...لقد فرّ من الحرب."
+        ]
+      },
+      "nbest": [
+        "الجميع يعتقد أن الجنود هربوا من الحرب",
+        "الجميع يعتقد أن الجندي هرب من الحرب",
+        "يعتقد الجميع أن الجندي هرب من الحرب",
+        "الجميع يعتقدون أن الجندي هرب من الحرب"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 32
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 22
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 22
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 32
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 33
+        }
+      }
+    },
+    "sub-20": {
+      "scene": {
+        "id": "sub-20",
+        "cues": [
+          "Bütün köyün korktuğu canavar...",
+          "...küçük bir kediymiş."
+        ],
+        "reveal_tr": "kediymiş",
+        "reveal_ar": [
+          "قط",
+          "قطة",
+          "هرة",
+          "هر"
+        ],
+        "ref": [
+          "الوحش الذي كانت القرية كلها تخافه...",
+          "...كان قطة صغيرة."
+        ],
+        "risk": "predicate reveal"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الوحش الذي يخشيه القرية بأكملها",
+          "كانت قطة صغيرة"
+        ],
+        "sentence": [
+          "الوحش الذي يخيف كل القرية",
+          "هو قطة صغيرة"
+        ],
+        "reveal_aware": [
+          "الوحش الذي كان يخيف كل القرية كان",
+          "قطة صغيرة"
+        ],
+        "llm_plain": [
+          "الوحش الذي خاف منه القرية بأكملها...",
+          "...كان مجرد قطة صغيرة."
+        ],
+        "llm_reveal": [
+          "الوحش الذي خافت منه القرية كلها...",
+          "...تبيّن أنه قطة صغيرة."
+        ]
+      },
+      "nbest": [
+        "الوحش الذي يخيف كل القرية هو قطة صغيرة",
+        "الوحش الذي يخيف كل القرية كان قطة صغيرة",
+        "الوحش الذي كان يخيف كل القرية كان قطة صغيرة",
+        "كان الوحش الذي يخيف كل القرية هو قطة صغيرة"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 31
+        },
+        "sentence": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 25
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 33
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 36
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 34
+        }
+      }
+    },
+    "sub-21": {
+      "scene": {
+        "id": "sub-21",
+        "cues": [
+          "Yirmi yıldır aradığım kardeşim...",
+          "...her sabah kahve aldığım",
+          "...kafenin sahibiymiş."
+        ],
+        "reveal_tr": "sahibiymiş",
+        "reveal_ar": [
+          "صاحب",
+          "مالك",
+          "صاحبه",
+          "مالكه"
+        ],
+        "ref": [
+          "أخي الذي أبحث عنه منذ عشرين عاما...",
+          "...المقهى الذي أشتري منه القهوة كل صباح...",
+          "...هو صاحبه."
+        ],
+        "risk": "three cues: Arabic puts 'owner of the café' before the relative clause"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "أخي الذي كنت أبحث عنه منذ عشرين عاماً",
+          "كل صباح أحصل على القهوة",
+          "إنه مالك القهوة"
+        ],
+        "sentence": [
+          "أخي الذي اتصلت به منذ عشرين",
+          "عاماً هو صاحب القهوة",
+          "التي أحصل عليها كل صباح"
+        ],
+        "reveal_aware": [
+          "أخي الذي كنت أبحث عنه",
+          "منذ عشرين عاماً هو",
+          "صاحب القهوة التي أحصل عليها كل صباح"
+        ],
+        "llm_plain": [
+          "أخي الذي بحثت عنه عشرين عامًا...",
+          "...ذاك الذي كنت أشتري منه القهوة كل صباح",
+          "...كان صاحب المقهى."
+        ],
+        "llm_reveal": [
+          "أخي الذي بحثت عنه طوال عشرين عامًا...",
+          "...الذي كنت أشتري منه القهوة كل صباح",
+          "...كان صاحب هذا المقهى!"
+        ]
+      },
+      "nbest": [
+        "أخي الذي اتصلت به منذ عشرين عاماً هو صاحب القهوة التي أحصل عليها كل صباح",
+        "أخي الذي اتصلت به منذ 20 عاماً هو صاحب القهوة التي أحصل عليها كل صباح",
+        "أخي الذي كنت أبحث عنه منذ عشرين عاماً هو صاحب القهوة التي أحصل عليها كل صباح",
+        "أخي الذي اتصلت به منذ عشرين عاماً هو صاحب القهوة التي أحصل عليها كل صباح."
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 37
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 27
+        },
+        "reveal_aware": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 35
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 40
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 37
+        }
+      }
+    },
+    "sub-22": {
+      "scene": {
+        "id": "sub-22",
+        "cues": [
+          "Kızımı kaçıranlar...",
+          "...her gün bana",
+          "...yardıma gelen komşularmış."
+        ],
+        "reveal_tr": "komşular",
+        "reveal_ar": [
+          "جيران",
+          "جار"
+        ],
+        "ref": [
+          "من خطفوا ابنتي...",
+          "...هم الذين كانوا يأتون كل يوم لمساعدتي...",
+          "...الجيران."
+        ],
+        "risk": "three cues: Arabic fronts 'the neighbours who came...'"
+      },
+      "outputs": {
+        "cue_by_cue": [
+          "الذين اختطفوا ابنتي",
+          "كل يوم",
+          "الجيران الذين ساعدوني"
+        ],
+        "sentence": [
+          "الجيران الذين اختطفوا",
+          "ابنتي كانوا",
+          "يساعدونني كل يوم"
+        ],
+        "reveal_aware": [
+          "الجيران الذين اختطفوا",
+          "ابنتي كانوا",
+          "يساعدونني كل يوم"
+        ],
+        "llm_plain": [
+          "الذين خطفوا ابنتي...",
+          "...كل يوم يتّصلون بي",
+          "...كانوا جيراناً جاؤوا لمساعدتي."
+        ],
+        "llm_reveal": [
+          "الذين خطفوا ابنتي...",
+          "...يتصلون بي كل يوم",
+          "...هم جيراننا الذين جاؤوا يعرضون المساعدة."
+        ]
+      },
+      "nbest": [
+        "الجيران الذين اختطفوا ابنتي كانوا يساعدونني كل يوم",
+        "الجيران الذين اختطافوا ابنتي كانوا يساعدونني كل يوم",
+        "الجيران الذين اختطفوا ابنتي كانوا يساعدوني كل يوم",
+        "الجيران الذين اختطافوا ابنتي كانوا يساعدوني كل يوم"
+      ],
+      "scores": {
+        "cue_by_cue": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 21
+        },
+        "sentence": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 21
+        },
+        "reveal_aware": {
+          "spoiled": true,
+          "kept_last": false,
+          "lost": false,
+          "max_cue_chars": 21
+        },
+        "llm_plain": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 32
+        },
+        "llm_reveal": {
+          "spoiled": false,
+          "kept_last": true,
+          "lost": false,
+          "max_cue_chars": 42
+        }
+      }
+    }
+  }
+}
