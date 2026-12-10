@@ -167,6 +167,42 @@ def main():
     print(json.dumps(record, indent=1))
 
 
+def jev_coverage(out_dir, records, dkey, llm):
+    """Jev's raw choices (before the confidence threshold) unblinded with the sealed mapping, and the cascade:
+    at each threshold, the share of items Jev decides on its own (both rounds confident and consistent) and
+    its agreement with the LLM judge on those items."""
+    from collections import Counter
+
+    mapping = {}
+    for mp in out_dir.glob("mapping*.jsonl"):
+        for line in mp.read_text(encoding="utf-8").splitlines():
+            if line:
+                rec = json.loads(line)
+                if rec["testset"] == "ntrex" and rec["direction"] == dkey and rec["comparison"] == "routes":
+                    mapping[rec["item_id"]] = rec
+    by_item = {}
+    for r in records.values():
+        if r.get("testset") == "ntrex" and r.get("direction") == dkey and r.get("comparison") == "routes" \
+                and r.get("round") in ("blind", "swap") and r["item_id"] in mapping:
+            raw = r.get("jev_choice", r.get("verdict"))
+            m = mapping[r["item_id"]][r["round"]]
+            by_item.setdefault(r["item_id"], {})[r["round"]] = ({"A": m["A"], "B": m["B"]}.get(raw, raw),
+                                                               r.get("confidence", 1.0))
+    raw_final = {}
+    for i, rr in by_item.items():
+        if "blind" in rr and "swap" in rr:
+            raw_final[i] = rr["blind"][0] if rr["blind"][0] == rr["swap"][0] else "review"
+    curve = []
+    for t in (0.5, 0.6, 0.7, 0.8, 0.9):
+        accepted = [i for i, rr in by_item.items() if "blind" in rr and "swap" in rr and rr["blind"][0] == rr["swap"][0]
+                    and min(rr["blind"][1], rr["swap"][1]) >= t and rr["blind"][0] != "review"]
+        agree = [i for i in accepted if i in llm]
+        curve.append({"threshold": t, "decided_share": len(accepted) / len(by_item) if by_item else None,
+                      "agreement_with_llm": (sum(raw_final[i] == llm[i]["final"] for i in agree) / len(agree)) if agree else None,
+                      "n_decided": len(accepted)})
+    return {"raw_final_counts": dict(Counter(raw_final.values())), "cascade": curve}
+
+
 def jev_summary(cfg, out_dir, records):
     """Jev next to the LLM judge: agreement (Cohen's kappa) on the same items, confidence, final counts."""
     from collections import Counter
@@ -194,6 +230,7 @@ def jev_summary(cfg, out_dir, records):
             "model": models.most_common(1)[0][0] if models else None,
         }
         out["finals"][dkey] = {i: r["final"] for i, r in rows.items()}
+        out["directions"][dkey].update(jev_coverage(out_dir, records, dkey, llm))
     out["mean_confidence_all"] = (sum(confs) / len(confs)) if confs else None
     write_json(JUDGE_DIR / "jev.json", out)
     print("wrote results/judge/jev.json")
